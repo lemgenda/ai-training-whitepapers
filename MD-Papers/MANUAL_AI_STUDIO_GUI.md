@@ -3,7 +3,7 @@
 ## Category 03 | LemGendary AI Documentation Hub | Master Operations Manual
 
 **Version**: `v2.10.82` (LemGendary AI Studio GUI) · **Last audited**:
-2026-11-27 · **Sidecars**: LemGendary Environment Manager (port 8000),
+2026-11-29 · **Sidecars**: LemGendary Environment Manager (port 8000),
 LemGendary Dataset Compiler Suite (port 8150), LemGendary Model Training Suite
 (port 8200); each keeps its own `v16.x` release line · **Parent Authority**:
 [Master Ecosystem Architecture](./ECOSYSTEM_ARCHITECTURE.md) · [Document
@@ -1025,8 +1025,9 @@ FLIP animations.*
    Classification, Segmentation, Forex) dropdowns.
 5. **Shortest-Column Masonry Reflow Grid (`MasonryFlipGrid`)**: High-performance
    bin-packing grid that dynamically measures card heights via `ResizeObserver`
-   and routes cards to the shortest column, reflowing positions with smooth
-   GPU-accelerated FLIP transitions (`280ms cubic-bezier(0.22, 1, 0.36, 1)`).
+   and routes cards to the shortest column. Expanding a manifold card pins it
+   immediately to the first slot (`pinnedFirstId`) with zero stagger delay
+   while the remaining cards rearrange after it.
 
 Callout bindings (control type; endpoint or action):
 
@@ -1252,8 +1253,9 @@ except Stop Training is disabled (v2.10.52). **Blend Soup**
 checkpoints in the model's vault into one Model Soup checkpoint with uniform
 weights (v2.10.55). The grid uses `<MasonryFlipGrid />` with `useMasonryFlip` to
 dynamically balance cumulative column heights across 1, 2, or 3 columns based on
-viewport width and seamlessly animate position shifts during filtering or card
-expansion.
+viewport width; expanding any model card pins it immediately to the first slot
+(`pinnedFirstId`) with zero stagger delay while the remaining cards rearrange
+after it.
 
 #### Architecture Telemetry Card Numbered Reference
 

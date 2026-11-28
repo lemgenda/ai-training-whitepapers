@@ -56,6 +56,10 @@
 
 ### v16.9.231 - Live GUI v2.10.82 Audit & Ecosystem Docs Alignment
 
+* **GUI Manual & Whitepaper First-Slot Pinning (`MANUAL_AI_STUDIO_GUI.md`,
+  `PAPER_AI_STUDIO_GUI.md`)**: Documented zero-delay `pinnedFirstId` first-slot
+  reordering for expanded cards on both Dataset Compiler and Model Training
+  panels.
 * **Pre-Commit Hook Sync (`.githooks/pre-commit`)**: Updated line-length guard
   hook path to `lemgendary-env-manager/tools/check_line_lengths.py`.
 

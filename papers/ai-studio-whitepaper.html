@@ -676,10 +676,13 @@ Environment Manager accepts <code>video/mp4</code> up to 50 MB).</li>
 <h3 id="sec-614-shortest-column-masonry-layout-with-gpu-accelerated-flip-reflow">6.14 Shortest-Column Masonry Layout with GPU-Accelerated FLIP Reflow</h3>
 <p>Both the Dataset Compiler (Manifold Hub) and Model Training (Model Hub) panels
 utilize an industrial, shortest-column bin-packing layout primitive
-(<code>&lt;MasonryFlipGrid /&gt;</code> and <code>useMasonryFlip.ts</code>). Rather than using static CSS
-multi-column modulo distributions, the masonry engine dynamically measures
-real-time card heights via <code>ResizeObserver</code> and places each incoming item into
-whichever column currently has the lowest cumulative vertical height:</p>
+(<code>&lt;MasonryFlipGrid /&gt;</code> and <code>useMasonryFlip.ts</code>). When an operator expands a
+card, <code>pinnedFirstId</code> moves that card immediately to the first slot (column 0,
+row 0) with zero stagger delay while the remaining cards rearrange after it.
+Rather than using static CSS multi-column modulo distributions, the masonry
+engine dynamically measures real-time card heights via <code>ResizeObserver</code> and
+places each incoming item into whichever column currently has the lowest
+cumulative vertical height:</p>
 <div class="math-block">$$c^* = \arg\min_{c \in \{1, \dots, C\}} H_c$$</div>
 <p>where $C$ is the responsive column count ($C \in \{1, 2, 3\}$ determined by
 container width thresholds $\le 680\text{px}$, $\le 1100\text{px}$, and

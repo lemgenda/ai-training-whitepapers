@@ -648,10 +648,13 @@ machine except through the operator's own mail client.
 
 Both the Dataset Compiler (Manifold Hub) and Model Training (Model Hub) panels
 utilize an industrial, shortest-column bin-packing layout primitive
-(`<MasonryFlipGrid />` and `useMasonryFlip.ts`). Rather than using static CSS
-multi-column modulo distributions, the masonry engine dynamically measures
-real-time card heights via `ResizeObserver` and places each incoming item into
-whichever column currently has the lowest cumulative vertical height:
+(`<MasonryFlipGrid />` and `useMasonryFlip.ts`). When an operator expands a
+card, `pinnedFirstId` moves that card immediately to the first slot (column 0,
+row 0) with zero stagger delay while the remaining cards rearrange after it.
+Rather than using static CSS multi-column modulo distributions, the masonry
+engine dynamically measures real-time card heights via `ResizeObserver` and
+places each incoming item into whichever column currently has the lowest
+cumulative vertical height:
 
 $$
 c^* = \arg\min_{c \in \{1, \dots, C\}} H_c
