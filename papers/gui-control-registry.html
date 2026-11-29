@@ -36,7 +36,7 @@
 <header>
 <h1>LemGendary AI Studio GUI: Control ID Registry &amp; Operational Boundaries</h1>
 <p class="subtitle">Category 03.4 CONTROLS | LemGendary AI Documentation Hub</p>
-<div class="meta"><span><strong>Version</strong>: <code>v2.10.82</code> (LemGendary AI Studio GUI) · <strong>Last audited</strong>: 2026-11-27 · <strong>Companion</strong>: <a href="ai-studio-manual.html">Operator Manual</a> · <a href="ai-studio-whitepaper.html">Architectural Whitepaper</a></span></div>
+<div class="meta"><span><strong>Version</strong>: <code>v2.10.82</code> (LemGendary AI Studio GUI) · <strong>Last audited</strong>: 2026-11-29 · <strong>Companion</strong>: <a href="ai-studio-manual.html">Operator Manual</a> · <a href="ai-studio-whitepaper.html">Architectural Whitepaper</a></span></div>
 </header>
 <main id="main-content">
 <nav class="toc-sidebar" aria-label="Table of Contents">
@@ -59,6 +59,7 @@
 <li><a href="#sec-36-model-training-suite">3.6 Model Training Suite</a></li>
 <li><a href="#sec-37-health--version-drift">3.7 Health &amp; Version Drift</a></li>
 <li><a href="#sec-38-config--secrets">3.8 Config &amp; Secrets</a></li>
+<li><a href="#sec-381-registry--config-studio">3.8.1 Registry &amp; Config Studio</a></li>
 <li><a href="#sec-39-dialogs-status-regions--headings">3.9 Dialogs, Status Regions &amp; Headings</a></li>
 <li><a href="#sec-310-controls-without-an-id">3.10 Controls Without an ID</a></li>
 <li><a href="#sec-311-changes-since-the-previous-registry">3.11 Changes Since the Previous Registry</a></li>
@@ -104,7 +105,7 @@ $$</p>
 <li><code>header-btn-report-issue</code> (<code>button</code>): "Report Issue". None. Opens the Report Issue dialog (section 3.2) with the module set to the current tab.</li>
 <li><code>header-btn-test-modal</code> (<code>button</code>): "Tests &amp; Diagnostics". None. Opens the Test &amp; Diagnostic Orchestrator (section 3.3).</li>
 <li><code>dash-btn-refresh-projects</code> (<code>button</code>): "Refresh Projects". <code>GET /api/projects</code> (8000). Re-reads project health and replaces only the project rows of the health report; disabled while the Environment Manager is offline or no report is loaded.</li>
-<li><code>tab-{tab_id}</code> (<code>button</code>): sidebar tab ("Dashboard", "LemGendary Dataset Compiler Suite", "LemGendary Model Training Suite", "LemGendary AI Documentation Hub", "Clean Install Pipeline", "Health &amp; Version Drift"). None. Switches the workspace view; the dot shows whether the sidecar behind the view is online.</li>
+<li><code>tab-{tab_id}</code> (<code>button</code>): sidebar tab ("Dashboard", "LemGendary Dataset Compiler Suite", "LemGendary Model Training Suite", "LemGendary AI Documentation Hub", "Clean Install Pipeline", "Health &amp; Version Drift", "Registry &amp; Config Studio"). None. Switches the workspace view; the dot shows whether the sidecar behind the view is online.</li>
 </ul>
 <h3 id="sec-32-report-issue-dialog--annotator">3.2 Report Issue Dialog &amp; Annotator</h3>
 <ul>
@@ -242,6 +243,14 @@ $$</p>
 <li><code>new-server-input</code> (<code>input type=text</code>): "Broker Server". None. Shown for MetaTrader 5 credentials.</li>
 <li><code>new-secret-input</code> (<code>input type=password</code>): "Secret Token / API Key / Password". None. Write-only; sent with <code>POST /api/secrets</code> (8000) on save.</li>
 <li><code>replace-secret-{secret_id}</code> (<code>input type=password</code>): replacement value. <code>POST /api/secrets</code> (8000) on save. Blank keeps the stored value; a value replaces it. The GUI never reads a stored value back: <code>GET /api/secrets</code> returns only <code>has_value</code> and the last 4 characters (<code>value_hint</code>).</li>
+<li><code>manifest-btn-open-studio</code> (<code>button</code>): "Open Structured Studio". None. Closes the modal and navigates to the 7th sidebar tab (<code>tab-registry</code>).</li>
+</ul>
+<h3 id="sec-381-registry--config-studio">3.8.1 Registry &amp; Config Studio</h3>
+<ul>
+<li><code>registry-tab-datasets</code>, <code>registry-tab-models</code>, <code>registry-tab-suite-config</code>, <code>registry-tab-presets</code>, <code>registry-tab-raw-yaml</code> (<code>button</code>, <code>role=&quot;tab&quot;</code>): Sub-tab switchers for <code>unified_data.yaml</code>, <code>unified_models_v2.yaml</code>, <code>config.yaml</code>, <code>presets.yaml</code>, and Raw YAML &amp; Diff.</li>
+<li><code>comp-btn-new-dataset</code>, <code>comp-btn-presets</code>, <code>comp-btn-edit-spec-{key}</code> (<code>button</code>): Quick-link buttons in the Dataset Compiler toolbar and expanded dataset cards that jump directly to the Registry &amp; Config Studio.</li>
+<li><code>train-btn-new-model</code>, <code>train-btn-suite-config</code>, <code>train-btn-edit-spec-{key}</code> (<code>button</code>): Quick-link buttons in the Model Training toolbar and expanded model cards that jump directly to the Registry &amp; Config Studio.</li>
+<li><code>registry-dialog-delete-dataset</code>, <code>registry-dialog-delete-model</code> (<code>ConfirmDialog</code>): Confirm registry-only YAML deletion after creating a <code>.bak</code> backup; disk files in <code>LemGendaryDatasets/</code> and <code>LemGendaryModels/</code> are never modified.</li>
 </ul>
 <h3 id="sec-39-dialogs-status-regions--headings">3.9 Dialogs, Status Regions &amp; Headings</h3>
 <p>Dialogs and forms:</p>

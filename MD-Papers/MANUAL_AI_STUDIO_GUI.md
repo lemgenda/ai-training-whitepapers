@@ -29,6 +29,8 @@ ID Registry](./GUI_CONTROL_REGISTRY.md)
   - [3.2 Write-Only Secrets & Cloud
     Tokens](#32-write-only-secrets--cloud-tokens)
   - [3.3 Tests & Diagnostics](#33-tests--diagnostics)
+  - [3.4 Registry & Config Studio (7th Sidebar
+    Tab)](#34-registry--config-studio-7th-sidebar-tab)
 - [4. One-Click Environment Setup: The 7-Stage Clean Install
   Pipeline](#4-one-click-environment-setup-the-7-stage-clean-install-pipeline)
   - [4.1 Pipeline Orchestrator Control
@@ -290,9 +292,14 @@ Callout bindings (control type; endpoint or action):
   pipeline view.
 - **10. Health & Drift Tab** (`tab-health`, Navigation Button; None): Opens the
   health view.
-- **11. Brand Signature Logo** (Navigation Link; <https://www.lemgenda.hr/>):
+- **11. Registry & Config Studio Tab** (`tab-registry`, Navigation Button;
+  None):
+  Opens the 7th sidebar workspace for structured form editing of
+  `unified_data.yaml`, `unified_models_v2.yaml`, `config.yaml`, and
+  `presets.yaml`.
+- **12. Brand Signature Logo** (Navigation Link; <https://www.lemgenda.hr/>):
   Opens the portal.
-- **12. System Status Bar** (Status Indicator; Liveness probes): Shows each
+- **13. System Status Bar** (Status Indicator; Liveness probes): Shows each
   sidecar's connection state (`Env Manager (:8000)`, `Dataset Compiler (:8150)`,
   `Training Suite (:8200)`).
 
@@ -443,13 +450,16 @@ Universal Configuration & Secrets Vault modal, opened with the
 *Figure 6: Universal Dynamic Config & Manifest Editor: Centralized manifest
 registry editor with server-side validation and syntax checking.*
 
-The Python and npm dependency manifests open the central files in
-`lemgendary-env-manager/requirements/`; saving one makes the Environment Manager
-sync it to every sibling project (Environment Manager v16.9.79). When the
-registry is unreachable the list stays empty and an offline banner shows; when a
-manifest cannot be read the editor stays empty and an error banner names the
-failure. In both cases **Validate Syntax**, **Save Manifest** and the text area
-are disabled (v2.10.47).
+The raw manifest editor exposes strictly the five YAML configuration files
+(`unified_data.yaml`, `datasets-presets.yaml`, `unified_models_v2.yaml`,
+`config.yaml`, and `presets.yaml`). Dependency manifests (`requirements-*.txt`,
+`package.json`) and `runtime_env.yaml` are excluded from the GUI endpoints and
+must be managed via the Environment Manager CLI. Clicking **Open Structured
+Studio** (`manifest-btn-open-studio`) switches directly to the dedicated 7th
+sidebar tab. When the registry is unreachable the list stays empty and an
+offline banner shows; when a manifest cannot be read the editor stays empty and
+an error banner names the failure. In both cases **Validate Syntax**, **Save
+Manifest** and the text area are disabled (v2.10.47).
 
 #### Manifest Registry Editor Numbered Reference
 
@@ -460,10 +470,8 @@ are disabled (v2.10.47).
 3. **Secrets & Tokens Vault Subtab Switcher**: Switches the modal to credential
    and API token management.
 4. **Target Manifest Selector Dropdown** (`manifest-select`): Selects one of the
-   ecosystem manifests reported by the Environment Manager, for example
-   `unified_data.yaml` (dataset definitions), `unified_models_v2.yaml`
-   (architecture registry) and the dependency manifests
-   `lemgendary-env-manager/requirements/*.txt` (dependency SSOT).
+   five permitted YAML manifests (`unified_data.yaml`, `datasets-presets.yaml`,
+   `unified_models_v2.yaml`, `config.yaml`, or `presets.yaml`).
 5. **Validate Syntax Button**: Sends the current text to the Environment Manager
    for YAML or JSON parsing without writing to disk and reports structural
    errors.
@@ -607,6 +615,113 @@ closes the dialog.
 The dialog finds both sidecars through the shared service configuration, so it
 works with the addresses set by the `VITE_*_URL` variables. A sidecar that is
 offline produces an error message in the console instead of a crash.
+
+### 3.4 Registry & Config Studio (7th Sidebar Tab)
+
+The **Registry & Config Studio** (`tab-registry`) provides a structured,
+form-driven control plane for creating, editing, validating, and deleting
+entries across `unified_data.yaml`, `unified_models_v2.yaml`, `config.yaml`,
+and both `presets.yaml` files across four dedicated sub-tabs. Every form field
+displays a required `*` indicator where mandatory and a `?` contextual tooltip
+(`HelpTooltip`), while `requirements-*.txt`, `package.json`, and
+`runtime_env.yaml` are strictly excluded from the GUI:
+
+![Figure 38: Registry & Config Studio — Datasets (unified_data.yaml)](../assets/gui/gui_registry_datasets.png)
+*Figure 38: Registry & Config Studio — Datasets (`unified_data.yaml`):
+Structured form editor with Existing Dataset dropdown, required-field checks,
+helper tooltips, non-destructive multi-protocol source probing, and
+comment-preserving YAML save.*
+
+- **Datasets (`registry-tab-datasets`)** (*Figure 38, callouts 1–7*):
+  1. **Registry Sub-Tabs**: Switch between `Datasets`, `Models`, `Training
+     Config`, and `Presets`.
+  2. **Existing Dataset Dropdown (`#ds-reg-select`)**: Select any registered
+     dataset from `unified_data.yaml` to populate the editor form.
+  3. **+ New Dataset & Duplicate (`#ds-btn-new`)**: Start a blank or
+     template-seeded entry (revealing the **New Dataset Template** selector
+     only during creation) or clone the currently selected dataset.
+  4. **Identity, Acquisition & Sampling Fields**: Required `*` markers and `?`
+     helper tooltips on every field (`Dataset Key`, `Display Name`, `Dataset
+     Type`, `Task`, `Acquisition Mode`, `Validation Split`, `Canonical Format`,
+     `Auto-Labeling`, `Quality Vetting`, and Forex `Currency Pairs` /
+     `Timeframe Rungs`).
+  5. **Source Links & Reachability Probe**: Add/remove source URIs
+     (`kaggle://`, `hf://`, `gh://`, `gdrive://`, `http(s)://`, `local`,
+     `mt5_terminal`) and run non-destructive **Check All Source Links**.
+  6. **Validate & Preview YAML / Save Dataset**: Run schema validation, preview
+     the generated YAML diff, and write atomically with `.bak` backup.
+  7. **Delete Entry (`#ds-btn-delete`)**: Registry-only deletion with
+     confirmation dialog and `.bak` backup.
+
+![Figure 39: Registry & Config Studio — Models (unified_models_v2.yaml)](../assets/gui/gui_registry_models.png)
+*Figure 39: Registry & Config Studio — Models (`unified_models_v2.yaml`):
+Existing Model dropdown, dynamic architecture `kwargs` editor, required-field
+markers, 7-point dataset compatibility, and zero-VRAM `torch.device("meta")`
+dry-run parameter calculation.*
+
+- **Models (`registry-tab-models`)** (*Figure 39, callouts 1–7*):
+  1. **Existing Model Dropdown (`#mod-reg-select`)**: Select any registered
+     model from `unified_models_v2.yaml`.
+  2. **+ New Model & Duplicate (`#mod-btn-new`)**: Create a new model (showing
+     the **New Model Template** selector only in creation mode) or clone an
+     existing entry.
+  3. **Identity, Factory Architecture & Dynamic `kwargs`**: Required `*`
+     markers and `?` tooltips on `Model Key`, `Display Name`, `Factory
+     class_name`, `Category`, `Architecture Description`, `Status`, and
+     auto-introspected constructor `kwargs`.
+  4. **Dataset Binding & Compatibility**: `Assigned Datasets` input plus
+     `Quick-Add Registered Dataset` selector validated against
+     `unified_data.yaml` tasks and Forex pair/timeframe subsets.
+  5. **Optimizer, Loss, Precision & Validation**: Required `*` fields and `?`
+     tooltips for `Loss Function`, `Optimizer`, `Learning Rate`, `LR Schedule`,
+     `Batch Size`, `Precision`, `Primary Validation Metric`, and `Seed`.
+  6. **Dry-Run & Validate Compatibility / Save Model**: Executes zero-VRAM
+     `torch.device("meta")` dry-run parameter calculation and 7-point
+     compatibility checks before saving.
+  7. **Delete Entry (`#mod-btn-delete`)**: Registry-only deletion with `.bak`
+     backup.
+
+![Figure 40: Registry & Config Studio — Training Config (config.yaml)](../assets/gui/gui_registry_suite_config.png)
+*Figure 40: Registry & Config Studio — Training Config (`config.yaml`):
+Comment-preserving scalar form for hardware, Sawtooth Governor VRAM limits,
+Kaggle session guard, fleet sync, and SWA.*
+
+- **Training Config (`registry-tab-suite-config`)** (*Figure 40, callouts
+  1–4*):
+  1. **Hardware & Workers**: `Target Device`, `num_workers`, `Use FP16`, and
+     `Pin Memory` with required `*` markers and `?` tooltips.
+  2. **Sawtooth Governor & Manifold Defaults**: `Resolution Stride (px)`, `Max
+     Resolution (px)`, `Initial Data Fraction`, and `Plateau Patience`.
+  3. **Kaggle Session, Fleet Sync & Paths**: `Session Limit (hours)`, `Stop
+     Margin (minutes)`, `Relative datasets_root`, `Default Epochs`, `Shard
+     Locality window_shards`, `Fleet Auto-Sync`, and `Enable SWA`.
+  4. **Validate & Preview YAML / Save Suite Config**: Validates relative path
+     governance and writes `lemgendary-training-suite/config.yaml` atomically.
+
+![Figure 41: Registry & Config Studio — Presets (presets.yaml)](../assets/gui/gui_registry_presets.png)
+*Figure 41: Registry & Config Studio — Presets (`presets.yaml`): Unified
+Existing Preset dropdown for Dataset Compiler and Training Suite presets with
+required-field tooltips and Reset to Default.*
+
+- **Presets (`registry-tab-presets`)** (*Figure 41, callouts 1–4*):
+  1. **Existing Preset Dropdown (`#preset-reg-select`)**: Unified grouped
+     selector listing all Dataset Compiler (`lemgendary-datasets/presets.yaml`)
+     and Training Suite (`lemgendary-training-suite/presets.yaml`) presets.
+  2. **Preset Profile Fields**: Read-only `Preset Key` plus editable `Title`,
+     `Description`, and domain-specific fields (`Image Format`, `Image
+     Quality`, `Min Resolution` for datasets; `Precision`, `Batch Size`,
+     `Epochs` for training) with required `*` markers and `?` tooltips.
+  3. **Reset to Default (`#preset-btn-reset-default`)**: Restores the selected
+     preset to its baseline default values without creating or deleting preset
+     keys.
+  4. **Save Preset**: Persists preset updates atomically with `.bak` backup.
+
+> [!IMPORTANT]
+> **Registry-Only Deletion Policy**: Deleting a dataset or model removes only
+> its YAML entry after writing a `.bak` backup and never touches compiled
+> shards in `LemGendaryDatasets/` or checkpoints in `LemGendaryModels/`. Any
+> dataset referenced by a model, active job, or `default_preset` is blocked
+> with `409 Conflict`.
 
 ---
 

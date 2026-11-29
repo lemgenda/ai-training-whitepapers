@@ -40,7 +40,7 @@
 <div class="meta">
 <span><strong>Parent Hub</strong>: <a href="ecosystem-architecture.html">Master Ecosystem Architecture</a></span>
 <span><strong>Version</strong>: <code>v16.9.91-STABLE</code> (LemGendary Environment Manager)</span>
-<span><strong>Last audited</strong>: 2026-11-26</span>
+<span><strong>Last audited</strong>: 2026-11-29</span>
 </div>
 </header>
 <main id="main-content">
@@ -683,6 +683,17 @@ or missing operator kernels.</p>
 <div class="math-block">$$\forall p \in \mathcal{P}, \quad \text{Compat}(\text{PythonVersion}(p), \text{ONNXRuntime}(p)) = \text{True}$$</div>
 <p>This structural invariant ensures that inference runtimes, MetaTrader bridges,
 and dataset compilers operate in total environmental equilibrium.</p>
+<h3>7.6 Strict GUI Manifest Allowlist &amp; Backup Restore</h3>
+<p>To prevent accidental dependency or runtime corruption from the desktop client,
+<code>env_manager/api/routes_manifests.py</code> restricts <code>manifest_targets()</code> strictly
+to the five YAML configuration files (<code>unified_data.yaml</code>,
+<code>datasets-presets.yaml</code>, <code>unified_models_v2.yaml</code>, <code>config.yaml</code>,
+<code>presets.yaml</code>). Dependency manifests (<code>requirements-*.txt</code>, <code>package.json</code>)
+and <code>runtime_env.yaml</code> are excluded from <code>/api/manifests/registry</code>, <code>/read</code>,
+<code>/validate</code>, and <code>/save</code> (returning <code>404 Not Found</code>) and remain CLI-managed via
+<code>lem-env</code>. Every write creates a <code>.bak</code> snapshot, enforces zero-emoji and
+relative-path invariants, and supports atomic rollback via
+<code>POST /api/manifests/restore-backup</code>.</p>
 </section>
 
 <section id="sec-8-conclusion">

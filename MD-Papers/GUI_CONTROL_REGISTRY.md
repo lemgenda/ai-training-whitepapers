@@ -3,7 +3,7 @@
 ## Category 03.4 CONTROLS | LemGendary AI Documentation Hub
 
 **Version**: `v2.10.82` (LemGendary AI Studio GUI) · **Last audited**:
-2026-11-27 · **Companion**: [Operator Manual](./MANUAL_AI_STUDIO_GUI.md) ·
+2026-11-29 · **Companion**: [Operator Manual](./MANUAL_AI_STUDIO_GUI.md) ·
 [Architectural Whitepaper](./PAPER_AI_STUDIO_GUI.md)
 
 ---
@@ -22,6 +22,7 @@
   - [3.6 Model Training Suite](#36-model-training-suite)
   - [3.7 Health & Version Drift](#37-health--version-drift)
   - [3.8 Config & Secrets](#38-config--secrets)
+  - [3.8.1 Registry & Config Studio](#381-registry--config-studio)
   - [3.9 Dialogs, Status Regions &
     Headings](#39-dialogs-status-regions--headings)
   - [3.10 Controls Without an ID](#310-controls-without-an-id)
@@ -105,9 +106,9 @@ Each entry reads: ID (element type): label. Endpoint. Behaviour.
   is offline or no report is loaded.
 - `tab-{tab_id}` (`button`): sidebar tab ("Dashboard", "LemGendary Dataset
   Compiler Suite", "LemGendary Model Training Suite", "LemGendary AI
-  Documentation Hub", "Clean Install Pipeline", "Health & Version Drift").
-  None. Switches the workspace view; the dot shows whether the sidecar behind
-  the view is online.
+  Documentation Hub", "Clean Install Pipeline", "Health & Version Drift",
+  "Registry & Config Studio"). None. Switches the workspace view; the dot shows
+  whether the sidecar behind the view is online.
 
 ### 3.2 Report Issue Dialog & Annotator
 
@@ -437,6 +438,25 @@ GUI Project Packages (NPM) tables (section 3.10), calling `POST /api/update`
   `POST /api/secrets` (8000) on save. Blank keeps the stored value; a value
   replaces it. The GUI never reads a stored value back: `GET /api/secrets`
   returns only `has_value` and the last 4 characters (`value_hint`).
+- `manifest-btn-open-studio` (`button`): "Open Structured Studio". None.
+  Closes the modal and navigates to the 7th sidebar tab (`tab-registry`).
+
+### 3.8.1 Registry & Config Studio
+
+- `registry-tab-datasets`, `registry-tab-models`, `registry-tab-suite-config`,
+  `registry-tab-presets`, `registry-tab-raw-yaml` (`button`, `role="tab"`):
+  Sub-tab switchers for `unified_data.yaml`, `unified_models_v2.yaml`,
+  `config.yaml`, `presets.yaml`, and Raw YAML & Diff.
+- `comp-btn-new-dataset`, `comp-btn-presets`, `comp-btn-edit-spec-{key}`
+  (`button`): Quick-link buttons in the Dataset Compiler toolbar and expanded
+  dataset cards that jump directly to the Registry & Config Studio.
+- `train-btn-new-model`, `train-btn-suite-config`, `train-btn-edit-spec-{key}`
+  (`button`): Quick-link buttons in the Model Training toolbar and expanded
+  model cards that jump directly to the Registry & Config Studio.
+- `registry-dialog-delete-dataset`, `registry-dialog-delete-model`
+  (`ConfirmDialog`): Confirm registry-only YAML deletion after creating a `.bak`
+  backup; disk files in `LemGendaryDatasets/` and `LemGendaryModels/` are never
+  modified.
 
 ### 3.9 Dialogs, Status Regions & Headings
 

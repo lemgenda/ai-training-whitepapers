@@ -40,7 +40,7 @@
 <div class="meta">
 <span><strong>Parent Hub</strong>: <a href="ecosystem-architecture.html">Master Ecosystem Architecture</a></span>
 <span><strong>Version</strong>: <code>v16.9.254-STABLE</code> (LemGendary Model Training Suite)</span>
-<span><strong>Last audited</strong>: 2026-11-26</span>
+<span><strong>Last audited</strong>: 2026-11-29</span>
 <span><strong>Companion Paper</strong>: <a href="training-pathology.html">Nuclear Stability: AI Training Pathology Master Guide</a></span>
 </div>
 </header>
@@ -2649,6 +2649,15 @@ and variance states across CUDA unified memory when VRAM boundaries approach
 saturation.</li>
 <li><strong>Curriculum Context Clamping</strong>: Constrains sequence lengths to 512 tokens with
 micro-batch size 1 and 16 accumulation steps for edge training.</li>
+</ul>
+<h3>7.6 Registry &amp; Config Studio Control Plane, 7-Point Compatibility &amp; Meta Dry-Run</h3>
+<p>The Model Training Suite exposes <code>/api/gui/registry/*</code>
+(<code>training/server/routes/gui_registry.py</code>) for structured management of
+<code>unified_models_v2.yaml</code>, <code>config.yaml</code> (<code>training/config/suite_config_schema.py</code>),
+and <code>presets.yaml</code> (<code>training/config/presets_schema.py</code>):</p>
+<ul>
+<li><strong>7-Point Model-Dataset Compatibility &amp; Zero-VRAM Dry-Run (<code>training/services/registry_validator.py</code>)</strong>: Validates Draft 2020-12 JSON Schema compliance, <code>class_names</code> lockstep, <code>validation_suite.primary_metric</code> membership, cross-registry task compatibility (including Forex pair and timeframe subsets), dataclass <code>kwargs</code> introspection (<code>NAFNetConfig</code>), and instantiates PyTorch architectures under <code>with torch.device("meta"):</code> to compute exact <code>parameters_m</code> and FP32 weight footprints with zero VRAM and zero pretrained weight downloads.</li>
+<li><strong>Comment-Preserving Patching &amp; Registry-Only Deletion (<code>training/config/yaml_patcher.py</code>)</strong>: Updates <code>unified_models_v2.yaml</code> (synchronizing <code>_registry_metadata.models_count</code>), <code>config.yaml</code> scalar leaves, and <code>presets.yaml</code> atomically with <code>.bak</code> backups. Deleting a model never touches <code>LemGendaryModels/</code> checkpoints on disk and is blocked with <code>409 Conflict</code> while a training job is active.</li>
 </ul>
 </section>
 

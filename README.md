@@ -56,6 +56,19 @@
 
 ### v16.9.231 - Live GUI v2.10.82 Audit & Ecosystem Docs Alignment
 
+* **Registry & Config Studio Manual Sync (`MANUAL_AI_STUDIO_GUI.md`,
+  `papers/ai-studio-manual.html`)**: Updated Section 3.4 to document the 4
+  streamlined Registry Studio sub-tabs (`Datasets`, `Models`, `Training
+  Config`, `Presets`), numbered callout references (Figures 38–41), required
+  `*` markers and `?` tooltips on all fields, unified `Existing Preset`
+  dropdown with `Reset to Default`, and removal of `Raw YAML & Diff`.
+* **Registry & Config Studio Documentation (`canonical_capabilities.*`,
+  `MANUAL_AI_STUDIO_GUI.md`, `GUI_CONTROL_REGISTRY.md`,
+  `PAPER_AI_STUDIO_GUI.md`)**: Documented the 7th sidebar tab (`#tab-registry`),
+  multi-protocol source probing, 7-point model-dataset compatibility +
+  zero-VRAM meta-device dry-run, registry-only deletion, strict
+  `requirements*`/`runtime_env.yaml` lockout, and updated OpenAPI operation
+  counts (`33`/`48`/`54`).
 * **GUI Manual & Whitepaper First-Slot Pinning (`MANUAL_AI_STUDIO_GUI.md`,
   `PAPER_AI_STUDIO_GUI.md`)**: Documented zero-delay `pinnedFirstId` first-slot
   reordering for expanded cards on both Dataset Compiler and Model Training

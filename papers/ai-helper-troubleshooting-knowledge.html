@@ -920,6 +920,12 @@ legacy <code>mds/</code> files.</li>
 </ol>
 </li>
 </ul>
+<h3>3.16 Registry &amp; Config Studio Validation, Probing &amp; Delete Conflicts</h3>
+<ul>
+<li><strong><code>scenario_id</code></strong>: <code>REGISTRY_STUDIO_CONFLICT_OR_MISMATCH</code></li>
+<li><strong><code>symptoms</code></strong>: <code>409 Conflict</code> on dataset/model/preset delete; <code>auth_missing</code> or <code>forbidden</code> on <strong>Check All Source Links</strong>; model-dataset task compatibility error on <strong>Dry-Run &amp; Validate Compatibility</strong>; or <code>404 Not Found</code> requesting <code>requirements-*.txt</code> / <code>runtime_env.yaml</code> from <code>/api/manifests/*</code>.</li>
+<li><strong><code>remediation</code></strong>: Remove dependent model references or switch <code>default_preset</code> before deleting; configure credentials in <strong>Config &amp; Secrets</strong>; pair architectures only with task-compatible datasets; and manage <code>requirements*</code> / <code>runtime_env.yaml</code> strictly via <code>lem-env</code> CLI.</li>
+</ul>
 </section>
 
 

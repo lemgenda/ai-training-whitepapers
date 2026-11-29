@@ -35,7 +35,7 @@
 <div class="meta">
 <span><strong>Parent Hub</strong>: <a href="ecosystem-architecture.html">Master Ecosystem Architecture</a></span>
 <span><strong>Version</strong>: <code>v16.9.231-STABLE</code> (LemGendary AI Documentation Hub)</span>
-<span><strong>Last audited</strong>: 2026-11-26</span>
+<span><strong>Last audited</strong>: 2026-11-29</span>
 </div>
 </header>
 <main id="main-content">
@@ -425,6 +425,12 @@ normal end of training with a recorded reason.</li>
 <p>A training-resume integrity guard in <code>lemgendary-training-suite</code> that compares resumed run parameters against the checkpoint's frozen settings. When drift is detected, training refuses with <code>FrozenSettingsChanged</code> and AI Studio GUI renders <code>train-frozen-refusal</code> (showing old vs. new canonical JSON values) unless the operator enables <code>train-input-override-frozen-{model_key}</code> (local) or <code>kaggle-override-frozen-checkbox</code> (Kaggle).</p>
 <h3 id="sec-106-autonomous-yield-strategy">10.6 Autonomous Yield Strategy</h3>
 <p>The LLM dataset compilation mode (<code>comp-yield-mode</code>: <code>Autonomous Source Analysis</code>) in AI Studio GUI (<code>tab-compiler</code>) that inspects raw text sources automatically to determine chunking, token-packing, and shard-yield parameters without manual schema overrides.</p>
+<h3 id="sec-107-registry-config-studio">10.7 Registry &amp; Config Studio</h3>
+<p>The dedicated 7th sidebar workspace (<code>#tab-registry</code>) in AI Studio GUI providing schema-enforced CRUD forms for <code>unified_data.yaml</code>, <code>unified_models_v2.yaml</code>, <code>config.yaml</code>, and <code>presets.yaml</code>, backed by comment-preserving PyYAML <code>yaml.compose()</code> line-span patching and <code>.bak</code> snapshots.</p>
+<h3 id="sec-108-meta-device-dry-run">10.8 Meta-Device Dry-Run</h3>
+<p>Zero-VRAM PyTorch model instantiation under <code>with torch.device("meta"):</code> used by <code>POST /api/gui/registry/models/validate</code> to verify architecture <code>kwargs</code> and compute exact <code>parameters_m</code> and FP32 weight sizes without allocating GPU memory or downloading pretrained ImageNet weights.</p>
+<h3 id="sec-109-registry-only-deletion">10.9 Registry-Only Deletion</h3>
+<p>The safety invariant governing all GUI delete operations: removing a dataset, model, or preset edits only its YAML registry entry (after writing a <code>.bak</code> backup) and never deletes compiled shards in <code>LemGendaryDatasets/</code> or model checkpoints in <code>LemGendaryModels/</code>.</p>
 </section>
 
 

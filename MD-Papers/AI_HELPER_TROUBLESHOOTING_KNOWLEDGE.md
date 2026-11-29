@@ -696,3 +696,27 @@ single authoritative resolution for this state."` and prescribe running
   2. For port `8150` drift: Run `lem-env probe` and `lem-env validate` to verify
      the Dataset Compiler sidecar is bound to `127.0.0.1:8150`, and update any
      stale client or script references from `8100` to `8150`.
+
+### 3.16 Registry & Config Studio Validation, Probing & Delete Conflicts
+
+- **`scenario_id`**: `REGISTRY_STUDIO_CONFLICT_OR_MISMATCH`
+- **`symptoms`**:
+  - `409 Conflict` when deleting a dataset, model, or preset in `#tab-registry`.
+  - `auth_missing` or `forbidden` badge on **Check All Source Links** (`POST
+    /api/gui/registry/probe-sources`).
+  - Compatibility error on **Dry-Run & Validate Compatibility** (e.g.,
+    `NIMA_Model` paired with a `restoration` dataset).
+  - `404 Not Found` when requesting `requirements-*.txt` or `runtime_env.yaml`
+    from `/api/manifests/*`.
+- **`remediation`**:
+  1. For `409 Conflict` on delete: Remove the dataset reference from dependent
+     models in `unified_models_v2.yaml`, wait for active compile/training jobs
+     to finish, or switch `default_preset` before deleting a preset.
+  2. For source probe `auth_missing` / `forbidden`: Save valid credentials in
+     **Config & Secrets** (`sidebar-btn-config`) and accept Kaggle dataset
+     competition/terms if required.
+  3. For model-dataset task mismatch: Select a dataset whose `task` matches the
+     architecture's compatible task family (or update Forex `pairs` and
+     `timeframe_rungs` to be subsets of the dataset).
+  4. For `requirements*` / `runtime_env.yaml` `404`: Manage dependency and
+     runtime manifests via `lem-env sync` / `lem-env update` in the CLI.

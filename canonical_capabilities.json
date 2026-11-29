@@ -5,7 +5,7 @@
   "desktop_client_baseline": "v2.10.82",
   "dataset_compiler_baseline": "v16.9.125-STABLE",
   "environment_manager_baseline": "v16.9.91-STABLE",
-  "last_audited": "2026-11-26",
+  "last_audited": "2026-11-29",
   "control_planes": {
     "gui": {
       "framework": "Tauri v2 + React 19 + Vite 8",
@@ -37,9 +37,9 @@
       "openapi_specification": "openapi.json",
       "contracts": "OpenAPI 3.1.0, one openapi.json per sidecar",
       "operation_counts": {
-        "environment_manager": 34,
-        "dataset_compiler": 37,
-        "training": 40
+        "environment_manager": 33,
+        "dataset_compiler": 48,
+        "training": 54
       },
       "training_routes": {
         "train": "POST /api/training/train",
@@ -1757,6 +1757,47 @@
       "evidence": {
         "code": "lemgendary-training-suite/training/run_settings/",
         "whitepaper": "lemgendary-docs/MD-Papers/PAPER_TRAINING_SUITE.md"
+      }
+    },
+    {
+      "id": "registry_and_config_studio",
+      "name": "Registry & Configuration Studio (Structured YAML CRUD, Source Probing, 7-Point Compatibility)",
+      "status": "implemented",
+      "owner_project": "lemgendary-ai-studio-gui",
+      "baseline": "v2.10.82",
+      "client_baseline": "v2.10.82",
+      "behaviour": [
+        "Dedicated 7th sidebar tab (#tab-registry) with 5 sub-tabs for unified_data.yaml, unified_models_v2.yaml, config.yaml, presets.yaml, and Raw YAML & Diff.",
+        "Comment-preserving PyYAML yaml.compose() line-span patching with atomic writes and .bak snapshots.",
+        "Non-destructive multi-protocol dataset source reachability probing (kaggle://, hf://, gh://, gdrive://, http(s)://, local, mt5_terminal).",
+        "7-point model-dataset compatibility validation, dataclass kwargs introspection, and zero-VRAM torch.device('meta') dry-run parameter calculation.",
+        "Strictly registry-only deletion (never touches LemGendaryDatasets/ or LemGendaryModels/ on disk) with 409 Conflict reference guards and strict GUI lockout of requirements-* and runtime_env.yaml."
+      ],
+      "control_planes": {
+        "gui": {
+          "available": true,
+          "control": "tab-registry, registry-tab-datasets, registry-tab-models, registry-tab-suite-config, registry-tab-presets, registry-tab-raw-yaml"
+        },
+        "cli": {
+          "available": false
+        },
+        "api": {
+          "available": true,
+          "routes": [
+            "GET /api/gui/registry/schema (8150, 8200)",
+            "CRUD /api/gui/registry/datasets (8150)",
+            "POST /api/gui/registry/probe-sources (8150)",
+            "CRUD /api/gui/registry/models (8200)",
+            "GET/PUT /api/gui/registry/suite-config (8200)",
+            "CRUD /api/gui/registry/presets (8150, 8200)",
+            "POST /api/manifests/restore-backup (8000)"
+          ]
+        }
+      },
+      "evidence": {
+        "code": "lemgendary-ai-studio-gui/src/components/registry/RegistryStudioPanel.tsx",
+        "manual": "lemgendary-docs/MD-Papers/MANUAL_AI_STUDIO_GUI.md",
+        "whitepaper": "lemgendary-docs/MD-Papers/PAPER_AI_STUDIO_GUI.md"
       }
     }
   ]

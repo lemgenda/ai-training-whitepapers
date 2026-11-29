@@ -2,7 +2,7 @@
 
 ## Category 00 | LemGendary AI Documentation Hub
 
-**Version**: `v16.9.231-STABLE` · **Last audited**: 2026-11-26
+**Version**: `v16.9.231-STABLE` · **Last audited**: 2026-11-29
 
 ---
 
@@ -36,6 +36,7 @@
   - [5.7 Three Architectural Ingestion & Modernization Pipelines](#57-three-architectural-ingestion--modernization-pipelines)
   - [5.8 Python In-Process Engine & Streaming Pipeline APIs](#58-python-in-process-engine--streaming-pipeline-apis)
 - [6. Error Handling, Status Codes & Resilience](#6-error-handling-status-codes--resilience)
+- [7. Registry & Configuration Studio Endpoints](#7-registry--configuration-studio-endpoints)
 - [Companion Documentation](#companion-documentation)
 
 ---
@@ -2409,6 +2410,53 @@ Additional resilience features:
 - **Graceful WebSocket shutdown**: The event drain task is cancelled cleanly by
   the FastAPI lifespan handler on server shutdown, so no
   `Task was destroyed but it is pending!` warnings appear in the log.
+
+---
+
+## 7. Registry & Configuration Studio Endpoints
+
+The 7th sidebar workspace (`Registry & Config Studio`) is backed by dedicated
+GUI-facing REST routes across all three sidecars (current OpenAPI operation
+counts: Environment Manager `33`, Dataset Compiler `48`, Training Suite `54`):
+
+- **Environment Manager (Port 8000)**:
+  - `GET /api/manifests/registry`, `GET /api/manifests/read`,
+    `POST /api/manifests/validate`, `POST /api/manifests/save`: Strictly
+    restricted to the five YAML configuration files (`unified_data.yaml`,
+    `datasets-presets.yaml`, `unified_models_v2.yaml`, `config.yaml`,
+    `presets.yaml`). Requests for `requirements-*.txt`, `package.json`, or
+    `runtime_env.yaml` return `404 Not Found`.
+  - `POST /api/manifests/restore-backup`: Atomically restores the `.bak`
+    snapshot for any of the five permitted YAML files.
+- **Dataset Compiler Suite (Port 8150)**:
+  - `GET /api/gui/registry/schema`: Returns `unified_data` / `presets` schemas,
+    task taxonomy, formats, and new-dataset templates.
+  - `GET /api/gui/registry/datasets`, `POST
+    /api/gui/registry/datasets/validate`,
+    `POST /api/gui/registry/datasets`, `PUT /api/gui/registry/datasets/{key}`,
+    `DELETE /api/gui/registry/datasets/{key}`: Comment-preserving CRUD over
+    `unified_data.yaml` with `.bak` backups and `409 Conflict` guards when
+    referenced by a model or active job (never touches `LemGendaryDatasets/`).
+  - `POST /api/gui/registry/probe-sources`: Non-destructive reachability probe
+    for `kaggle://`, `hf://`, `gh://`, `gdrive://`, `http(s)://`, `local`, and
+    `mt5_terminal` references.
+  - `GET/POST/PUT/DELETE /api/gui/registry/presets` and
+    `PUT /api/gui/registry/presets/default`: Preset CRUD with `409 Conflict`
+    protection on `default_preset`.
+- **Model Training Suite (Port 8200)**:
+  - `GET /api/gui/registry/schema`: Returns model/config/presets schemas,
+    factory architecture `kwargs` (including dataclass fields), and Kaggle
+    accelerators.
+  - `GET /api/gui/registry/models`, `POST /api/gui/registry/models/validate`,
+    `POST /api/gui/registry/models`, `PUT /api/gui/registry/models/{key}`,
+    `DELETE /api/gui/registry/models/{key}`: Comment-preserving CRUD over
+    `unified_models_v2.yaml` with 7-point dataset-model compatibility checks and
+    zero-VRAM `torch.device("meta")` dry-run parameter counting (never touches
+    `LemGendaryModels/`).
+  - `GET/POST/PUT /api/gui/registry/suite-config`: Comment-preserving scalar
+    validation and patching for `config.yaml`.
+  - `GET/POST/PUT/DELETE /api/gui/registry/presets`: Training preset CRUD with
+    `409 Conflict` guard against deleting the last remaining preset.
 
 ---
 

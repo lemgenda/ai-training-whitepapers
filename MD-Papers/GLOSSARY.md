@@ -494,3 +494,24 @@ The LLM dataset compilation mode (`comp-yield-mode`: `Autonomous Source
 Analysis`) in AI Studio GUI (`tab-compiler`) that inspects raw text sources
 automatically to determine chunking, token-packing, and shard-yield parameters
 without manual schema overrides.
+
+### 10.7 Registry & Config Studio
+
+The dedicated 7th sidebar workspace (`#tab-registry`) in AI Studio GUI providing
+schema-enforced CRUD forms for `unified_data.yaml`, `unified_models_v2.yaml`,
+`config.yaml`, and `presets.yaml`, backed by comment-preserving PyYAML
+`yaml.compose()` line-span patching and `.bak` snapshots.
+
+### 10.8 Meta-Device Dry-Run
+
+Zero-VRAM PyTorch model instantiation under `with torch.device("meta"):` used by
+`POST /api/gui/registry/models/validate` to verify architecture `kwargs` and
+compute exact `parameters_m` and FP32 weight sizes without allocating GPU memory
+or downloading pretrained ImageNet weights.
+
+### 10.9 Registry-Only Deletion
+
+The safety invariant governing all GUI delete operations: removing a dataset,
+model, or preset edits only its YAML registry entry (after writing a `.bak`
+backup) and never deletes compiled shards in `LemGendaryDatasets/` or model
+checkpoints in `LemGendaryModels/`.

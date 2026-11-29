@@ -34,7 +34,7 @@
 <p class="subtitle">Category 00 | LemGendary AI Documentation Hub</p>
 <div class="meta">
 <span><strong>Version</strong>: <code>v16.9.231-STABLE</code></span>
-<span><strong>Last audited</strong>: 2026-11-26</span>
+<span><strong>Last audited</strong>: 2026-11-29</span>
 </div>
 </header>
 <main id="main-content">
@@ -82,6 +82,7 @@
 </ul>
 </li>
 <li><a href="#sec-6-error-handling-status-codes--resilience">6. Error Handling, Status Codes &amp; Resilience</a></li>
+<li><a href="#sec-7-registry-and-configuration-studio-endpoints">7. Registry &amp; Configuration Studio Endpoints</a></li>
 <li><a href="#companion-documentation">Companion Documentation</a></li>
 
 </ul>
@@ -2043,6 +2044,18 @@ automatically.</li>
 <li><strong>Graceful WebSocket shutdown</strong>: The event drain task is cancelled cleanly by
 the FastAPI lifespan handler on server shutdown, so no
 <code>Task was destroyed but it is pending!</code> warnings appear in the log.</li>
+</ul>
+</section>
+
+<section id="sec-7-registry-and-configuration-studio-endpoints">
+<h2>7. Registry &amp; Configuration Studio Endpoints</h2>
+<p>The 7th sidebar workspace (<code>Registry &amp; Config Studio</code>) is backed by dedicated
+GUI-facing REST routes across all three sidecars (current OpenAPI operation
+counts: Environment Manager <code>33</code>, Dataset Compiler <code>48</code>, Training Suite <code>54</code>):</p>
+<ul>
+<li><strong>Environment Manager (Port 8000)</strong>: <code>GET /api/manifests/registry</code>, <code>GET /api/manifests/read</code>, <code>POST /api/manifests/validate</code>, <code>POST /api/manifests/save</code> (strictly restricted to the five YAML configuration files; <code>requirements-*.txt</code>, <code>package.json</code>, and <code>runtime_env.yaml</code> return <code>404 Not Found</code>), plus <code>POST /api/manifests/restore-backup</code>.</li>
+<li><strong>Dataset Compiler Suite (Port 8150)</strong>: <code>GET /api/gui/registry/schema</code>, <code>GET/POST/PUT/DELETE /api/gui/registry/datasets</code> (with <code>/validate</code> and <code>409 Conflict</code> reference guards), <code>POST /api/gui/registry/probe-sources</code> (multi-protocol reachability probing), and <code>GET/POST/PUT/DELETE /api/gui/registry/presets</code> (plus <code>PUT /default</code>).</li>
+<li><strong>Model Training Suite (Port 8200)</strong>: <code>GET /api/gui/registry/schema</code>, <code>GET/POST/PUT/DELETE /api/gui/registry/models</code> (with <code>/validate</code> 7-point compatibility and zero-VRAM <code>torch.device("meta")</code> dry-run), <code>GET/POST/PUT /api/gui/registry/suite-config</code>, and <code>GET/POST/PUT/DELETE /api/gui/registry/presets</code>.</li>
 </ul>
 </section>
 

@@ -2,7 +2,7 @@
 
 ## Category 00 | LemGendary AI Documentation Hub
 
-**Version**: `v16.9.231-STABLE` · **Last audited**: 2026-11-26
+**Version**: `v16.9.231-STABLE` · **Last audited**: 2026-11-29
 
 ---
 
@@ -1919,6 +1919,15 @@ Continuous Integration Workflow Example:
 lem-env audit --fast || exit 1
 lem-env validate || exit 2
 ```
+
+### 9.1 CLI-Only Governance Boundary (`requirements*` & `runtime_env.yaml`)
+
+While `unified_data.yaml`, `unified_models_v2.yaml`, `config.yaml`, and both
+`presets.yaml` files can be edited visually in the GUI **Registry & Config
+Studio** (`#tab-registry`), dependency manifests (`requirements-*.txt`,
+`package.json`) and `runtime_env.yaml` are strictly CLI-managed via `lem-env
+sync`, `lem-env update`, and `lem-env install` and are excluded from all GUI
+manifest endpoints.
 
 ---
 

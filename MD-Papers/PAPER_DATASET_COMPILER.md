@@ -2222,6 +2222,27 @@ pipelines.
 
 ---
 
+### 7.5 Registry & Presets GUI Control Plane, AST YAML Patching & Source Probing
+
+The Dataset Compiler exposes `/api/gui/registry/*`
+(`api/routes/gui_registry.py`)
+to power the GUI **Registry & Config Studio**:
+
+- **Comment-Preserving AST YAML Patching (`core/yaml_patcher.py`)**: Uses
+  PyYAML `yaml.compose()` node line spans to insert, update, or delete dataset
+  and preset entries atomically with `.bak` backups while preserving inline
+  comments and sibling formatting.
+- **Multi-Protocol Non-Destructive Source Probing
+  (`services/source_prober.py`)**: `POST /api/gui/registry/probe-sources`
+  verifies reachability for `kaggle://` (using stored credentials), `hf://`,
+  `gh://`, `gdrive://`, `http(s)://`, `local`, and `mt5_terminal` references
+  without downloading payloads.
+- **Registry-Only Delete & Cross-Repo Reference Guards**: Deleting a dataset
+  modifies only `unified_data.yaml` (never touching `LemGendaryDatasets/`) and
+  returns `409 Conflict` if any model in `unified_models_v2.yaml` references
+  the dataset or a compile job is active. Deleting `default_preset` in
+  `presets.yaml` (`core/presets_schema.py`) is similarly blocked with `409`.
+
 ## 8. Conclusion
 
 The LemGendary Dataset Compiler Suite changes how generative AI manifolds are

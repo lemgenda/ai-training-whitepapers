@@ -9,7 +9,7 @@ Architecture](./ECOSYSTEM_ARCHITECTURE.md)
 Policy](./VERSIONING_POLICY.md)
 
 **Version**: `v16.9.231-STABLE` · **Status**: Canonical ·
-**Last audited**: 2026-11-26
+**Last audited**: 2026-11-29
 
 ---
 
@@ -431,3 +431,16 @@ orphaned child processes and CPU/VRAM resource leaks:
   streaming (`kaggle_importer.py`) and multi-stream telemetry tracking
   (`TelemetryProgressTracker.tsx`) keep operator progress bars in line with
   the physical disk and training state.
+
+### 10.1 Registry & Configuration Studio Baseline
+
+- **7th Sidebar Workspace (`#tab-registry`)**: Structured form-driven CRUD and
+  validation for `unified_data.yaml`, `unified_models_v2.yaml`, `config.yaml`,
+  and both `presets.yaml` files with comment-preserving PyYAML `yaml.compose()`
+  line-span patching and `.bak` rollback.
+- **OpenAPI Operation Counts**: Environment Manager `33`, Dataset Compiler `48`,
+  Model Training Suite `54`.
+- **Governance Boundaries**: Deletion is strictly registry-only (never touches
+  `LemGendaryDatasets/` or `LemGendaryModels/` on disk) with `409 Conflict`
+  reference guards; `requirements-*.txt`, `package.json`, and `runtime_env.yaml`
+  are excluded from all GUI manifest endpoints.

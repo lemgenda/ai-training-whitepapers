@@ -42,7 +42,7 @@
 <span><strong>Versioning Policy</strong>: <a href="versioning-policy.html">Document Authority Hierarchy &amp; Versioning Policy</a></span>
 <span><strong>Version</strong>: <code>v16.9.231-STABLE</code></span>
 <span><strong>Status</strong>: Canonical</span>
-<span><strong>Last audited</strong>: 2026-11-26</span>
+<span><strong>Last audited</strong>: 2026-11-29</span>
 </div>
 </header>
 <main id="main-content">
@@ -471,6 +471,12 @@ daemons are terminated immediately.</li>
 streaming (<code>kaggle_importer.py</code>) and multi-stream telemetry tracking
 (<code>TelemetryProgressTracker.tsx</code>) keep operator progress bars in line with
 the physical disk and training state.</li>
+</ul>
+<h3>10.1 Registry &amp; Configuration Studio Baseline</h3>
+<ul>
+<li><strong>7th Sidebar Workspace (<code>#tab-registry</code>)</strong>: Structured form-driven CRUD and validation for <code>unified_data.yaml</code>, <code>unified_models_v2.yaml</code>, <code>config.yaml</code>, and both <code>presets.yaml</code> files with comment-preserving PyYAML <code>yaml.compose()</code> line-span patching and <code>.bak</code> rollback.</li>
+<li><strong>OpenAPI Operation Counts</strong>: Environment Manager <code>33</code>, Dataset Compiler <code>48</code>, Model Training Suite <code>54</code>.</li>
+<li><strong>Governance Boundaries</strong>: Deletion is strictly registry-only (never touches <code>LemGendaryDatasets/</code> or <code>LemGendaryModels/</code> on disk) with <code>409 Conflict</code> reference guards; <code>requirements-*.txt</code>, <code>package.json</code>, and <code>runtime_env.yaml</code> are excluded from all GUI manifest endpoints.</li>
 </ul>
 </section>
 

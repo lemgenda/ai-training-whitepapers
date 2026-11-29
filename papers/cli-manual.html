@@ -34,7 +34,7 @@
 <p class="subtitle">Category 00 | LemGendary AI Documentation Hub</p>
 <div class="meta">
 <span><strong>Version</strong>: <code>v16.9.231-STABLE</code></span>
-<span><strong>Last audited</strong>: 2026-11-26</span>
+<span><strong>Last audited</strong>: 2026-11-29</span>
 </div>
 </header>
 <main id="main-content">
@@ -1668,6 +1668,13 @@ registry or download necessary assets</li>
 lem-env audit --fast || exit 1
 lem-env validate || exit 2
 </code></pre>
+<h3>9.1 CLI-Only Governance Boundary (<code>requirements*</code> &amp; <code>runtime_env.yaml</code>)</h3>
+<p>While <code>unified_data.yaml</code>, <code>unified_models_v2.yaml</code>, <code>config.yaml</code>, and both
+<code>presets.yaml</code> files can be edited visually in the GUI <strong>Registry &amp; Config
+Studio</strong> (<code>#tab-registry</code>), dependency manifests (<code>requirements-*.txt</code>,
+<code>package.json</code>) and <code>runtime_env.yaml</code> are strictly CLI-managed via <code>lem-env
+sync</code>, <code>lem-env update</code>, and <code>lem-env install</code> and are excluded from all GUI
+manifest endpoints.</p>
 </section>
 
 <section id="companion-documentation">

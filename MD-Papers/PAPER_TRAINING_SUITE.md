@@ -2756,6 +2756,29 @@ training suite deploys a multi-tier memory containment profile:
 
 ---
 
+### 7.6 Registry & Config Studio Control Plane, 7-Point Compatibility & Meta Dry-Run
+
+The Model Training Suite exposes `/api/gui/registry/*`
+(`training/server/routes/gui_registry.py`) for structured management of
+`unified_models_v2.yaml`, `config.yaml`
+(`training/config/suite_config_schema.py`),
+and `presets.yaml` (`training/config/presets_schema.py`):
+
+- **7-Point Model-Dataset Compatibility & Zero-VRAM Dry-Run
+  (`training/services/registry_validator.py`)**: Validates Draft 2020-12 JSON
+  Schema compliance, `class_names` lockstep, `validation_suite.primary_metric`
+  membership, cross-registry task compatibility (including Forex pair and
+  timeframe subsets), dataclass `kwargs` introspection (`NAFNetConfig`), and
+  instantiates PyTorch architectures under `with torch.device("meta"):` to
+  compute exact `parameters_m` and FP32 weight footprints with zero VRAM and
+  zero pretrained weight downloads.
+- **Comment-Preserving Patching & Registry-Only Deletion
+  (`training/config/yaml_patcher.py`)**: Updates `unified_models_v2.yaml`
+  (synchronizing `_registry_metadata.models_count`), `config.yaml` scalar
+  leaves, and `presets.yaml` atomically with `.bak` backups. Deleting a model
+  never touches `LemGendaryModels/` checkpoints on disk and is blocked with
+  `409 Conflict` while a training job is active.
+
 ## 8. Conclusion
 
 The LemGendary Model Training Suite provides the critical nuclear-hardened

@@ -5,7 +5,7 @@
 **Parent Hub**: [Master Ecosystem Architecture](./ECOSYSTEM_ARCHITECTURE.md)
 
 **Version**: `v2.10.82` (LemGendary AI Studio GUI) · **Last audited**:
-2026-11-26
+2026-11-29
 
 ---
 
@@ -44,6 +44,8 @@ Cancellation](#611-three-tab-real-time-telemetry-stream--responsive-cancellation
   - [6.13 Bug Reporting Subsystem](#613-bug-reporting-subsystem)
   - [6.14 Shortest-Column Masonry Layout with GPU-Accelerated FLIP
     Reflow](#614-shortest-column-masonry-layout-with-gpu-accelerated-flip-reflow)
+  - [6.15 Structured Registry & Configuration
+    Studio](#615-structured-registry--configuration-studio)
 - [7. Unified Models Registry](#7-unified-models-registry)
 - [8. Conclusion](#8-conclusion)
 
@@ -681,6 +683,36 @@ First-Last-Invert-Play (FLIP) animation pipeline inside `useLayoutEffect`:
 4. **Edge-Case Resilience**: Cancels stale animation frames on rapid click
    interruptions, respects `prefers-reduced-motion`, and handles multi-monitor
    DPI scaling transitions gracefully.
+
+### 6.15 Structured Registry & Configuration Studio
+
+The 7th sidebar workspace (`#tab-registry`, `RegistryStudioPanel.tsx`) provides
+a form-driven, schema-enforced control plane for `unified_data.yaml`,
+`unified_models_v2.yaml`, `config.yaml`, and both `presets.yaml` files without
+exposing `requirements-*.txt`, `package.json`, or `runtime_env.yaml` to the GUI:
+
+1. **Comment-Preserving AST Line-Span YAML Patching**: Both
+   `lemgendary-datasets`
+   and `lemgendary-training-suite` use `yaml.compose()` node line spans to
+   insert, update, or delete individual top-level entries or scalar leaves
+   atomically with `.bak` snapshots, preserving inline comments and sibling
+   formatting.
+2. **Non-Destructive Multi-Protocol Source Probing**: Before saving or compiling
+   a dataset, `POST /api/gui/registry/probe-sources` probes `kaggle://` (using
+   stored credentials), `hf://`, `gh://`, `gdrive://`, `http(s)://`, `local`,
+   and `mt5_terminal` references without downloading payloads.
+3. **7-Point Model-Dataset Compatibility & Zero-VRAM Dry-Run**: On model edits,
+   `POST /api/gui/registry/models/validate` checks JSON Schema rules,
+   `class_names` lockstep, metric consistency, cross-registry task compatibility
+   (including Forex pair/timeframe subsets), dataclass `kwargs` introspection,
+   and instantiates PyTorch architectures under `with torch.device("meta"):` to
+   compute exact `parameters_m` and FP32 weight footprints without VRAM or
+   pretrained weight downloads.
+4. **Strictly Registry-Only Deletion & Conflict Guards**: Deleting an entry
+   modifies only the YAML registry (after `.bak` backup) and never touches
+   `LemGendaryDatasets/` or `LemGendaryModels/` on disk; deletions referencing
+   active jobs, model dependencies, or `default_preset` are blocked with `409
+   Conflict`.
 
 ## 7. Unified Models Registry
 

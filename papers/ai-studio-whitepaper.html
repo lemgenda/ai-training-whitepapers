@@ -40,7 +40,7 @@
 <div class="meta">
 <span><strong>Parent Hub</strong>: <a href="ecosystem-architecture.html">Master Ecosystem Architecture</a></span>
 <span><strong>Version</strong>: <code>v2.10.82</code> (LemGendary AI Studio GUI)</span>
-<span><strong>Last audited</strong>: 2026-11-26</span>
+<span><strong>Last audited</strong>: 2026-11-29</span>
 </div>
 </header>
 <main id="main-content">
@@ -85,6 +85,7 @@ Cancellation</a></li>
 <li><a href="#sec-612-security-model">6.12 Security Model</a></li>
 <li><a href="#sec-613-bug-reporting-subsystem">6.13 Bug Reporting Subsystem</a></li>
 <li><a href="#sec-614-shortest-column-masonry-layout-with-gpu-accelerated-flip-reflow">6.14 Shortest-Column Masonry Layout with GPU-Accelerated FLIP Reflow</a></li>
+<li><a href="#sec-615-structured-registry-and-configuration-studio">6.15 Structured Registry &amp; Configuration Studio</a></li>
 </ul>
 </li>
 <li><a href="#sec-7-unified-models-registry">7. Unified Models Registry</a></li>
@@ -704,6 +705,36 @@ blurring on WebKit/WebView2 runtimes.</li>
 <li><strong>Edge-Case Resilience</strong>: Cancels stale animation frames on rapid click
 interruptions, respects <code>prefers-reduced-motion</code>, and handles multi-monitor
 DPI scaling transitions gracefully.</li>
+</ol>
+</section>
+
+<section id="sec-615-structured-registry-and-configuration-studio">
+<h3>6.15 Structured Registry &amp; Configuration Studio</h3>
+<p>The 7th sidebar workspace (<code>#tab-registry</code>, <code>RegistryStudioPanel.tsx</code>) provides
+a form-driven, schema-enforced control plane for <code>unified_data.yaml</code>,
+<code>unified_models_v2.yaml</code>, <code>config.yaml</code>, and both <code>presets.yaml</code> files without
+exposing <code>requirements-*.txt</code>, <code>package.json</code>, or <code>runtime_env.yaml</code> to the GUI:</p>
+<ol>
+<li><strong>Comment-Preserving AST Line-Span YAML Patching</strong>: Both <code>lemgendary-datasets</code>
+and <code>lemgendary-training-suite</code> use <code>yaml.compose()</code> node line spans to insert,
+update, or delete individual top-level entries or scalar leaves atomically with
+<code>.bak</code> snapshots, preserving inline comments and sibling formatting.</li>
+<li><strong>Non-Destructive Multi-Protocol Source Probing</strong>: Before saving or compiling a
+dataset, <code>POST /api/gui/registry/probe-sources</code> probes <code>kaggle://</code> (using
+stored credentials), <code>hf://</code>, <code>gh://</code>, <code>gdrive://</code>, <code>http(s)://</code>, <code>local</code>,
+and <code>mt5_terminal</code> references without downloading payloads.</li>
+<li><strong>7-Point Model-Dataset Compatibility &amp; Zero-VRAM Dry-Run</strong>: On model edits,
+<code>POST /api/gui/registry/models/validate</code> checks JSON Schema rules,
+<code>class_names</code> lockstep, metric consistency, cross-registry task compatibility
+(including Forex pair/timeframe subsets), dataclass <code>kwargs</code> introspection,
+and instantiates PyTorch architectures under <code>with torch.device("meta"):</code> to
+compute exact <code>parameters_m</code> and FP32 weight footprints without VRAM or
+pretrained weight downloads.</li>
+<li><strong>Strictly Registry-Only Deletion &amp; Conflict Guards</strong>: Deleting an entry
+modifies only the YAML registry (after <code>.bak</code> backup) and never touches
+<code>LemGendaryDatasets/</code> or <code>LemGendaryModels/</code> on disk; deletions referencing
+active jobs, model dependencies, or <code>default_preset</code> are blocked with <code>409
+Conflict</code>.</li>
 </ol>
 </section>
 

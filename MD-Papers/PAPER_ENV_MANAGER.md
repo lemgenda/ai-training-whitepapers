@@ -706,6 +706,19 @@ and dataset compilers operate in total environmental equilibrium.
 
 ---
 
+### 7.6 Strict GUI Manifest Allowlist & Backup Restore
+
+To prevent accidental dependency or runtime corruption from the desktop client,
+`env_manager/api/routes_manifests.py` restricts `manifest_targets()` strictly
+to the five YAML configuration files (`unified_data.yaml`,
+`datasets-presets.yaml`, `unified_models_v2.yaml`, `config.yaml`,
+`presets.yaml`). Dependency manifests (`requirements-*.txt`, `package.json`)
+and `runtime_env.yaml` are excluded from `/api/manifests/registry`, `/read`,
+`/validate`, and `/save` (returning `404 Not Found`) and remain CLI-managed via
+`lem-env`. Every write creates a `.bak` snapshot, enforces zero-emoji and
+relative-path invariants, and supports atomic rollback via
+`POST /api/manifests/restore-backup`.
+
 ## 8. Conclusion
 
 The LemGendary Environment Manager reduces environmental divergence across the

@@ -40,7 +40,7 @@
 <div class="meta">
 <span><strong>Parent Hub</strong>: <a href="ecosystem-architecture.html">Master Ecosystem Architecture</a></span>
 <span><strong>Version</strong>: <code>v16.9.125-STABLE</code> (LemGendary Dataset Compiler Suite)</span>
-<span><strong>Last audited</strong>: 2026-11-26</span>
+<span><strong>Last audited</strong>: 2026-11-29</span>
 </div>
 </header>
 <main id="main-content">
@@ -1963,6 +1963,14 @@ python cli.py verify --all --json
 # Enforce strict zero-warning policy in automated pipelines
 python cli.py verify --model retinaface_v2 --strict</code></pre>
 <p>The emitted telemetry structure encapsulates pass/fail status per contract, error lists, warning indicators, and sample statistics for upstream ingestion pipelines.</p>
+<h3>7.5 Registry &amp; Presets GUI Control Plane, AST YAML Patching &amp; Source Probing</h3>
+<p>The Dataset Compiler exposes <code>/api/gui/registry/*</code> (<code>api/routes/gui_registry.py</code>)
+to power the GUI <strong>Registry &amp; Config Studio</strong>:</p>
+<ul>
+<li><strong>Comment-Preserving AST YAML Patching (<code>core/yaml_patcher.py</code>)</strong>: Uses PyYAML <code>yaml.compose()</code> node line spans to insert, update, or delete dataset and preset entries atomically with <code>.bak</code> backups while preserving inline comments and sibling formatting.</li>
+<li><strong>Multi-Protocol Non-Destructive Source Probing (<code>services/source_prober.py</code>)</strong>: <code>POST /api/gui/registry/probe-sources</code> verifies reachability for <code>kaggle://</code> (using stored credentials), <code>hf://</code>, <code>gh://</code>, <code>gdrive://</code>, <code>http(s)://</code>, <code>local</code>, and <code>mt5_terminal</code> references without downloading payloads.</li>
+<li><strong>Registry-Only Delete &amp; Cross-Repo Reference Guards</strong>: Deleting a dataset modifies only <code>unified_data.yaml</code> (never touching <code>LemGendaryDatasets/</code>) and returns <code>409 Conflict</code> if any model in <code>unified_models_v2.yaml</code> references the dataset or a compile job is active. Deleting <code>default_preset</code> in <code>presets.yaml</code> (<code>core/presets_schema.py</code>) is similarly blocked with <code>409</code>.</li>
+</ul>
 <h2>8. Conclusion</h2>
 <p>The LemGendary Dataset Compiler Suite changes how generative AI manifolds are
 structured, scaled, and consumed. By automating the ingestion pipeline,
