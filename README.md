@@ -56,6 +56,10 @@
 
 ### v16.9.231 - Live GUI v2.10.82 Audit & Ecosystem Docs Alignment
 
+* **Training Suite Whitepaper Batch-Switch Sync (`PAPER_TRAINING_SUITE.md`,
+  `papers/training-suite-master.html`)**: Documented explicit `--batch-size N`
+  / GUI model card `target_effective_batch = N` propagation without pinned
+  `accumulation_steps` and Sawtooth Governor OOM auto-accumulation.
 * **Registry & Config Studio Manual Sync (`MANUAL_AI_STUDIO_GUI.md`,
   `papers/ai-studio-manual.html`)**: Updated Section 3.4 to document the 4
   streamlined Registry Studio sub-tabs (`Datasets`, `Models`, `Training

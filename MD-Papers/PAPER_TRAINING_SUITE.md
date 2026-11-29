@@ -1876,7 +1876,10 @@ $$
   configured values apply when the next epoch starts, are logged as
   `[SETTINGS] epoch N: ...` and appended to `settings_changes.jsonl`. The
   scheduler is rebuilt and fast-forwarded; a batch size is taken only when
-  `effective / batch` is an exact accumulation. `optimizer.grad_clip`
+  `effective / batch` is an exact accumulation, while an explicit
+  `--batch-size N` override (CLI or GUI model card) without pinned
+  `accumulation_steps` also updates `target_effective_batch = N` (with the
+  Sawtooth Governor auto-accumulating on OOM). `optimizer.grad_clip`
   (default 1.0) is a new setting.
 - **Resume Refusal Record**: a refused resume writes
   `LemGendaryModels/<model>/resume_refusal.json` (the refusal text and the

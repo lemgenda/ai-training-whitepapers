@@ -1855,7 +1855,11 @@ checkpoint's, so a mid-epoch resume replays the recorded batch order; the
 configured values apply when the next epoch starts, are logged as
 <code>[SETTINGS] epoch N: ...</code> and appended to <code>settings_changes.jsonl</code>. The
 scheduler is rebuilt and fast-forwarded; a batch size is taken only when
-<code>effective / batch</code> is an exact accumulation. <code>optimizer.grad_clip</code>
+<code>effective / batch</code> is an exact accumulation, while an explicit
+<code>--batch-size N</code> override (CLI or GUI model card) without pinned
+<code>accumulation_steps</code> also updates
+<code>target_effective_batch = N</code> (with the Sawtooth Governor
+auto-accumulating on OOM). <code>optimizer.grad_clip</code>
 (default 1.0) is a new setting.</li>
 <li><strong>Resume Refusal Record</strong>: a refused resume writes
 <code>LemGendaryModels/&lt;model&gt;/resume_refusal.json</code> (the refusal text and the
