@@ -16,9 +16,10 @@
   CLI commands (`lemtrain train MODEL_KEY`), API routes
   (`POST /api/training/train`) and GUI control IDs, plus the platform
   capabilities: Bug Report Tool (`POST /api/bug-report`, screen recording in
-  the desktop app on Windows), the sidecar security contract (Origin Guard and
-  Client Header), Pareto Model Soup, the Ecosystem Registry, Stochastic Weight
-  Averaging, the FID Re-evaluation Tool, shard-window sampling, Kaggle Cloud
+  the desktop app on Windows, macOS, and Linux), the sidecar security
+  contract (Origin Guard and Client Header), Pareto Model Soup, the
+  Ecosystem Registry, Stochastic Weight Averaging, the FID Re-evaluation Tool,
+  shard-window sampling, Kaggle Cloud
   Training and Frozen Run Settings.
 * **Current baselines** - LemGendary Environment Manager v16.9.87, LemGendary
   Dataset Compiler Suite v16.9.118, LemGendary Model Training Suite v16.9.244,
