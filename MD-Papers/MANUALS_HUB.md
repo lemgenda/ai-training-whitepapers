@@ -43,6 +43,10 @@ checkpoint validation across universal hardware.
 * **Master API**: Primary Role: Multi-sidecar background daemons, telemetry
   streaming; Target Protocol: HTTP REST / WebSocket; Authoritative Manual:
   [Master API Manual](./MANUAL_API.md)
+* **Master Configurations**: Primary Role: Declarative YAML parameter schema,
+  governor limits, SOTA targets, container policies; Target Protocol: YAML AST /
+  ruamel.yaml; Authoritative Manual:
+  [Master Configurations Manual](./MANUAL_CONFIGURATIONS.md)
 
 ---
 

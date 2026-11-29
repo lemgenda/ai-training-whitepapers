@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LemGendary Ecosystem: Master Configuration Files Reference Manual - Category 03 | LemGendary AI Documentation Hub | Master Operations Manual">
+<link rel="canonical" href="https://docs.lemgenda.hr/papers/manual-configurations.html">
+<meta property="og:title" content="LemGendary Ecosystem: Master Configuration Files Reference Manual">
+<meta property="og:description" content="LemGendary Ecosystem: Master Configuration Files Reference Manual - Category 03 | LemGendary AI Documentation Hub | Master Operations Manual">
+<meta property="og:url" content="https://docs.lemgenda.hr/papers/manual-configurations.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LemGendary Ecosystem: Master Configuration Files Reference Manual">
+<meta name="twitter:description" content="LemGendary Ecosystem: Master Configuration Files Reference Manual - Category 03 | LemGendary AI Documentation Hub | Master Operations Manual">
+<title>LemGendary Ecosystem: Master Configuration Files Reference Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="container">
+<div class="tabs-nav">
+<a href="../index.html" class="tab-link">Hub Index</a>
+<a href="manuals-hub.html" class="tab-link">Manuals Hub</a>
+<a href="ai-studio-manual.html" class="tab-link">AI Studio GUI Manual</a>
+<a href="cli-manual.html" class="tab-link">Master CLI Manual</a>
+<a href="api-manual.html" class="tab-link">Master API Manual</a>
+<a href="manual-configurations.html" class="tab-link active">Configurations Manual</a>
+</div>
+<header>
+<h1>LemGendary Ecosystem: Master Configuration Files Reference Manual</h1>
+<p class="subtitle">Category 03 | LemGendary AI Documentation Hub | Master Operations Manual</p>
+<div class="meta"><span><strong>Author</strong>: Lem Treursic · <strong>Version</strong>: <code>v16.9.254-STABLE</code> · <strong>Last audited</strong>: 2026-11-29 · <strong>Scope</strong>: <code>config.yaml</code>, <code>unified_models_v2.yaml</code>, <code>unified_data.yaml</code> · <strong>Parent Authority</strong>: <a href="ecosystem-architecture.html">Master Ecosystem Architecture</a> · <a href="manuals-hub.html">Master Operations Manuals Hub</a></span></div>
+</header>
+<main id="main-content">
+<nav class="toc-sidebar" aria-label="Table of Contents">
+<a href="../index.html" class="toc-brand"><img src="../assets/lemgenda-icon.svg" alt="LemGendary AI Documentation Hub"></a>
+<h4>Table of Contents</h4>
+<ul>
+<li><a href="../index.html" class="toc-link-accent">Back to Index</a></li>
+<li><a href="manuals-hub.html" class="toc-link-secondary">Manuals Hub</a></li>
+<li><a href="#sec-1">1. Executive Overview &amp; Governance Rules</a></li>
+<li><a href="#sec-2">2. Architectural Configuration Hierarchy</a></li>
+<li><a href="#sec-3">3. Global Training Suite Configuration (config.yaml)</a></li>
+<li><a href="#sec-4">4. Model Architecture Registry (unified_models_v2.yaml)</a></li>
+<li><a href="#sec-5">5. Dataset Compilation Registry (unified_data.yaml)</a></li>
+<li><a href="#sec-6">6. GUI Registry Studio Integration</a></li>
+<li><a href="#sec-7">7. Audit, Verification &amp; Invariant Enforcement</a></li>
+<li><a href="#sec-8">8. Version History &amp; Changelog</a></li>
+</ul>
+</nav>
+<article class="content">
+<p># LemGendary Ecosystem: Master Configuration Files Reference Manual</p>
+<p>## Category 03 MANUALS | LemGendary AI Documentation Hub</p>
+<p>**Author**: Lem Treursic · **Version**: <code>v16.9.254-STABLE</code> · **Last audited**:</p>
+<p>2026-11-29 · **Status**: Canonical</p>
+<section id="sec-1"><h2>1. Executive Overview &amp; Governance Rules</h2>
+<p>The LemGendary AI Ecosystem utilizes three canonical YAML configuration</p>
+<p>artifacts to govern all aspects of data compilation, neural architecture</p>
+<p>instantiations, hardware acceleration, and training lifecycle governance:</p>
+<ol>
+<li><code>config.yaml</code> located at <code>lemgendary-training-suite/config.yaml</code>: The runtime</li>
+</ol>
+<p>governor specifying hardware capabilities, VRAM limits, Sawtooth Governor</p>
+<p>dynamics, cloud session limits, epoch budgets, and SWA scheduling.</p>
+<ol>
+<li><code>unified_models_v2.yaml</code> located at</li>
+</ol>
+<p><code>lemgendary-training-suite/unified_models_v2.yaml</code>: The architecture</p>
+<p>registry defining every registered model, its factory constructor, loss</p>
+<p>functions, optimizers, learning rate schedules, and empirical SOTA target</p>
+<p>thresholds.</p>
+<ol>
+<li><code>unified_data.yaml</code> located at <code>lemgendary-datasets/unified_data.yaml</code>: The</li>
+</ol>
+<p>dataset registry specifying source acquisitions, container formats</p>
+<p>(WebDataset, Parquet, JSONL), synthetic degradation regimes, and validation</p>
+<p>splits.</p>
+<h3>Governance Invariants</h3>
+<ul>
+<li>**No Emojis Anywhere**: Prohibited in all comments, keys, descriptions, or</li>
+</ul>
+<p>documentation.</p>
+<ul>
+<li>**Path Governance**: Absolute paths are forbidden. All paths must resolve</li>
+</ul>
+<p>relative to repository roots.</p>
+<ul>
+<li>**Round-Trip Fidelity**: YAML files must be parsed and serialized with</li>
+</ul>
+<p>comments preserved (using <code>ruamel.yaml</code> in Python and canonical AST</p>
+<p>representation).</p>
+<ul>
+<li>**Audit Consistency**: All models must declare empirical <code>sota_targets</code> for</li>
+</ul>
+<p>post-training auditing and ratchet progression.</p>
+</section>
+<section id="sec-2"><h2>2. Architectural Configuration Hierarchy</h2>
+<p>The following ASCII diagram illustrates the operational hierarchy between</p>
+<p>configuration files, compilation engines, the Training Suite runtime, and the</p>
+<p>GUI Studio:</p>
+<pre><code>
++-----------------------------------------------------------------------------+
+|                     LemGendary AI Studio GUI (v2.10.82)                     |
+|        Registry Studio: Models Registry | Datasets Registry | Suite Config   |
++-----------------------------------------------------------------------------+
+         |                                   |                       |
+         v                                   v                       v
++---------------------+             +-----------------+     +-----------------+
+|unified_models_v2    |             |unified_data.yaml|     |   config.yaml   |
+|   (24 Models SOTA)  |             |(21 Datasets)    |     |(Hardware, Gov)  |
++---------------------+             +-----------------+     +-----------------+
+         |                                   |                       |
+         v                                   v                       v
++---------------------+             +-----------------+              |
+| models/factory.py   |             | WebDataset      |              |
+| PyTorch Arcs        |             | Shard Containers|              |
++---------------------+             +-----------------+              |
+         \                                   /                       |
+          \                                 /                        |
+           v                               v                         v
++-----------------------------------------------------------------------------+
+|                    lemgendary-training-suite (lemtrain)                     |
+|          Core Training Loop, Sawtooth Governor &amp; Monotonic Ratchet          |
++-----------------------------------------------------------------------------+
+</code></pre>
+</section>
+<section id="sec-3"><h2>3. Global Training Suite Configuration (config.yaml)</h2>
+<h3>3.1 Identity &amp; Global Pointers</h3>
+<ul>
+<li><code>unified_models</code> (string): Specifies the model registry file relative to the</li>
+</ul>
+<p>suite root. Default: <code>unified_models_v2.yaml</code>.</p>
+<h3>3.2 Hardware Profiles &amp; Allocation (hardware)</h3>
+<ul>
+<li><code>target_device</code> (string): Primary accelerator backend. Allowed values:</li>
+</ul>
+<p><code>cuda</code>, <code>directml</code>, <code>cpu</code>, <code>mps</code>, <code>xla</code>.</p>
+<ul>
+<li><code>enable_expandable_segments</code> (boolean): Configures PyTorch CUDA memory</li>
+</ul>
+<p>allocator</p>
+<p>(<code>torch.cuda.memory._set_allocator_settings('expandable_segments:True')</code>)</p>
+<p>to combat VRAM fragmentation during large batch runs.</p>
+<ul>
+<li><code>num_workers</code> (string or integer): Number of DataLoader worker threads.</li>
+</ul>
+<p>Accepts <code>auto</code> (managed dynamically by platform: 0 on Windows to avoid IPC</p>
+<p>stalls, 4 on Linux/Kaggle/Colab).</p>
+<ul>
+<li><code>val_num_workers</code> (string or integer): DataLoader workers allocated strictly</li>
+</ul>
+<p>to validation pipelines. Accepts <code>auto</code> (0 on Windows, 1-2 on Linux).</p>
+<ul>
+<li><code>pin_memory</code> (boolean): Pins page-locked CPU memory during tensor staging,</li>
+</ul>
+<p>accelerating host-to-device transfers over PCIe.</p>
+<ul>
+<li><code>use_fp16</code> (boolean): Master switch enabling Automatic Mixed Precision (AMP)</li>
+</ul>
+<p>when supported by architecture and GPU compute tier.</p>
+<h3>3.3 Sawtooth VRAM Governor &amp; Dynamic Manifold (governor)</h3>
+<ul>
+<li><code>manifold.resolution_stride</code> (integer): Universal spatial rung increment in</li>
+</ul>
+<p>pixels (e.g. 128px) applied during dynamic resolution progression.</p>
+<ul>
+<li><code>manifold.max_resolution</code> (integer): Hard ceiling for spatial resolution</li>
+</ul>
+<p>during curriculum scaling (e.g. 1024px).</p>
+<ul>
+<li><code>manifold.initial_fraction</code> (float): Fraction of dataset samples exposed at</li>
+</ul>
+<p>the initial resolution rung (typical default: 0.15).</p>
+<ul>
+<li><code>manifold.fraction_increment</code> (float): Dataset variety expansion step size</li>
+</ul>
+<p>upon reaching plateau stability (e.g. 0.20).</p>
+<ul>
+<li><code>manifold.maturity_soak</code> (integer): Mandatory minimum epochs spent at a</li>
+</ul>
+<p>resolution rung before evaluating advancement criteria (default: 5).</p>
+<ul>
+<li><code>manifold.plateau_patience</code> (integer): Consecutive non-improving epochs</li>
+</ul>
+<p>triggering next curriculum advancement (default: 6).</p>
+<ul>
+<li><code>emergency_breakout_threshold</code> (float): Relative quality degradation ratio</li>
+</ul>
+<p>(e.g. 0.10 for 10% drop) that shatters governor locks and triggers rollback to</p>
+<p>last checkpoint.</p>
+<ul>
+<li><code>jolt_cooldown_epochs</code> (integer): Cooldown period preventing repeated</li>
+</ul>
+<p>disturbance jolts following an emergency breakout (default: 5).</p>
+<ul>
+<li><code>sharpening_cooling_rate</code> (float): Exponential decay factor applied to edge</li>
+</ul>
+<p>and frequency loss scalers (default: 0.98).</p>
+<ul>
+<li><code>stabilization_lock_epochs</code> (integer): Number of epochs to freeze learning</li>
+</ul>
+<p>rate and batch sizes after recovering from instability (default: 3).</p>
+<ul>
+<li><code>logit_clamp</code> (float): Absolute ceiling for classification and attention</li>
+</ul>
+<p>logits to avoid floating-point overflow under FP16 (default: 10.0).</p>
+<ul>
+<li><code>quality_anchor_recalibration.above</code> (float): Threshold above which legacy</li>
+</ul>
+<p>quality metric scores are identified as artificial artifacts.</p>
+<ul>
+<li><code>quality_anchor_recalibration.reset_to</code> (float): Value to which anomalous</li>
+</ul>
+<p>legacy anchors are clamped upon resuming training.</p>
+<h3>3.4 Cloud Session &amp; Deadline Management (kaggle_session)</h3>
+<ul>
+<li><code>limit_hours</code> (float): Total wall-clock runtime allowance before session</li>
+</ul>
+<p>termination (e.g. 12.0 for Kaggle GPU quotas).</p>
+<ul>
+<li><code>margin_minutes</code> (integer): Safety lead time in minutes before <code>limit_hours</code></li>
+</ul>
+<p>to trigger graceful checkpointing, progress synchronization, and clean</p>
+<p>shutdown</p>
+<p>(default: 30).</p>
+<ul>
+<li><code>auto_resume</code> (boolean): Enables the background daemon to queue and push a</li>
+</ul>
+<p>follow-up kernel run upon reaching a session deadline.</p>
+<ul>
+<li><code>max_resumes</code> (integer): Maximum number of sequential cloud auto-resumptions</li>
+</ul>
+<p>permitted (default: 3).</p>
+<h3>3.5 Fleet Synchronization &amp; Distributed Backup (fleet)</h3>
+<ul>
+<li><code>auto_sync</code> (boolean): Toggles automatic cloud and model hub synchronization.</li>
+<li><code>kaggle_sync_every_epochs</code> (integer): Cadence for uploading <code>pytorch/default</code></li>
+</ul>
+<p>payloads to Kaggle Model Hub (0: disable periodic sync).</p>
+<ul>
+<li><code>kaggle_sync_on_best</code> (boolean): Forces an immediate model upload whenever a</li>
+</ul>
+<p>new monotonic ratchet best checkpoint is saved.</p>
+<ul>
+<li><code>force_kaggle_sync</code> (boolean): Triggers remote sync even when executing on a</li>
+</ul>
+<p>local workstation.</p>
+<ul>
+<li><code>retry_attempts</code> (integer): Retry quota for network transfer interruptions</li>
+</ul>
+<p>(default: 3).</p>
+<ul>
+<li><code>model_hub_repo</code> (string): Git or HTTPS URL for the remote model hub</li>
+</ul>
+<p>repository.</p>
+<ul>
+<li><code>failure_log</code> (string): Relative path to the JSON file logging sync errors</li>
+</ul>
+<p>(<code>fleet_failure_report.json</code>).</p>
+<ul>
+<li><code>google_drive_folder_id</code> (string): Target Google Drive directory identifier</li>
+</ul>
+<p>for backup archives.</p>
+<ul>
+<li><code>google_drive_folder_url</code> (string): Browser link to the Google Drive storage</li>
+</ul>
+<p>repository.</p>
+<ul>
+<li><code>google_drive_sync</code> (boolean): Enables background upload of training vaults to</li>
+</ul>
+<p>Google Drive.</p>
+<ul>
+<li><code>google_drive_token_file</code> (string): Relative path to authenticated OAuth</li>
+</ul>
+<p>credentials token file.</p>
+<ul>
+<li><code>sync_exit_timeout_sec</code> (integer): Maximum seconds to wait at process exit for</li>
+</ul>
+<p>background upload threads to complete (default: 300).</p>
+<h3>3.6 Path Governance (paths)</h3>
+<ul>
+<li><code>datasets_root</code> (string): Relative filesystem path from the training suite</li>
+</ul>
+<p>root to compiled datasets. Default: <code>../LemGendaryDatasets</code>.</p>
+<h3>3.7 Runtime Fallbacks (defaults)</h3>
+<ul>
+<li><code>img_size</code> (string or integer): Default spatial resolution for training</li>
+</ul>
+<p>pipelines when unspecified in model config (<code>auto</code> or integer px).</p>
+<ul>
+<li><code>batch_size</code> (string or integer): Fallback micro-batch size. Default: <code>auto</code></li>
+</ul>
+<p>(managed by dynamic hardware VRAM probe).</p>
+<ul>
+<li><code>lr</code> (float): Default initial learning rate when unspecified. Default:</li>
+</ul>
+<p>0.00025.</p>
+<ul>
+<li><code>epochs</code> (integer): Default total epoch training budget. Default: 300.</li>
+<li><code>patience</code> (integer): Maximum non-improving validation epochs before early</li>
+</ul>
+<p>termination. Default: 100.</p>
+<h3>3.8 Epoch Budget Governance (training_budget)</h3>
+<ul>
+<li><code>extension_epochs</code> (integer): Number of additional epochs granted when</li>
+</ul>
+<p>training budget expires while the governor indicates continued positive loss</p>
+<p>convergence.</p>
+<ul>
+<li><code>max_extension_epochs</code> (integer): Absolute cap on cumulative auto-extensions.</li>
+</ul>
+<p>Set to 0 to disable automatic budget expansion.</p>
+<h3>3.9 Stochastic Weight Averaging (swa)</h3>
+<ul>
+<li><code>enabled</code> (boolean): Activates PyTorch SWA weight averaging during final</li>
+</ul>
+<p>training stages.</p>
+<ul>
+<li><code>start_epoch</code> (integer or null): Explicit epoch to begin accumulating SWA</li>
+</ul>
+<p>weights (takes precedence over <code>start_fraction</code>).</p>
+<ul>
+<li><code>start_fraction</code> (float): Fraction of total epoch budget after which SWA</li>
+</ul>
+<p>begins (default: 0.75).</p>
+<ul>
+<li><code>swa_lr</code> (float or null): Dedicated learning rate for SWA steps (null retains</li>
+</ul>
+<p>primary scheduler).</p>
+<ul>
+<li><code>anneal_epochs</code> (integer): Number of epochs to anneal LR down to <code>swa_lr</code></li>
+</ul>
+<p>(default: 5).</p>
+<ul>
+<li><code>anneal_strategy</code> (string): Annealing function: <code>cos</code> or <code>linear</code>.</li>
+<li><code>update_every</code> (integer): Epoch frequency for collecting model weight</li>
+</ul>
+<p>snapshots (default: 1).</p>
+<ul>
+<li><code>eval_every</code> (integer): Epoch frequency for validating the SWA model (0</li>
+</ul>
+<p>evaluates only at run completion).</p>
+<ul>
+<li><code>bn_update_batches</code> (integer or null): Number of training batches used to</li>
+</ul>
+<p>recompute BatchNorm running statistics before SWA evaluation.</p>
+<h3>3.10 Shard Locality &amp; Streaming Sampler (data.locality)</h3>
+<ul>
+<li><code>window_shards</code> (integer): Number of WebDataset tar shards prefetched into</li>
+</ul>
+<p>host</p>
+<p>memory window cache to optimize sequential reads (default: 4).</p>
+<ul>
+<li><code>fraction_block_size</code> (integer): Contiguous sample block size read from each</li>
+</ul>
+<p>shard under partial curriculum regimes (default: 256).</p>
+<h3>3.11 Execution Matrix &amp; Suffix Routing (execution)</h3>
+<ul>
+<li><code>mode</code> (string): Active runtime execution mode. Allowed choices: <code>training</code>,</li>
+</ul>
+<p><code>single_epoch_test</code>, <code>vetting</code>.</p>
+<ul>
+<li><code>suffixes</code> (dictionary): Defines name suffixes appended to experiment tags for</li>
+</ul>
+<p>each execution mode (e.g. <code>training: Large</code>, <code>single_epoch_test: Large</code>).</p>
+</section>
+<section id="sec-4"><h2>4. Model Architecture Registry (unified_models_v2.yaml)</h2>
+<h3>4.1 Model Identity &amp; Metadata</h3>
+<ul>
+<li><code>name</code> (string): Canonical human-readable display name.</li>
+<li><code>status</code> (string): Lifecycle state: <code>ACTIVE</code>, <code>TRAINING</code>, <code>EVALUATING</code>,</li>
+</ul>
+<p><code>PRODUCTION</code>, <code>FROZEN</code>, <code>DEPRECATED</code>, <code>VALIDATED</code>, <code>DATASET_READY</code>.</p>
+<ul>
+<li><code>category</code> (string): Functional task family (e.g. <code>restoration</code>, <code>forex</code>,</li>
+</ul>
+<p><code>detection</code>, <code>face_detection</code>, <code>classification</code>, <code>llm</code>).</p>
+<ul>
+<li><code>architecture_type</code> (string): Descriptive backbone classification (e.g.</li>
+</ul>
+<p><code>NAFNet-Width32</code>, <code>MobileNetV3-Small-SSD</code>).</p>
+<ul>
+<li><code>description</code> (string): Detailed technical summary of architectural purpose</li>
+</ul>
+<p>and structural design.</p>
+<ul>
+<li><code>academic_reference</code> (string): Primary arXiv ID, DOI, or publication</li>
+</ul>
+<p>reference.</p>
+<ul>
+<li><code>version</code> (string): Model specification version identifier.</li>
+</ul>
+<h3>4.2 Factory Architecture &amp; Constructor kwargs</h3>
+<ul>
+<li><code>class_name</code> (string): Python class registered in <code>models/factory.py</code> (e.g.</li>
+</ul>
+<p><code>NAFNet</code>, <code>RetinaFace</code>, <code>NIMA</code>, <code>YOLOv8n</code>).</p>
+<ul>
+<li><code>kwargs</code> (dictionary): Parameters passed directly to the model constructor</li>
+</ul>
+<p>class.</p>
+<ul>
+<li><code>input_size</code> (list of integers): Tensor input dimensions in <code>[channels,</code></li>
+</ul>
+<p>height, width]<code> format (e.g. </code>[3, 256, 256]<code>).</code></p>
+<ul>
+<li><code>output_names</code> (list of strings): Symbolic names for network output heads.</li>
+<li><code>num_classes</code> (integer): Target prediction class count for classification and</li>
+</ul>
+<p>detection heads.</p>
+<h3>4.3 Dataset Binding &amp; Task Compatibility</h3>
+<ul>
+<li><code>dataset_type</code> (string): Expected domain dataset structure: <code>vision</code>, <code>forex</code>,</li>
+</ul>
+<p><code>llm</code>, <code>paired_images</code>.</p>
+<ul>
+<li><code>canonical_format</code> (string): Ingestion container: <code>webdataset</code>, <code>parquet</code>,</li>
+</ul>
+<p><code>jsonl</code>, <code>directory</code>.</p>
+<ul>
+<li><code>datasets</code> (list of strings): Modernized dataset folder names or registry</li>
+</ul>
+<p>keys from <code>unified_data.yaml</code> attached to this model.</p>
+<ul>
+<li><code>val_resolution</code> (integer or null): Validation image resolution override (px).</li>
+</ul>
+<h3>4.4 Optimizer, Scheduler &amp; Precision Policies</h3>
+<ul>
+<li><code>optimizer.type</code> (string): Optimization algorithm: <code>adamw</code>, <code>adam</code>, <code>sgd</code>,</li>
+</ul>
+<p><code>lion</code>.</p>
+<ul>
+<li><code>optimizer.lr</code> (float): Base optimizer learning rate.</li>
+<li><code>optimizer.weight_decay</code> (float): L2 regularization factor.</li>
+<li><code>lr_schedule.type</code> (string): Learning rate schedule: <code>cosine</code>, <code>plateau</code>,</li>
+</ul>
+<p><code>linear</code>, <code>constant</code>.</p>
+<ul>
+<li><code>lr_schedule.warmup_epochs</code> (integer): Linear learning rate warmup duration.</li>
+<li><code>lr_schedule.min_lr</code> (float): Minimum learning rate floor after decay.</li>
+<li><code>loss_fn</code> (string): Registered loss objective function (e.g.</li>
+</ul>
+<p><code>l1_charbonnier</code>, <code>emd</code>, <code>focal_loss</code>, <code>cross_entropy</code>).</p>
+<ul>
+<li><code>precision</code> (string): Numeric execution precision: <code>amp_fp16</code>, <code>amp_bf16</code>,</li>
+</ul>
+<p><code>fp32</code>, <code>int8</code>.</p>
+<ul>
+<li><code>batch_size</code> (string or integer): Per-step batch size (<code>auto</code> invokes Sawtooth</li>
+</ul>
+<p>dynamic scaling).</p>
+<ul>
+<li><code>seed</code> (integer): PRNG seed ensuring reproducible data splits and parameter</li>
+</ul>
+<p>initializations.</p>
+<h3>4.5 Benchmark Targets (sota_targets) &amp; Ratchet Metrics</h3>
+<ul>
+<li><code>sota_targets</code> (dictionary): Key-value map specifying the quantitative metric</li>
+</ul>
+<p>thresholds required for SOTA status (e.g. <code>{psnr: 34.50, ssim: 0.945}</code>).</p>
+<ul>
+<li><code>sota_targets_note</code> (string): Notes explaining benchmark provenance and</li>
+</ul>
+<p>validation protocol.</p>
+<ul>
+<li><code>sota_targets_provisional</code> (boolean): Flag indicating whether targets are</li>
+</ul>
+<p>initial hypotheses pending empirical validation.</p>
+<ul>
+<li><code>validation_suite.primary_metric</code> (string): The single primary metric</li>
+</ul>
+<p>monitored by the monotonic ratchet.</p>
+<ul>
+<li><code>validation_suite.metrics</code> (list of strings): All metrics computed during</li>
+</ul>
+<p>periodic evaluation runs.</p>
+<ul>
+<li><code>checkpoint_policy.metric</code> (string): Checkpoint selection metric</li>
+</ul>
+<p>(synchronized with <code>primary_metric</code>).</p>
+<ul>
+<li><code>checkpoint_policy.mode</code> (string): Optimization direction: <code>max</code> (higher is</li>
+</ul>
+<p>better, e.g. PSNR, AP50) or <code>min</code> (lower is better, e.g. MAE, LPIPS).</p>
+<h3>4.6 Compilation Export &amp; Checkpoint Policies</h3>
+<ul>
+<li><code>export_targets</code> (list of strings): Target compilation formats:</li>
+</ul>
+<p><code>pytorch_fp32</code>, <code>onnx_fp32</code>, <code>onnx_fp16</code>, <code>openvino_fp16</code>, <code>coreml</code>,</p>
+<p><code>tensorrt</code>.</p>
+<ul>
+<li><code>checkpoint_policy.save_best</code> (boolean): Automatically preserve weights when</li>
+</ul>
+<p>primary metric achieves an all-time record.</p>
+<ul>
+<li><code>checkpoint_policy.save_last</code> (boolean): Always maintain the latest epoch</li>
+</ul>
+<p>weights for seamless resume.</p>
+<h3>4.7 Cloud Hub &amp; Kaggle Accelerator Metadata</h3>
+<ul>
+<li><code>kaggle_accelerator</code> (string): Designated hardware accelerator for Kaggle</li>
+</ul>
+<p>execution (e.g. <code>GPU T4 x2</code>, <code>GPU P100</code>).</p>
+<ul>
+<li><code>kaggle_metadata</code> (dictionary): Remote repository IDs, kernel slugs, and cloud</li>
+</ul>
+<p>tags.</p>
+</section>
+<section id="sec-5"><h2>5. Dataset Compilation Registry (unified_data.yaml)</h2>
+<h3>5.1 Dataset Identity, Metadata &amp; Provenance</h3>
+<ul>
+<li><code>title</code> (string): Formal academic or public dataset name.</li>
+<li><code>subtitle</code> (string): One-line summary of content scope.</li>
+<li><code>name</code> (string): Short identifier used for filenames and folder derivations.</li>
+<li><code>author</code> (string): Organization, laboratory, or author responsible for dataset</li>
+</ul>
+<p>creation.</p>
+<ul>
+<li><code>license</code> (string): Licensing terms (e.g. <code>CC-BY-4.0</code>, <code>MIT</code>, <code>Academic</code></li>
+</ul>
+<p>Research Only<code>).</code></p>
+<ul>
+<li><code>storage_size_approx</code> (string): Estimated disk footprint when compiled into</li>
+</ul>
+<p>containers.</p>
+<ul>
+<li><code>keywords</code> (list of strings): Search tags and taxonomy classifications.</li>
+<li><code>citations</code> (list of strings): Bibliographic citations for publications</li>
+</ul>
+<p>utilizing the dataset.</p>
+<ul>
+<li><code>is_private</code> (boolean): Flag denoting whether access is restricted to internal</li>
+</ul>
+<p>environments.</p>
+<h3>5.2 Acquisition Modes &amp; Upstream References (refs)</h3>
+<ul>
+<li><code>acquisition_mode</code> (string): Ingestion protocol: <code>kaggle</code>, <code>url</code>,</li>
+</ul>
+<p><code>local_directory</code>, <code>huggingface</code>.</p>
+<ul>
+<li><code>kaggle_ref</code> (string): Kaggle dataset URI (e.g.</li>
+</ul>
+<p><code>kaggle://username/dataset-slug</code>).</p>
+<ul>
+<li><code>refs</code> (list of objects): Direct source links with tag attributes:</li>
+<li><code>ref</code> (string): Direct HTTP/HTTPS download link, cloud bucket URI, or</li>
+</ul>
+<p>relative path.</p>
+<ul>
+<li><code>tag</code> (string): Content filtering classification (<code>sfw</code>, <code>nsfw</code>).</li>
+</ul>
+<h3>5.3 Container Formats, Sharding &amp; Modernization</h3>
+<ul>
+<li><code>canonical_format</code> (string): Preferred container: <code>webdataset</code>, <code>parquet</code>,</li>
+</ul>
+<p><code>jsonl</code>.</p>
+<ul>
+<li><code>container.primary</code> (string): Container packaging type.</li>
+<li><code>modernized_folder</code> (string): Compiled output directory under</li>
+</ul>
+<p><code>LemGendaryDatasets/</code> (e.g. <code>LemGendizedDIV2K</code>).</p>
+<ul>
+<li><code>val_split</code> (float): Proportion of samples reserved for validation (typical:</li>
+</ul>
+<p>0.10 to 0.15).</p>
+<h3>5.4 Labeling, Vetting &amp; Degradation Pipelines</h3>
+<ul>
+<li><code>labeling</code> (boolean): Enables automatic labeling models during shard creation.</li>
+<li><code>vetting</code> (boolean): Enables automated quality filtering for corrupted or</li>
+</ul>
+<p>out-of-distribution items.</p>
+<ul>
+<li><code>degradation_regime</code> (string): Synthetic degradation profile for</li>
+</ul>
+<p>super-resolution and restoration pairs (e.g. <code>bicubic_downsample</code>,</p>
+<p><code>motion_blur</code>, <code>low_light_noise</code>).</p>
+<h3>5.5 Domain-Specific Configurations (Forex, LLM, Vision)</h3>
+<ul>
+<li>**Forex**:</li>
+<li><code>pairs</code> (list of strings): Currency ticker symbols included in the dataset</li>
+</ul>
+<p>(e.g. <code>EURUSD</code>, <code>GBPUSD</code>).</p>
+<ul>
+<li><code>timeframe_rungs</code> (list of integers): Minute bar frequencies for feature</li>
+</ul>
+<p>calculation (e.g. <code>[5, 15, 60, 240]</code>).</p>
+<ul>
+<li><code>lookback_bars</code> (integer): Historical sequence window length for recurrent</li>
+</ul>
+<p>inputs.</p>
+<ul>
+<li>**LLM Instruction Tuning**:</li>
+<li><code>llm_pipeline</code> (dictionary): Tokenizer parameters, max sequence length,</li>
+</ul>
+<p>prompt formatting masks.</p>
+</section>
+<section id="sec-6"><h2>6. GUI Registry Studio Integration</h2>
+<p>The LemGendary AI Studio GUI (v2.10.82) provides three visual subtabs inside the</p>
+<p>**Registry Studio** panel (<code>src/components/registry/</code>) that reflect every</p>
+<p>parameter documented in this manual:</p>
+<ol>
+<li>**Models Registry (<code>ModelsRegistryTab.tsx</code>)**:</li>
+</ol>
+<ul>
+<li>Visual inspection and editing of all 24 registered architectures in</li>
+</ul>
+<p><code>unified_models_v2.yaml</code>.</p>
+<ul>
+<li>Comprehensive **Benchmark Targets (<code>sota_targets</code>) &amp; Ratchet Metrics**</li>
+</ul>
+<p>table allowing adding, modifying, and deleting SOTA target thresholds.</p>
+<ul>
+<li>One-click primary ratchet metric assignment button.</li>
+<li>Direct controls for canonical format, Kaggle accelerators, validation</li>
+</ul>
+<p>resolutions, export targets, and academic citations.</p>
+<ol>
+<li>**Datasets Registry (<code>DatasetsRegistryTab.tsx</code>)**:</li>
+</ol>
+<ul>
+<li>Complete visual management for all datasets in <code>unified_data.yaml</code>.</li>
+<li>Source reference checking via live URL probe requests.</li>
+<li>Detailed metadata inputs: Title, Subtitle, Author, License, Storage Size,</li>
+</ul>
+<p>Keywords, and Citations.</p>
+<ul>
+<li>Forex and Vision specialized parameter editors.</li>
+</ul>
+<ol>
+<li>**Training Suite Config (<code>SuiteConfigTab.tsx</code>)**:</li>
+</ol>
+<ul>
+<li>Live editor for <code>config.yaml</code> with syntax validation and inline comment</li>
+</ul>
+<p>preservation.</p>
+<ul>
+<li>Visual controls for Hardware, Dynamic Manifold, Kaggle Session, Fleet Sync,</li>
+</ul>
+<p>Budget Extensions, SWA, Locality Sharding, and Execution Matrix.</p>
+</section>
+<section id="sec-7"><h2>7. Audit, Verification &amp; Invariant Enforcement</h2>
+<p>To prevent configuration drift, the ecosystem employs automated pre-flight</p>
+<p>audit routines:</p>
+<ul>
+<li><code>python cli.py audit</code> executes meta-device shape checks against all declared</li>
+</ul>
+<p>models.</p>
+<ul>
+<li>Monotonic ratchet validation asserts that checkpoint metric improvements</li>
+</ul>
+<p>satisfy declared <code>sota_targets</code>.</p>
+<ul>
+<li>Round-trip YAML parsers ensure no comments or formatting are dropped during</li>
+</ul>
+<p>GUI mutations.</p>
+</section>
+<section id="sec-8"><h2>8. Version History &amp; Changelog</h2>
+<ul>
+<li>**v16.9.254-STABLE** (2026-11-29):</li>
+<li>Initial canonical publication of Master Configurations Reference Manual.</li>
+<li>Full parameter coverage across <code>config.yaml</code>, <code>unified_models_v2.yaml</code>, and</li>
+</ul>
+<p><code>unified_data.yaml</code>.</p>
+<ul>
+<li>Synchronized with GUI Registry Studio SOTA targets editor.</li>
+</ul>
+</section>
+</article>
+</main>
+</div>
+</body>
+</html>

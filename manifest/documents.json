@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "document_baseline": "v16.9.231-STABLE",
   "last_audited": "2026-11-29",
-  "total_publications": 48,
+  "total_publications": 49,
   "author": "Lem Treursic",
   "documents": [
     {
@@ -42,6 +42,16 @@
       "html_path": "papers/api-manual.html",
       "md_path": "MD-Papers/MANUAL_API.md",
       "baseline_version": "v16.9.231-STABLE",
+      "last_audited": "2026-11-29",
+      "status": "Canonical"
+    },
+    {
+      "id": "configurations-manual",
+      "title": "Master Configuration Files Reference Manual",
+      "category": "Category 03 MANUALS",
+      "html_path": "papers/manual-configurations.html",
+      "md_path": "MD-Papers/MANUAL_CONFIGURATIONS.md",
+      "baseline_version": "v16.9.254-STABLE",
       "last_audited": "2026-11-29",
       "status": "Canonical"
     },

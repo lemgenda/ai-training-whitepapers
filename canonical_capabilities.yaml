@@ -1529,6 +1529,10 @@ platform_capabilities:
     behaviour:
       - Dedicated 7th sidebar tab (#tab-registry) with 5 sub-tabs for unified_data.yaml,
         unified_models_v2.yaml, config.yaml, presets.yaml, and Raw YAML & Diff.
+      - Interactive Benchmark Targets (sota_targets) table enabling operators to set and
+        edit target values for any metric, select primary ratchet metric, and specify provisional flags.
+      - Full configuration coverage across unified_data.yaml, unified_models_v2.yaml, and config.yaml
+        including metadata, budget extensions, and cloud backup parameters.
       - Comment-preserving PyYAML yaml.compose() line-span patching with atomic writes and
         .bak snapshots.
       - Non-destructive multi-protocol dataset source reachability probing (kaggle://, hf://,

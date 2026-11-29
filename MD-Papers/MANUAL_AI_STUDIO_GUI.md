@@ -675,19 +675,24 @@ dry-run parameter calculation.*
   5. **Optimizer, Loss, Precision & Validation**: Required `*` fields and `?`
      tooltips for `Loss Function`, `Optimizer`, `Learning Rate`, `LR Schedule`,
      `Batch Size`, `Precision`, `Primary Validation Metric`, and `Seed`.
-  6. **Dry-Run & Validate Compatibility / Save Model**: Executes zero-VRAM
+  6. **Benchmark Targets (`sota_targets`) & Ratchet Metrics**: Interactive SOTA
+     targets table enabling operators to view, add, adjust, or remove numeric
+     target thresholds for all benchmark metrics (`box_iou`, `ap50`, `ap50_95`,
+     `psnr`, `ssim`, `mae`, etc.), designate the primary ratchet metric with
+     a single click, and specify provisional flags and provenance notes.
+  7. **Dry-Run & Validate Compatibility / Save Model**: Executes zero-VRAM
      `torch.device("meta")` dry-run parameter calculation and 7-point
      compatibility checks before saving.
-  7. **Delete Entry (`#mod-btn-delete`)**: Registry-only deletion with `.bak`
+  8. **Delete Entry (`#mod-btn-delete`)**: Registry-only deletion with `.bak`
      backup.
 
 ![Figure 40: Registry & Config Studio — Training Config (config.yaml)](../assets/gui/gui_registry_suite_config.png)
 *Figure 40: Registry & Config Studio — Training Config (`config.yaml`):
 Comment-preserving scalar form for hardware, Sawtooth Governor VRAM limits,
-Kaggle session guard, fleet sync, and SWA.*
+Kaggle session guard, fleet sync, budget extensions, and SWA.*
 
 - **Training Config (`registry-tab-suite-config`)** (*Figure 40, callouts
-  1–4*):
+  1–5*):
   1. **Hardware & Workers**: `Target Device`, `num_workers`, `Use FP16`, and
      `Pin Memory` with required `*` markers and `?` tooltips.
   2. **Sawtooth Governor & Manifold Defaults**: `Resolution Stride (px)`, `Max
@@ -695,7 +700,11 @@ Kaggle session guard, fleet sync, and SWA.*
   3. **Kaggle Session, Fleet Sync & Paths**: `Session Limit (hours)`, `Stop
      Margin (minutes)`, `Relative datasets_root`, `Default Epochs`, `Shard
      Locality window_shards`, `Fleet Auto-Sync`, and `Enable SWA`.
-  4. **Validate & Preview YAML / Save Suite Config**: Validates relative path
+  4. **Budget Governance, Governor Controls & Execution**: `Budget Extension
+     Step`, `Max Extension Epochs`, `Emergency Breakout Threshold`, `Sharpening
+     Cooling Rate`, `Stabilization Lock Epochs`, `Logit Clamp`, `Execution
+     Mode`, and `Google Drive Backup`.
+  5. **Validate & Preview YAML / Save Suite Config**: Validates relative path
      governance and writes `lemgendary-training-suite/config.yaml` atomically.
 
 ![Figure 41: Registry & Config Studio — Presets (presets.yaml)](../assets/gui/gui_registry_presets.png)

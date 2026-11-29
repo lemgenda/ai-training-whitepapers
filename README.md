@@ -9,7 +9,7 @@
 
 ## Hub Features
 
-* **48 publications** - Markdown sources in `MD-Papers/` paired 1-to-1 with
+* **49 publications** - Markdown sources in `MD-Papers/` paired 1-to-1 with
   HTML pages in `papers/`, catalogued in `manifest/documents.json`.
 * **Capability registry** - `canonical_capabilities.json` and its YAML twin
   (kept identical) list the 23 registered models with registry categories,
@@ -54,6 +54,23 @@
 * **`scripts/`** — Documentation audit (`audit_docs.py`, `docs_audit/`) and the
   known parity backlog (`parity_backlog.json`).
 * **`index.html`** — Central documentation catalog and entry portal.
+
+## Current Changelog
+
+### v16.9.232 - Master Configuration Files Reference Manual & Registry Sync
+
+* **Master Configurations Reference Manual (`MANUAL_CONFIGURATIONS.md`,
+  `manual-configurations.html`)**:
+  * Published comprehensive canonical configuration reference manual
+    (`v16.9.254-STABLE`) covering every parameter across `config.yaml`,
+    `unified_models_v2.yaml`, and `unified_data.yaml`.
+  * Added to `manifest/documents.json`, `MANUALS_HUB.md`, and capability
+    registries.
+* **AI Studio GUI Manual & Capabilities Sync (`MANUAL_AI_STUDIO_GUI.md`,
+  `canonical_capabilities.json`, `canonical_capabilities.yaml`)**:
+  * Documented the expanded interactive SOTA targets table and full parameter
+    coverage across the Models, Datasets, and Suite Config sub-tabs in Registry
+    Studio.
 
 ### v16.9.231 - Live GUI v2.10.82 Audit & Ecosystem Docs Alignment
 
