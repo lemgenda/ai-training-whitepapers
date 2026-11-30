@@ -447,13 +447,13 @@ and the GUI's npm packages:</p>
 <li><strong>Cross-Project Python Drift Matrix</strong>: Compares the central manifests
 <code>lemgendary-env-manager/requirements/*.txt</code> with the installed wheels in <code>lemgendary-env-manager</code>, <code>lemgendary-datasets</code>
 and <code>lemgendary-training-suite</code>.</li>
-<li><strong>Desktop GUI Project Packages (NPM) Audit</strong>: Reads <code>package.json</code> and
-<code>node_modules</code> of <code>lemgendary-ai-studio-gui</code>, including <code>@tauri-apps/api</code>,
+<li><strong>NPM Packages Matrix Audit</strong>: Reads <code>package.json</code> and
+<code>node_modules</code> across <code>lemgendary-ai-studio-gui</code> and <code>lemgendary-env-manager</code>, including <code>@tauri-apps/api</code>,
 <code>@tauri-apps/plugin-shell</code>, <code>@radix-ui/react-progress</code>, <code>modern-screenshot</code>,
 <code>react</code>, <code>react-dom</code> and <code>zustand</code>.</li>
-<li><strong>Safe Package Upgrades &amp; Inline Drift Matrix</strong>: Both the Cross-Project
-Python Drift Matrix and the Desktop GUI Project Packages (NPM) table expose
-inline <code>Upgrade All</code> header buttons and per-row <code>Upgrade</code> buttons backed by
+<li><strong>Safe Package Upgrades &amp; Inline Drift Matrix</strong>: Both the Python Packages
+Matrix and the NPM Packages Matrix table expose
+inline <code>Upgrade All</code> header buttons and per-row <code>Upgrade</code> / <code>Sync</code> buttons backed by
 <code>POST /api/update</code> (returning <code>job_id</code> immediately, streaming progress over
 WebSockets, and returning <code>409</code> if an update or pipeline run is already
 active).</li>

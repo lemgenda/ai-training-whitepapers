@@ -1993,13 +1993,13 @@ Packages: Cross-project dependency audit and wheel synchronization matrix.*
    inspecting host developer environment prerequisites with green
    `ALL PREREQUISITES VERIFIED` badge (Python 3.12.10, Git 2.47.1, Node
    22.12.0).
-2. **Cross-Project Python Version Drift Matrix**: Authoritative synchronization
+2. **Python Packages Matrix**: Authoritative synchronization
    table comparing installed package versions across `lemgendary-env-manager`,
    `lemgendary-datasets`, and `lemgendary-training-suite`. Displays package
    names, target environments, synchronization status pills, an inline
    **Upgrade All** header button, and per-row **Upgrade** buttons for outdated
    packages (`POST /api/update`).
-3. **Desktop GUI Project Packages (NPM) Card**: Audits the frontend dependencies
+3. **NPM Packages Matrix Card**: Audits the frontend dependencies
    of `lemgendary-ai-studio-gui`, such as `@tauri-apps/api`,
    `@tauri-apps/plugin-shell`, `@radix-ui/react-progress`, `modern-screenshot`,
    `react`, `react-dom` and `zustand`, with an inline **Upgrade All** header

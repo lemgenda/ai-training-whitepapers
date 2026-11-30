@@ -399,16 +399,16 @@ The Health view embeds operational controls backed by the LemGendary Environment
 Manager, together with a dependency audit across the Python virtual environments
 and the GUI's npm packages:
 
-- **Cross-Project Python Drift Matrix**: Compares the central manifests
+- **Python Packages Matrix**: Compares the central manifests
   `lemgendary-env-manager/requirements/*.txt` with the installed wheels in
   `lemgendary-env-manager`, `lemgendary-datasets` and
   `lemgendary-training-suite`.
-- **Desktop GUI Project Packages (NPM) Audit**: Reads `package.json` and
+- **NPM Packages Matrix Audit**: Reads `package.json` and
   `node_modules` of `lemgendary-ai-studio-gui`, including `@tauri-apps/api`,
   `@tauri-apps/plugin-shell`, `@radix-ui/react-progress`, `modern-screenshot`,
   `react`, `react-dom` and `zustand`.
 - **Safe Package Upgrades & Inline Drift Matrix**: Both the Cross-Project
-  Python Drift Matrix and the Desktop GUI Project Packages (NPM) table expose
+  Python Drift Matrix and the NPM Packages Matrix table expose
   inline `Upgrade All` header buttons and per-row `Upgrade` buttons backed by
   `POST /api/update` (returning `job_id` immediately, streaming progress over
   WebSockets, and returning `409` if an update or pipeline run is already

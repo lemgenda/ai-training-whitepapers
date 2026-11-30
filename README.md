@@ -57,6 +57,14 @@
 
 ## Current Changelog
 
+### v16.9.233 - AI Studio GUI v2.10.91 Docs & Matrix Alignment
+
+* **AI Studio Manual & Whitepaper (`papers/`, `MD-Papers/`)**:
+  * Updated `ai-studio-manual.html`, `ai-studio-whitepaper.html`,
+    `MANUAL_AI_STUDIO_GUI.md`, and `PAPER_AI_STUDIO_GUI.md` to reference
+    `Python Packages Matrix`, `NPM Packages Matrix`, and `Upgrade` / `Sync`
+    drift actions.
+
 ### v16.9.232 - Master Configuration Files Reference Manual & Registry Sync
 
 * **Master Configurations Reference Manual (`MANUAL_CONFIGURATIONS.md`,
