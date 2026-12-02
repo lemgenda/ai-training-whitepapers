@@ -302,6 +302,15 @@
 
 ## Changelog
 
+### v16.9.231 - Causal LLM Cross-Backend & Low-VRAM Governance Docs
+
+* **Training Suite & Pathology Sync (`PAPER_TRAINING_SUITE.md`,
+  `PAPER_TRAINING_PATHOLOGY.md`)**:
+  Documented cross-backend LoRA checkpoint portability (4-bit CUDA <-> BF16
+  TPU), Windows `triton` / `liger-kernels` `use_kernels=False` mitigation,
+  `activation_checkpointing_enable`, and dynamic `ce_chunk_size=128` /
+  `rec_res=384` capping on `<= 6 GiB` GPUs.
+
 ### v16.9.230 - Shortest-Column Masonry Layout with GPU-Accelerated FLIP Reflow
 
 * **GUI Manual & Whitepaper Sync (`MANUAL_AI_STUDIO_GUI.md`,

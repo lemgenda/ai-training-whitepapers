@@ -1966,3 +1966,15 @@ Status: SOTA-Autonomous & High-Fidelity Hardened.
   mandatory pre-commit changelog gate: any Git commit will fail and be
   hard-blocked for any project that does not have its changelog updated in
   `README.md`.
+- **Causal LLM Cross-Backend & Windows Triton/PEFT Pathologies (2026-12-02):**
+  On Windows without `triton`, `transformers` v5.25+ `model.train()` invoked
+  `kernelize()` -> `liger-kernels` -> `import triton`, crashing with
+  `ModuleNotFoundError`. Additionally, `_chunked_forward` unwrapped
+  `PeftModelForCausalLM.model` (`Qwen2ForCausalLM` instead of inner
+  `Qwen2Model`), raising `AttributeError` on `.last_hidden_state`, and
+  4-bit CUDA vs BF16 TPU checkpoints mismatched on frozen `base_layer.weight`.
+  Mitigated in `models/generic_causal_llm.py` and `training/context_resume.py`
+  by setting `use_kernels=False` when `triton` is absent, unwrapping
+  `base_decoder.model`, filtering mismatched frozen/quantized keys in
+  `load_state_dict`, switching to `activation_checkpointing_enable`, and
+  capping `ce_chunk_size=128` / `rec_res=384` on `<= 6 GiB` GPUs.

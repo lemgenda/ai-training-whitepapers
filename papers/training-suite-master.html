@@ -2707,6 +2707,14 @@ Metric-Specific SWA (MS-SWA) over the per-metric vaults; the absolute
 patience limit; validation sharding.</li>
 <li><strong>Needs the owner's GPU</strong>: the FID re-measurement of the four models with
 unverified FID history (Section 2.33).</li>
+<li><strong>Causal LLM Cross-Backend &amp; Low-VRAM Governance (2026-12-02)</strong>:
+<code>GenericCausalLLM</code> (<code>models/generic_causal_llm.py</code>) and
+<code>training/context_resume.py</code> enforce cross-backend LoRA checkpoint
+portability (4-bit CUDA &lt;-&gt; BF16 TPU via <code>load_state_dict</code>
+key-shape filtering), <code>use_kernels=False</code> fallback when
+<code>triton</code> is absent, <code>activation_checkpointing_enable</code>, and
+automatic <code>ce_chunk_size=64</code> / <code>rec_res=256</code> capping on
+<code>&lt;= 6 GiB</code> GPUs.</li>
 </ul>
 </section>
 

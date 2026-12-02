@@ -2825,3 +2825,10 @@ performance.
   patience limit; validation sharding.
 - **Needs the owner's GPU**: the FID re-measurement of the four models with
   unverified FID history (Section 2.33).
+- **Causal LLM Cross-Backend & Low-VRAM Governance (2026-12-02):**
+  `GenericCausalLLM` (`models/generic_causal_llm.py`) and
+  `training/context_resume.py` now enforce cross-backend LoRA checkpoint
+  portability (4-bit CUDA <-> BF16 TPU via `load_state_dict` key-shape
+  filtering), `use_kernels=False` fallback when `triton` is absent,
+  `activation_checkpointing_enable`, and automatic `ce_chunk_size=128` /
+  `rec_res=384` capping on `<= 6 GiB` GPUs.
