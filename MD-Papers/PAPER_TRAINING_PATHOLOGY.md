@@ -1998,3 +1998,11 @@ Status: SOTA-Autonomous & High-Fidelity Hardened.
   `ctx.run.model_info`, enabling Linux CUDA workers (preserving Windows
   `Pathology 24` `num_workers=0`), making `ParquetFile` per-PID lazy, and
   launching `launch_ddp.py` on multi-GPU.
+- **LLM `quantize_dynamic` Kaggle RAM OOM & `.export_staging` Disk Exhaustion
+  (2026-12-03):**
+  `ai_helper_lemgend` hit `SIGKILL (-9)` during INT8 ONNX quantization on
+  Kaggle's 30 GB RAM container while holding FP32/FP16 `ModelProto` buffers,
+  and leftover `.export_staging` filled `/kaggle/working` (`19.5 GiB`).
+  Mitigated in `training/export/llm_exporter.py` and
+  `training/notebooks/cells/model.py` by freeing intermediate `ModelProto`
+  objects with `gc.collect()` and cleaning `.export_staging`.

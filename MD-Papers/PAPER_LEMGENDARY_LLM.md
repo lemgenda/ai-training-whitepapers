@@ -220,7 +220,9 @@ deployment and cloud inference:
   binary weights sidecar.
 * **Compact INT8 ONNX (`onnx_int8/AIHelperLemGend_INT8.onnx`)**: 1.44 GB
   self-contained per-channel `QInt8` quantized ONNX graph (`quantize_dynamic`,
-  embedded weights below the 2.00 GB protobuf limit).
+  embedded weights below the 2.00 GB protobuf limit). Intermediate `ModelProto`
+  buffers are freed with `gc.collect()` between FP16/INT8 stages, and
+  `.export_staging` is cleaned on Kaggle after export.
 
 > [!NOTE]
 > **Protobuf 2.00 GB Serialization Rule**:

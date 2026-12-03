@@ -235,7 +235,9 @@ computation graph paired with external 2.88 GB <code>AIHelperLemGend.onnx.data</
 binary weights sidecar.</li>
 <li><strong>Compact INT8 ONNX (<code>onnx_int8/AIHelperLemGend_INT8.onnx</code>)</strong>: 1.44 GB
 self-contained per-channel <code>QInt8</code> quantized ONNX graph (<code>quantize_dynamic</code>,
-embedded weights below the 2.00 GB protobuf limit).</li>
+embedded weights below the 2.00 GB protobuf limit). Intermediate <code>ModelProto</code>
+buffers are freed with <code>gc.collect()</code> between FP16/INT8 stages, and
+<code>.export_staging</code> is cleaned on Kaggle after export.</li>
 </ul>
 <blockquote class="blockquote-styled">
 <p><strong>Note:</strong> <strong>Protobuf 2.00 GB Serialization Rule</strong>:
