@@ -3,7 +3,7 @@
 > Authoritative technical whitepapers, architectural manuals, API references,
 > CLI guides, and visual demonstrations for the LemGendary AI ecosystem.
 
-**Version**: `v16.9.231-STABLE`
+**Version**: `v16.9.234-STABLE`
 
 ---
 
@@ -22,7 +22,7 @@
   shard-window sampling, Kaggle Cloud
   Training and Frozen Run Settings.
 * **Current baselines** - LemGendary Environment Manager v16.9.87, LemGendary
-  Dataset Compiler Suite v16.9.118, LemGendary Model Training Suite v16.9.244,
+  Dataset Compiler Suite v16.9.118, LemGendary Model Training Suite v16.9.263,
   LemGendary AI Studio GUI v2.10.82.
 * **Glossary and current state** - canonical terms (including Bug Report
   Archive, Telemetry CSV, Origin Guard, Ratchet Violation and Epoch Budget) and
@@ -56,6 +56,17 @@
 * **`index.html`** — Central documentation catalog and entry portal.
 
 ## Current Changelog
+
+### v16.9.234 - Epoch CSV Union-Merging, Kaggle Post-Training & Governor Fixes
+
+* **Training Suite, Pathology & Registry Sync (`PAPER_TRAINING_SUITE.md`,
+  `PAPER_TRAINING_PATHOLOGY.md`, `canonical_capabilities.*`,
+  `manifest/documents.json`)**:
+  Documented column-aligned `metrics.csv` / `history.csv` union-merging across
+  schema migrations, cloud pulls, pre-push Hub syncs, and notebook recovery
+  with `KAGGLE_DISABLE_CACHE=true`; `build_model_readme()` registry coercion;
+  `max_extension_epochs: 100`; scale-aware `parameter_prediction` turbulence
+  gating; and audit verdict gating.
 
 ### v16.9.233 - AI Studio GUI v2.10.91 Docs & Matrix Alignment
 

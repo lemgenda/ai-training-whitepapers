@@ -2832,3 +2832,14 @@ performance.
   filtering), `use_kernels=False` fallback when `triton` is absent,
   `activation_checkpointing_enable`, and automatic `ce_chunk_size=128` /
   `rec_res=384` capping on `<= 6 GiB` GPUs.
+- **Epoch CSV Union-Merging & Post-Training Hardening (2026-12-03):**
+  `training/telemetry/csv_merge.py` now union-merges `metrics.csv` and
+  `history.csv` by column name and integer `Epoch` across schema migrations
+  (`engine.py`), cloud pulls (`model_pull.py`), pre-push Hub syncs
+  (`kaggle_model_sync.py`), and notebook recovery (`cells/model.py` with
+  `KAGGLE_DISABLE_CACHE=true`). `core_loop.py` and `model_card.py` resolve
+  `unified_models` YAML paths cleanly, `config.yaml` enables bounded
+  extensions (`max_extension_epochs: 100`), `governor_setup.py` /
+  `epoch_signals.py` use scale-aware `parameter_prediction` turbulence
+  thresholds, and `target_audit.py` gates the production-ready verdict on
+  `status == "completed"`.

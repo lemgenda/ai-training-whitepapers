@@ -1978,3 +1978,13 @@ Status: SOTA-Autonomous & High-Fidelity Hardened.
   `base_decoder.model`, filtering mismatched frozen/quantized keys in
   `load_state_dict`, switching to `activation_checkpointing_enable`, and
   capping `ce_chunk_size=128` / `rec_res=384` on `<= 6 GiB` GPUs.
+- **Cloud `metrics.csv` Truncation, `build_model_readme` Crash & Governor Lock
+  (2026-12-03):**
+  Schema changes (`28 -> 14` cols), whole-file cloud push/pull overwrites, and
+  stale `/kaggle/input` mount caches dropped earlier epochs from `metrics.csv`;
+  `core_loop.py` passed the `"unified_models_v2.yaml"` string to
+  `build_model_readme()`; and `parameter_prediction` `min_delta=0.0005` on a
+  `~2,200` `Quality_Score` triggered endless `detect_turbulence()` cooldown
+  resets. Mitigated via `csv_merge.py` union-merging, `KAGGLE_DISABLE_CACHE`,
+  registry coercion in `model_card.py`, `max_extension_epochs: 100`, and
+  scale-aware `1.5%` turbulence thresholds.

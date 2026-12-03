@@ -2715,6 +2715,17 @@ key-shape filtering), <code>use_kernels=False</code> fallback when
 <code>triton</code> is absent, <code>activation_checkpointing_enable</code>, and
 automatic <code>ce_chunk_size=64</code> / <code>rec_res=256</code> capping on
 <code>&lt;= 6 GiB</code> GPUs.</li>
+<li><strong>Epoch CSV Union-Merging &amp; Post-Training Hardening (2026-12-03)</strong>:
+<code>training/telemetry/csv_merge.py</code> union-merges <code>metrics.csv</code> and
+<code>history.csv</code> by column name and integer <code>Epoch</code> across schema
+migrations (<code>engine.py</code>), cloud pulls (<code>model_pull.py</code>), pre-push Hub
+syncs (<code>kaggle_model_sync.py</code>), and notebook recovery (<code>cells/model.py</code>
+with <code>KAGGLE_DISABLE_CACHE=true</code>). <code>core_loop.py</code> and
+<code>model_card.py</code> resolve <code>unified_models</code> YAML paths cleanly,
+<code>config.yaml</code> enables bounded extensions (<code>max_extension_epochs: 100</code>),
+<code>governor_setup.py</code> / <code>epoch_signals.py</code> use scale-aware
+<code>parameter_prediction</code> turbulence thresholds, and <code>target_audit.py</code>
+gates the production-ready verdict on <code>status == "completed"</code>.</li>
 </ul>
 </section>
 

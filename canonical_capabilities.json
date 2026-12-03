@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "document_baseline": "v16.9.231-STABLE",
-  "runtime_engine_baseline": "v16.9.254-STABLE",
+  "document_baseline": "v16.9.234-STABLE",
+  "runtime_engine_baseline": "v16.9.263-STABLE",
   "desktop_client_baseline": "v2.10.82",
   "dataset_compiler_baseline": "v16.9.125-STABLE",
   "environment_manager_baseline": "v16.9.91-STABLE",
-  "last_audited": "2026-11-29",
+  "last_audited": "2026-12-03",
   "control_planes": {
     "gui": {
       "framework": "Tauri v2 + React 19 + Vite 8",
@@ -1172,7 +1172,7 @@
       ],
       "academic_reference": {
         "title": "Real-Time Single Image and Video Super-Resolution Using an Efficient Sub-Pixel Convolutional Neural Network",
-        "authors": "Wenzhe Shi, Jose Caballero, Ferenc Husz\u00e1r, Johannes Totz, Andrew P. Aitken, Rob Bishop, Daniel Rueckert, Zehan Wang",
+        "authors": "Wenzhe Shi, Jose Caballero, Ferenc Huszár, Johannes Totz, Andrew P. Aitken, Rob Bishop, Daniel Rueckert, Zehan Wang",
         "year": 2016,
         "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
         "link": "https://arxiv.org/abs/1609.05158",
@@ -1670,7 +1670,7 @@
       "name": "Kaggle Cloud Training (Kernel Bundle, Session Guard, Hub Sync)",
       "status": "implemented",
       "owner_project": "lemgendary-training-suite",
-      "baseline": "v16.9.175-STABLE",
+      "baseline": "v16.9.263-STABLE",
       "client_baseline": "v2.10.65",
       "accelerators": [
         "cpu",
@@ -1694,7 +1694,7 @@
         "SUITE_PAT",
         "GOOGLE_DRIVE (optional)"
       ],
-      "session_guard": "kaggle_session in config.yaml: limit_hours 12, margin_minutes 30, auto_resume false, max_resumes 3; the deadline stop saves progress, writes session_deadline.json, syncs the Hub and exits 0",
+      "session_guard": "kaggle_session in config.yaml: limit_hours 12, margin_minutes 30, auto_resume false, max_resumes 3; the deadline stop saves progress, writes session_deadline.json, syncs the Hub with KAGGLE_DISABLE_CACHE=true and column-aligned metrics.csv/history.csv epoch union-merging (training.telemetry.csv_merge), and exits 0",
       "variations": [
         "pytorch/default",
         "pytorch/fp32",
