@@ -20,7 +20,7 @@
   contract (Origin Guard and Client Header), Pareto Model Soup, the
   Ecosystem Registry, Stochastic Weight Averaging, the FID Re-evaluation Tool,
   shard-window sampling, Kaggle Cloud
-  Training and Frozen Run Settings.
+  Training (including LLM `onnx/int8` export) and Frozen Run Settings.
 * **Current baselines** - LemGendary Environment Manager v16.9.87, LemGendary
   Dataset Compiler Suite v16.9.118, LemGendary Model Training Suite v16.9.263,
   LemGendary AI Studio GUI v2.10.82.

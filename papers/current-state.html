@@ -366,7 +366,8 @@ pipelines synchronized idempotently to Google Drive via <code>push_to_drive.py</
 <li>Publishes 4 strictly isolated variations per model: <code>pytorch/default</code>
 (checkpoints and metrics), <code>pytorch/fp32</code> (native <code>.pt</code>), <code>onnx/fp16</code>
 (half-precision graph) and <code>onnx/fp32</code> (full-precision graph with <code>.data</code>
-sidecar).</li>
+sidecar), plus <code>onnx/int8</code> (per-channel <code>QInt8</code> quantized graph) for LLM
+models.</li>
 <li>Metadata comes from <code>LemGendaryModels/&lt;key&gt;/model_metadata.yaml</code> and is
 synchronized to the Kaggle REST API with resolved owner credentials.</li>
 <li>Full fleet synchronization (<code>lemtrain sync push --all</code>) sequences all 23

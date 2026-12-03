@@ -1471,6 +1471,7 @@ platform_capabilities:
       - pytorch/default
       - pytorch/fp32
       - onnx/fp16
+      - onnx/int8
       - onnx/fp32
     limitations:
       - The GUI sends no git_ref, env_manager_ref, limit_hours or margin_minutes;

@@ -233,6 +233,9 @@ binary weights sidecar.</li>
 <li><strong>Production FP16 ONNX (<code>onnx_fp16/AIHelperLemGend.onnx</code>)</strong>: 4.28 MB ONNX
 computation graph paired with external 2.88 GB <code>AIHelperLemGend.onnx.data</code>
 binary weights sidecar.</li>
+<li><strong>Compact INT8 ONNX (<code>onnx_int8/AIHelperLemGend_INT8.onnx</code>)</strong>: 1.44 GB
+self-contained per-channel <code>QInt8</code> quantized ONNX graph (<code>quantize_dynamic</code>,
+embedded weights below the 2.00 GB protobuf limit).</li>
 </ul>
 <blockquote class="blockquote-styled">
 <p><strong>Note:</strong> <strong>Protobuf 2.00 GB Serialization Rule</strong>:

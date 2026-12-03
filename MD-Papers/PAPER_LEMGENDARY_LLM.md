@@ -218,6 +218,9 @@ deployment and cloud inference:
 * **Production FP16 ONNX (`onnx_fp16/AIHelperLemGend.onnx`)**: 4.28 MB ONNX
   computation graph paired with external 2.88 GB `AIHelperLemGend.onnx.data`
   binary weights sidecar.
+* **Compact INT8 ONNX (`onnx_int8/AIHelperLemGend_INT8.onnx`)**: 1.44 GB
+  self-contained per-channel `QInt8` quantized ONNX graph (`quantize_dynamic`,
+  embedded weights below the 2.00 GB protobuf limit).
 
 > [!NOTE]
 > **Protobuf 2.00 GB Serialization Rule**:

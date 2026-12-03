@@ -1699,6 +1699,7 @@
         "pytorch/default",
         "pytorch/fp32",
         "onnx/fp16",
+        "onnx/int8",
         "onnx/fp32"
       ],
       "limitations": [

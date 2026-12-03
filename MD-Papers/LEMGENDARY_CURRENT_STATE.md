@@ -328,7 +328,8 @@ whose stats cannot be read is shown as `unknown` with the reason
   - Publishes 4 strictly isolated variations per model: `pytorch/default`
     (checkpoints and metrics), `pytorch/fp32` (native `.pt`), `onnx/fp16`
     (half-precision graph) and `onnx/fp32` (full-precision graph with `.data`
-    sidecar).
+    sidecar), plus `onnx/int8` (per-channel `QInt8` quantized graph) for LLM
+    models.
   - Metadata comes from `LemGendaryModels/<key>/model_metadata.yaml` and is
     synchronized to the Kaggle REST API with resolved owner credentials.
   - Full fleet synchronization (`lemtrain sync push --all`) sequences all 23
