@@ -1988,3 +1988,13 @@ Status: SOTA-Autonomous & High-Fidelity Hardened.
   resets. Mitigated via `csv_merge.py` union-merging, `KAGGLE_DISABLE_CACHE`,
   registry coercion in `model_card.py`, `max_extension_epochs: 100`, and
   scale-aware `1.5%` turbulence thresholds.
+- **Kaggle Forex Loader Reset to `num_workers=0` & DP Fallback (2026-12-03):**
+  `_rebuild_loader_on_directive()` in `training/training/engine.py` read
+  nonexistent `ctx.models.model_info` instead of `ctx.run.model_info`,
+  resetting `loader` overrides and triggering `is_forex -> num_workers=0`
+  in `training/data/workers.py`, while `train_forex_curriculum.py` bypassed
+  `launch_ddp.py` (`dp` single-GIL fallback) and `ParquetRowGroupCache`
+  shared `ParquetFile` across `fork()`. Mitigated by reading
+  `ctx.run.model_info`, enabling Linux CUDA workers (preserving Windows
+  `Pathology 24` `num_workers=0`), making `ParquetFile` per-PID lazy, and
+  launching `launch_ddp.py` on multi-GPU.

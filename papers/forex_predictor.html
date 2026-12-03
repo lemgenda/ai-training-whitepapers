@@ -755,6 +755,16 @@ Governance &amp; Specifications)</li>
 <p>To prevent look-ahead bias and label-horizon overlap during manifold compilation, <code>lemgendary-datasets/forex/qa.py</code> enforces deterministic UTC resampling (<code>resample_ohlcv_utc</code>), reproducible anomalous bar flagging (<code>flag_anomalous_bars</code>), causal volatility regime labeling (<code>classify_volatility_regime</code>), and Lopez de Prado purged/embargoed walk-forward splits (<code>purged_walk_forward_splits</code> + <code>audit_horizon_leakage</code>). See <a href="./dataset-compiler.html">Dataset Compiler Suite</a> Section 7.2.</p>
 </section>
 
+<section id="multi-gpu-ddp-zero-copy-parquet-data-pipeline">
+<h3>Multi-GPU DDP &amp; Zero-Copy Parquet Data Pipeline (2026-12-03)</h3>
+<p>To eliminate Kaggle 2x T4 CPU/DataLoader bottlenecks (<code>~10 s/it</code> under single-process <code>DataParallel</code>), <code>forex_predictor</code> now runs under <code>torchrun</code> DDP (<code>tools/launch_ddp.py</code> via <code>training/train_forex_curriculum.py</code>, <code>batch_size: 512</code> per GPU = <code>1024</code> global) with:</p>
+<ul>
+<li><strong>Fork-Safe <code>ParquetRowGroupCache</code> (<code>data/forex_shards.py</code>)</strong>: Per-PID lazy <code>ParquetFile</code> handles, single-copy flat Arrow buffer decoding, and O(1) <code>OrderedDict</code> LRU eviction.</li>
+<li><strong>O(1) Alignment &amp; Pre-Collated Batching (<code>data/forex_index.py</code>, <code>data/forex_dataset.py</code>)</strong>: Precomputed <code>tf_align_tables</code> and <code>pip_scale</code> lookups with <code>PrecollatedForexBatch</code> zero-copy pass-through in <code>collate_forex_batch</code>.</li>
+<li><strong>DDP-Sharded <code>RowGroupAwareSampler</code> (<code>data/forex_sampler.py</code>)</strong>: Per-rank row-group sharding, temporal micro-chunk permutation, and worker-exclusive stream interleaving.</li>
+<li><strong>DDP-Safe <code>ForexPredictor</code> (<code>models/forex_predictor.py</code>)</strong>: Tensorized stochastic depth and <code>torch.where</code> timeframe-dropout masking with zero CUDA host syncs (<code>find_unused_parameters=False</code>).</li>
+</ul>
+</section>
 
 </main>
 <footer>

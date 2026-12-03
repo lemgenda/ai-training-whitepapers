@@ -915,3 +915,24 @@ resampling (`resample_ohlcv_utc`), reproducible anomalous bar flagging
 (`classify_volatility_regime`), and Lopez de Prado purged/embargoed
 walk-forward splits (`purged_walk_forward_splits` + `audit_horizon_leakage`).
 See [Dataset Compiler Suite](./PAPER_DATASET_COMPILER.md) Section 7.2.
+
+### Multi-GPU DDP & Zero-Copy Parquet Data Pipeline (2026-12-03)
+
+To eliminate Kaggle 2x T4 CPU/DataLoader bottlenecks (`~10 s/it` under
+single-process `DataParallel`), `forex_predictor` now runs under `torchrun` DDP
+(`tools/launch_ddp.py` via `training/train_forex_curriculum.py`,
+`batch_size: 512` per GPU = `1024` global) with:
+
+- **Fork-Safe `ParquetRowGroupCache` (`data/forex_shards.py`)**: Per-PID lazy
+  `ParquetFile` handles, single-copy flat Arrow buffer decoding, and O(1)
+  `OrderedDict` LRU eviction.
+- **O(1) Alignment & Pre-Collated Batching (`data/forex_index.py`,
+  `data/forex_dataset.py`)**: Precomputed `tf_align_tables` and `pip_scale`
+  lookups with `PrecollatedForexBatch` zero-copy pass-through in
+  `collate_forex_batch`.
+- **DDP-Sharded `RowGroupAwareSampler` (`data/forex_sampler.py`)**: Per-rank
+  row-group sharding, temporal micro-chunk permutation, and worker-exclusive
+  stream interleaving.
+- **DDP-Safe `ForexPredictor` (`models/forex_predictor.py`)**: Tensorized
+  stochastic depth and `torch.where` timeframe-dropout masking with zero CUDA
+  host syncs (`find_unused_parameters=False`).
