@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "document_baseline": "v16.9.234-STABLE",
-  "last_audited": "2026-12-03",
+  "document_baseline": "v16.9.235-STABLE",
+  "last_audited": "2026-12-04",
   "total_publications": 49,
   "author": "Lem Treursic",
   "documents": [
@@ -241,8 +241,8 @@
       "category": "Category 10.3 SPECIFICATION",
       "html_path": "papers/foundation-llm.html",
       "md_path": "MD-Papers/PAPER_LEMGENDARY_LLM.md",
-      "baseline_version": "v16.9.231-STABLE",
-      "last_audited": "2026-11-23",
+      "baseline_version": "v16.9.235-STABLE",
+      "last_audited": "2026-12-04",
       "status": "Canonical"
     },
     {

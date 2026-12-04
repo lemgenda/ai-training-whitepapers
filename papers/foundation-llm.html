@@ -313,6 +313,15 @@ deduplication, cross-split decontamination, and deterministic
 </ul>
 </li>
 </ol>
+<h3>7.3 Empirical Training Curves (<code>ai_helper_lemgend</code>, Epochs 1-8)</h3>
+<figure>
+  <img src="../assets/ai_helper_training_v2.png" alt="AI Helper LemGend Training Curves (Epochs 1-8)" loading="lazy">
+  <figcaption>Empirical QLoRA training curves for <code>ai_helper_lemgend</code> across Epochs 1-8.</figcaption>
+</figure>
+<ul>
+<li><strong>Peak Quality Score</strong>: <code>86.7757</code> (Epoch 4), with Token Accuracy <code>85.4140%</code>, Val Loss <code>1.0045</code>, and Perplexity <code>2.7306</code>.</li>
+<li><strong>Lowest Validation Loss</strong>: <code>0.7933</code> (Perplexity <code>2.2106</code>) at Epoch 1; Train Loss converged from <code>1.0062</code> to <code>0.0050</code> by Epoch 8.</li>
+</ul>
 </section>
 
 <section id="sec-8-conclusion">

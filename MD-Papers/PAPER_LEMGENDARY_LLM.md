@@ -286,6 +286,15 @@ without maintaining separate model codebases, `GenericCausalLLM` and
      deduplication, cross-split decontamination, and deterministic
      `manifest_sha256` lineage.
 
+### 7.3 Empirical Training Curves (`ai_helper_lemgend`, Epochs 1-8)
+
+![AI Helper LemGend Training Curves](../assets/ai_helper_training_v2.png)
+
+* **Peak Quality Score**: `86.7757` (Epoch 4), with Token Accuracy `85.4140%`,
+  Val Loss `1.0045`, and Perplexity `2.7306`.
+* **Lowest Validation Loss**: `0.7933` (Perplexity `2.2106`) at Epoch 1; Train
+  Loss converged from `1.0062` to `0.0050` by Epoch 8.
+
 ---
 
 ## 8. Conclusion

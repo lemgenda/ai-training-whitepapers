@@ -58,6 +58,17 @@
 
 ## Current Changelog
 
+### v16.9.235 - AI Helper LemGend Empirical Training Curves & Registry Sync
+
+* **LLM Whitepaper & Chart (`MD-Papers/PAPER_LEMGENDARY_LLM.md`,
+  `papers/foundation-llm.html`, `assets/ai_helper_training_v2.png`,
+  `manifest/documents.json`, `canonical_capabilities.*`)**:
+  Generated `ai_helper_training_v2.png` from all 8 completed epochs of
+  `ai_helper_lemgend/metrics.csv` (peak Quality `86.7757` and Token Accuracy
+  `85.4140%` at Epoch 4), embedded Section 7.3 in both Markdown and HTML
+  whitepapers, and synchronized `manifest/documents.json` and canonical
+  capability registries.
+
 ### v16.9.234 - Epoch CSV Union-Merging, Kaggle Post-Training & Governor Fixes
 
 * **Training Suite, Pathology & Registry Sync (`PAPER_TRAINING_SUITE.md`,
