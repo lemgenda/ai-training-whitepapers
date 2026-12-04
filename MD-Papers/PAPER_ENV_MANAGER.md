@@ -743,3 +743,44 @@ whitepaper focused on architectural design and comparative analysis:
 - [Master CLI Operations Manual (HTML)](../papers/cli-manual.html)
 - [Master REST & WebSocket API Specification (Markdown)](./MANUAL_API.md)
 - [Master REST & WebSocket API Specification (HTML)](../papers/api-manual.html)
+
+---
+
+## Practical "How Do I Use" Q&A Examples
+
+**Q: How do I set up or repair all Python and Node virtual environments in
+LemGendary AI Studio?**
+A: Click **Reconcile Environment** in **LemGendary AI Studio GUI -> Environment
+Manager** (or run `lem-env setup` / `lem-env reconcile` via CLI). It probes
+CUDA/hardware, syncs centralized `requirements-*.txt` manifests, installs
+missing dependencies, and runs bottom-up safe upgrades while respecting package
+constraints.
+
+**Q: How do I validate my workspace before committing changes?**
+A: Run `lem-env validate --project <project-name>` (or let the pre-commit hook
+run automatically). It verifies Python syntax (`py_compile`), Ruff/Pylint
+linting, YAML/JSON schemas, HTML/WCAG compliance, 80/100-char line length, and
+mandatory `README.md` changelog synchronization.
+
+**Q: Why does Environment Manager show more Installed packages than Direct
+Deps?**
+A: **Direct Deps** counts only top-level packages listed in `requirements.txt`
+or `package.json`. **Installed** includes all transitive sub-dependencies that
+`pip` and `npm` automatically install because your direct packages require them
+at runtime.
+
+**Q: How does safe bottom-up dependency upgrading avoid breaking PyTorch CUDA?**
+A: Step 5 (`DEPENDENCY AUDIT & UPGRADES`) checks every candidate upgrade against
+all installed package constraints (blocking conflicting upgrades such as
+`astroid`, `mpmath`, or `python-dateutil`), runs `pip check`, and verifies
+`torch` CUDA runtime health before synchronizing manifests.
+
+**Q: How do I fix line-length violations reported by the pre-commit hook?**
+A: Run `lem-env fix-lines --staged` (or `python
+lemgendary-env-manager/tools/line_length_guard.py fix`) to auto-wrap Markdown
+(80 chars) and Python (100 chars) lines, then re-stage and commit.
+
+**Q: How do I check if all sidecars and virtual environments are healthy?**
+A: Open **LemGendary AI Studio GUI -> Environment Manager** (or run `lem-env
+health`). It verifies Python 3.14, Git, Node/NPM, CUDA GPU detection, `.venv`
+integrity, and zero missing dependencies across all four ecosystem projects.

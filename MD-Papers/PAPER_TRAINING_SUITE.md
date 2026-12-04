@@ -2843,3 +2843,54 @@ performance.
   `epoch_signals.py` use scale-aware `parameter_prediction` turbulence
   thresholds, and `target_audit.py` gates the production-ready verdict on
   `status == "completed"`.
+
+---
+
+## Practical "How Do I Use" Q&A Examples
+
+**Q: How do I train a model locally vs. on Kaggle cloud GPUs?**
+A: Select any model card in **LemGendary AI Studio GUI -> Model Training** and
+click **Local Training** for local GPU execution or **Cloud Training** to push
+the generated Kaggle notebook (`kaggle_training/<model>_kaggle_training.ipynb`).
+The `SmartTrainingGovernor` manages curriculum fraction, resolution ladder,
+VRAM OOM throttling, and automatic KaggleHub checkpoint recovery.
+
+**Q: How do I export a trained model (including INT8 ONNX for LLMs) and publish
+it to Kaggle Models Hub?**
+A: Click **Export Binaries** on the model card (or run `lem-train export --model
+<key>`). Vision/Forex models export PyTorch `.pt`, ONNX FP32, and ONNX FP16;
+LLM models (`category: llm`) also build a native KV-cache `onnxruntime-genai`
+INT8 CPU bundle under `dist/genai_int8/` via `AILemGend\.venv`. Click **Push
+Model** to stage and upload all variations to Kaggle Models Hub.
+
+**Q: How do I resume a Kaggle training run after hitting the 12-hour session
+limit?**
+A: Start a fresh Kaggle session and re-run the generated notebook. Recovery
+automatically probes Kaggle Models Hub (`lemtreursi/<slug>/pytorch/default`),
+restores `latest.pth` / `best.pth` (or `progress.pth` if mid-epoch), and resumes
+from the exact epoch and governor state.
+
+**Q: Why did the governor reduce my batch size or lock the resolution ladder?**
+A: On VRAM OOM, the governor halves physical batch size and doubles gradient
+accumulation to preserve the effective batch size, locking spatial resolution
+jumps for 5 epochs until stability recovers. Resolution advances automatically
+once SOTA targets are met or `plateau_patience` expires.
+
+**Q: How do I update `ai_helper_lemgend` after editing my documentation?**
+A: Re-generate the updated ChatML dataset (containing both unchanged docs and
+new/edited docs) and continue fine-tuning from `best.pth` for 1-3 epochs with a
+low learning rate. Training only on new docs causes catastrophic forgetting.
+
+**Q: How do I regenerate Kaggle and Colab notebooks after updating training
+code?**
+A: Run `python -m training.notebook_generator --all` inside
+`lemgendary-training-suite` (or click **Training Notebook** / **Usage Notebook**
+on a model card) to synchronize all 23 model notebooks across the workspace.
+
+**Q: What prevents `apply_due_settings` from overriding a `[RESUME CLAMP]` batch
+size on 4 GB GPUs?**
+A: `_resolve_rebuilt_batch` in `training/training/engine.py` caps any CLI/GUI
+`batch_size` override against the governor's hardware-clamped `current_batch`,
+and `_unpack_batch` (`to_device`) in `training/training/epoch.py` executes
+inside the OOM `try/except` block so host-to-GPU transfer OOMs are intercepted
+by `run.relieve_oom` rather than crashing the training worker.

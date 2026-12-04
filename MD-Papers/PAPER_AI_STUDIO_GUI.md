@@ -753,3 +753,47 @@ canonical preset (`forex-timeseries`, `llm-instruction`, `detection-variable`,
 `restoration-hardlinked`, `quality-vision`), scales `WORKERS` to 70% of host CPU
 cores, and streams real-time `DOWNLOADING:` (file-by-file Kaggle fallback) and
 `EXTRACTING:` (7-Zip `-bsp1`) progress bars.
+
+---
+
+## Practical "How Do I Use" Q&A Examples
+
+**Q: How do I compile a dataset, train a model, and export it end-to-end in
+LemGendary AI Studio GUI?**
+A: 1) In **Environment Manager**, verify all 4 projects show `HEALTHY`.
+2) In **Dataset Compiler**, select or register your dataset manifold and click
+**Compile** to generate sharded WebDataset/Parquet archives.
+3) In **Model Training**, open the target model card, adjust batch size if
+needed, and click **Local Training** or **Cloud Training**.
+4) After training, click **Pull Model** (if trained on Kaggle), then **Export
+Binaries** and **Push Model** to publish deployment binaries.
+
+**Q: How do I monitor live training metrics and stop a running job?**
+A: Use the **Real-Time Telemetry & Execution** panel at the bottom of the
+**Model Training** view to switch between Local Training, Remote Cloud, and
+Ecosystem Mesh logs. Click **Stop Training** on the active model card (or
+restart the sidecar from **Ecosystem Mesh / Health**) to halt execution safely.
+
+**Q: What does the "Stage Variations" button do, and do I need to click it
+before "Push Model"?**
+A: **Stage Variations** copies/links exported binaries into isolated upload
+folders under `dist/kaggle/` (`pytorch/default`, `pytorch/fp32`, `onnx/fp16`,
+`onnx/int8`, `onnx/fp32`). **Push Model** already runs staging automatically, so
+you only need **Stage Variations** if you want to inspect `dist/kaggle/` locally
+without uploading.
+
+**Q: What does the "Evaluate Model" button do?**
+A: It loads the model's `best.pth` checkpoint, runs a standalone evaluation pass
+over the validation split with no weight updates, computes all target/SOTA
+metrics, and streams the results to the telemetry panel.
+
+**Q: What does the "Blend Soup" button do?**
+A: It opens the Pareto Model Soup dialog where you can select multiple vault
+donor checkpoints and weights (uniform by default) to average their parameters
+into a single higher-generalization soup checkpoint.
+
+**Q: How do I pull a model trained on Kaggle back to my local machine?**
+A: Click **Pull Model** on the model card in **Model Training**. It downloads
+all registered variations (`pytorch/default`, `pytorch/fp32`, `onnx/fp16`,
+`onnx/fp32`, plus `onnx/int8` for LLM models) from Kaggle Models Hub into
+`LemGendaryModels/<model>/`.

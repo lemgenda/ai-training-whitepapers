@@ -60,6 +60,17 @@
 
 ### v16.9.235 - AI Helper LemGend Empirical Training Curves & Registry Sync
 
+* **Training Suite & Pathology OOM Clamp Addendum (`PAPER_TRAINING_SUITE.md`,
+  `PAPER_TRAINING_PATHOLOGY.md`, `training-suite-master.html`,
+  `training-pathology.html`)**:
+  Documented `_resolve_rebuilt_batch` VRAM clamp preservation and
+  `_unpack_batch` (`to_device`) OOM interception in `train_one_epoch`.
+* **Practical "How Do I Use" Q&A Sections (`PAPER_DATASET_COMPILER.md`,
+  `PAPER_ENV_MANAGER.md`, `PAPER_TRAINING_SUITE.md`, `PAPER_AI_STUDIO_GUI.md`,
+  and corresponding HTML papers)**:
+  Added grounded user-task Q&A examples covering custom dataset compilation,
+  environment reconciliation, local/cloud training, GenAI INT8 export, and GUI
+  end-to-end workflows for SFT dataset generation and local RAG retrieval.
 * **LLM Whitepaper & Chart (`MD-Papers/PAPER_LEMGENDARY_LLM.md`,
   `papers/foundation-llm.html`, `assets/ai_helper_training_v2.png`,
   `manifest/documents.json`, `canonical_capabilities.*`)**:

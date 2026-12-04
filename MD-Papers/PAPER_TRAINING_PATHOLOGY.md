@@ -2006,3 +2006,18 @@ Status: SOTA-Autonomous & High-Fidelity Hardened.
   Mitigated in `training/export/llm_exporter.py` and
   `training/notebooks/cells/model.py` by freeing intermediate `ModelProto`
   objects with `gc.collect()` and cleaning `.export_staging`.
+
+---
+
+## Pathology Addendum: Post-Resume VRAM Clamp Override & Transfer OOM
+
+- **Root Cause**: After `[RESUME CLAMP]` clamped micro-batch size for a 4 GB
+  GPU at a higher resolution rung (e.g., `64 -> 16` at `192px`),
+  `apply_due_settings` invoked `_resolve_rebuilt_batch`, which prioritized raw
+  CLI `batch_size` (`1024`) over the clamped governor state. Additionally,
+  `_unpack_batch` (`to_device`) ran outside the OOM `try/except` in
+  `train_one_epoch`, allowing `CUDA_ERROR_OUT_OF_MEMORY` during host-to-GPU
+  transfer to crash the job.
+- **Mitigation**: `_resolve_rebuilt_batch` now caps CLI `batch_size` by the
+  governor's clamped `current_batch`, and `_unpack_batch` runs inside the OOM
+  `try/except` handler routed to `run.relieve_oom`.

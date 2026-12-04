@@ -1971,6 +1971,13 @@ hardware.</p>
 </section>
 
 
+<section id="sec-pathology-vram-clamp-oom">
+<h2>Pathology Addendum: Post-Resume VRAM Clamp Override &amp; Transfer OOM</h2>
+<ul>
+<li><strong>Root Cause</strong>: After <code>[RESUME CLAMP]</code> clamped micro-batch size for a 4 GB GPU at a higher resolution rung (e.g., <code>64 -&gt; 16</code> at <code>192px</code>), <code>apply_due_settings</code> invoked <code>_resolve_rebuilt_batch</code>, which prioritized raw CLI <code>batch_size</code> (<code>1024</code>) over the clamped governor state. Additionally, <code>_unpack_batch</code> (<code>to_device</code>) ran outside the OOM <code>try/except</code> in <code>train_one_epoch</code>, allowing <code>CUDA_ERROR_OUT_OF_MEMORY</code> during host-to-GPU transfer to crash the job.</li>
+<li><strong>Mitigation</strong>: <code>_resolve_rebuilt_batch</code> now caps CLI <code>batch_size</code> by the governor's clamped <code>current_batch</code>, and <code>_unpack_batch</code> runs inside the OOM <code>try/except</code> handler routed to <code>run.relieve_oom</code>.</li>
+</ul>
+</section>
 </main>
 <footer>
 <p>LemGendary AI Documentation Hub. Source: <code>MD-Papers/PAPER_TRAINING_PATHOLOGY.md</code>.</p>

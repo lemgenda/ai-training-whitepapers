@@ -1985,6 +1985,21 @@ and file access by the validator stays inside the dataset root. The <code>v16.9.
 </section>
 
 
+<section id="sec-how-do-i-use">
+<h2>Practical "How Do I Use" Q&amp;A Examples</h2>
+<p><strong>Q: How do I compile a custom dataset (e.g., face detection/recognition from a doorbell camera) in LemGendary Dataset Compiler Suite?</strong><br>
+A: Open <strong>LemGendary AI Studio GUI -&gt; Dataset Compiler</strong> (or run <code>lem-data compile</code> via CLI), choose the target task (<code>detection</code>, <code>classification</code>, or <code>restoration</code>), and provide your source folders or Kaggle/HuggingFace slugs. The compiler ingests standard image folders (JPEG/PNG/WebP) with COCO/YOLO/WIDER-style annotations or class subdirectories, deduplicates samples, splits train/val manifolds, and packs sharded WebDataset <code>.tar</code> archives under <code>LemGendaryDatasets/LemGendized&lt;Name&gt;/</code>.</p>
+<p><strong>Q: What source data formats does LemGendary Dataset Compiler accept?</strong><br>
+A: Local image directories, paired clean/degraded restoration folders, YOLO/COCO bounding-box annotations, CSV/Parquet tabular series (for Forex), JSONL ChatML instruction pairs (for LLMs), and remote Kaggle or HuggingFace dataset slugs registered in <code>unified_data.yaml</code>.</p>
+<p><strong>Q: How do I register a new custom dataset permanently in <code>unified_data.yaml</code>?</strong><br>
+A: Use the <strong>Custom Compilation</strong> form in <strong>LemGendary AI Studio GUI -&gt; Dataset Compiler</strong> (enter a unique dataset name, task type, shard size, and source URLs/paths) or add an entry directly to <code>lemgendary-datasets/unified_data.yaml</code> and run <strong>Validate Schema</strong> (<code>lem-data validate</code>).</p>
+<p><strong>Q: How do I prevent duplicate or corrupted images from entering my training shards?</strong><br>
+A: LemGendary Dataset Compiler automatically runs image integrity verification, resolution/channel normalization, and perceptual/hash deduplication before writing WebDataset <code>.tar</code> shards, quarantining unreadable or corrupt files.</p>
+<p><strong>Q: How do I build the ChatML / DPO instruction dataset for <code>ai_helper_lemgend</code>?</strong><br>
+A: Run <code>python scripts/generate_chatml_dataset.py</code> (or compile <code>LemGendizedAIHelperLemGend</code> in Dataset Compiler). It ingests <code>lemgendary-docs</code> whitepapers, enforces 1,536-token sequence alignment, deduplicates with MinHash+LSH, and outputs <code>_train.jsonl</code>, <code>_val.jsonl</code>, and paired DPO splits.</p>
+<p><strong>Q: How do I push a compiled dataset to Kaggle Datasets for cloud training?</strong><br>
+A: Click <strong>Push to Kaggle</strong> on the compiled manifold in <strong>Dataset Compiler</strong> (or run <code>lem-data push --dataset &lt;name&gt;</code>). It generates <code>dataset-metadata.json</code> and uploads the sharded archives to your Kaggle Datasets namespace.</p>
+</section>
 </main>
 <footer>
 <p>LemGendary AI Documentation Hub. Source: <code>MD-Papers/PAPER_DATASET_COMPILER.md</code>.</p>
