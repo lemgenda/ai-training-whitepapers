@@ -341,9 +341,11 @@
 
 #### Features & Architecture
 
-* **[FEAT] Documentation: AILemGend Environment Sync** (`MD-Papers/PAPER_ENV_MANAGER.md`)
-  * **Mechanism**: Added `requirements-ailemgend.txt` -> `AILemGend/requirements.txt`
-    to `PAPER_ENV_MANAGER.md` and `papers/env_manager.html`, and updated
+* **[FEAT] Documentation: AILemGend Environment Sync**
+  (`MD-Papers/PAPER_ENV_MANAGER.md`)
+  * **Mechanism**: Added `requirements-ailemgend.txt` ->
+    `AILemGend/requirements.txt` to `PAPER_ENV_MANAGER.md` and
+    `papers/env_manager.html`, and updated `last_audited` in
     `last_audited` in `manifest/documents.json` and `canonical_capabilities`.
   * **Control Planes**: None - Internal
   * **Invariants & Config**: `last_audited: 2026-12-09`
