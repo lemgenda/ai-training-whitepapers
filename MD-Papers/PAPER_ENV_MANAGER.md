@@ -200,6 +200,7 @@ pipeline steps 4 and 6):
 - `requirements-datasets.txt` → `lemgendary-datasets/requirements.txt`
 - `requirements-env-manager.txt` → `lemgendary-env-manager/requirements.txt`
 - `requirements-documentation.txt` → `lemgendary-docs/requirements.txt`
+- `requirements-ailemgend.txt` → `AILemGend/requirements.txt`
 - `lemgendary-ai-studio-gui.package.json` →
   `lemgendary-ai-studio-gui/package.json`
 - `lemgendary-env-manager.package.json` → `lemgendary-env-manager/package.json`

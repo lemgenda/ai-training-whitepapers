@@ -58,7 +58,7 @@
 
 ## Current Changelog
 
-### v16.9.235 - AI Helper LemGend Empirical Training Curves & Registry Sync
+### [v16.9.235]
 
 * **Training Suite & Pathology OOM Clamp Addendum (`PAPER_TRAINING_SUITE.md`,
   `PAPER_TRAINING_PATHOLOGY.md`, `training-suite-master.html`,
@@ -80,7 +80,7 @@
   whitepapers, and synchronized `manifest/documents.json` and canonical
   capability registries.
 
-### v16.9.234 - Epoch CSV Union-Merging, Kaggle Post-Training & Governor Fixes
+### [v16.9.234]
 
 * **Training Suite, Pathology & Registry Sync (`PAPER_TRAINING_SUITE.md`,
   `PAPER_TRAINING_PATHOLOGY.md`, `canonical_capabilities.*`,
@@ -91,7 +91,7 @@
   `max_extension_epochs: 100`; scale-aware `parameter_prediction` turbulence
   gating; and audit verdict gating.
 
-### v16.9.233 - AI Studio GUI v2.10.91 Docs & Matrix Alignment
+### [v16.9.233]
 
 * **AI Studio Manual & Whitepaper (`papers/`, `MD-Papers/`)**:
   * Updated `ai-studio-manual.html`, `ai-studio-whitepaper.html`,
@@ -99,7 +99,7 @@
     `Python Packages Matrix`, `NPM Packages Matrix`, and `Upgrade` / `Sync`
     drift actions.
 
-### v16.9.232 - Master Configuration Files Reference Manual & Registry Sync
+### [v16.9.232]
 
 * **Master Configurations Reference Manual (`MANUAL_CONFIGURATIONS.md`,
   `manual-configurations.html`)**:
@@ -114,7 +114,7 @@
     coverage across the Models, Datasets, and Suite Config sub-tabs in Registry
     Studio.
 
-### v16.9.231 - Live GUI v2.10.82 Audit & Ecosystem Docs Alignment
+### [v16.9.231]
 
 * **Training Suite Whitepaper Batch-Switch Sync (`PAPER_TRAINING_SUITE.md`,
   `papers/training-suite-master.html`)**: Documented explicit `--batch-size N`
@@ -334,9 +334,22 @@
 * Synchronized `canonical_capabilities.json` and `canonical_capabilities.yaml`
   with secret management requirements.
 
+<!-- markdownlint-disable MD024 -->
 ## Changelog
 
-### v16.9.231 - Causal LLM Cross-Backend & Low-VRAM Governance Docs
+### [v16.9.232] - 2026-12-09
+
+#### Features & Architecture
+
+* **[FEAT] Documentation: AILemGend Environment Sync** (`MD-Papers/PAPER_ENV_MANAGER.md`)
+  * **Mechanism**: Added `requirements-ailemgend.txt` -> `AILemGend/requirements.txt`
+    to `PAPER_ENV_MANAGER.md` and `papers/env_manager.html`, and updated
+    `last_audited` in `manifest/documents.json` and `canonical_capabilities`.
+  * **Control Planes**: None - Internal
+  * **Invariants & Config**: `last_audited: 2026-12-09`
+  * **Status**: `ACTIVE`
+
+### [v16.9.231]
 
 * **Training Suite & Pathology Sync (`PAPER_TRAINING_SUITE.md`,
   `PAPER_TRAINING_PATHOLOGY.md`)**:
@@ -345,7 +358,7 @@
   `activation_checkpointing_enable`, and dynamic `ce_chunk_size=128` /
   `rec_res=384` capping on `<= 6 GiB` GPUs.
 
-### v16.9.230 - Shortest-Column Masonry Layout with GPU-Accelerated FLIP Reflow
+### [v16.9.230]
 
 * **GUI Manual & Whitepaper Sync (`MANUAL_AI_STUDIO_GUI.md`,
   `PAPER_AI_STUDIO_GUI.md`)**:
@@ -357,7 +370,7 @@
   bezier transitions, scroll-parent relative coordinate tracking, rapid click
   interruption safety, and `prefers-reduced-motion` accessibility support.
 
-### v16.9.229 - DDP Intra-Epoch Cadence, ONNX Canary CPU & Kaggle History Sync
+### [v16.9.229]
 
 * **Training Pathology Specification (`PAPER_TRAINING_PATHOLOGY.md`,
   `papers/training-pathology.html`)**: Documented Pathology 70 (Distributed Rank
@@ -371,7 +384,7 @@
 * **Telemetry & Release Manifest Sync**: Documented inclusion of `history.csv`
   in default Kaggle payload files next to `metrics.csv`.
 
-### v16.9.228 - Navigation Standardization & Masonry Refactor Sync
+### [v16.9.228]
 
 * **GUI Control Registry & Manual Sync (`GUI_CONTROL_REGISTRY.md`,
   `MANUAL_AI_STUDIO_GUI.md`, `papers/gui-control-registry.html`,
@@ -383,7 +396,7 @@
   unified card styling on the Model Training panel and responsive true masonry
   distribution across manifold cards.
 
-### v16.9.227 - GUI Control Registry Audit & Header Navigation Rearrangement
+### [v16.9.227]
 
 * **GUI Control Registry & Manual Sync (`GUI_CONTROL_REGISTRY.md`,
   `MANUAL_AI_STUDIO_GUI.md`, `papers/gui-control-registry.html`,
@@ -395,13 +408,13 @@
   `dash-btn-refresh-audit` and documented autonomous LLM yield indicator
   `comp-yield-mode`.
 
-### v16.9.226 - ParseNet Missing-Mask WebDataset Resilience & Baseline Sync
+### [v16.9.226]
 
 * **Runtime Engine Baseline**: Synchronized `canonical_capabilities.json` and
   `canonical_capabilities.yaml` to `v16.9.241-STABLE` following the resolution
   of WebDataset segmentation sample recovery and zero-loss guard protection.
 
-### v16.9.225 - Pre-Baked WebDataset Indexing & Cloud Training Pathologies
+### [v16.9.225]
 
 * **Environment Manager CLI (`MANUAL_CLI.md`, `cli-manual.html`)**: Documented
   `--version`/`-V`, `--json` (on `probe`, `sync`, `clean`), and `--yes`/`-y`
@@ -425,7 +438,7 @@ latency.
   `PERIOD_D1` leading-bar padding (`PAPER_FOREX_PREDICTOR.md`), and synchronized
   `requirements.txt`.
 
-### v16.9.116 - Sync Push Notes, Export Run Log Lines, Forex Layout
+### [v16.9.116]
 
 * `MANUAL_CLI.md` and its page, Section 5.10: Dataset Compiler v16.9.109
   `sync push --notes TEXT` adds what changed after the generated version
@@ -449,7 +462,7 @@ latency.
 * Baselines: Training Suite v16.9.223, Dataset Compiler v16.9.109,
   Environment Manager v16.9.85, AI Studio GUI v2.10.68.
 
-### v16.9.115 - ForexUniverse Sample Count
+### [v16.9.115]
 
 * `PAPER_DATASET_COMPILER.md` and its page, Section 7
   `LemGendizedForexUniverse`: Total Samples 26,818,700 (train 21,015,570 /
@@ -458,7 +471,7 @@ latency.
   training registry (Training Suite v16.9.221 checked it); the Forex paper
   already stated 26,818,700.
 
-### v16.9.114 - Measured Model Parameter Counts
+### [v16.9.114]
 
 * Training Suite v16.9.221 measures `parameters_m` in
   `unified_models_v2.yaml` from the code. The papers now state those counts
@@ -483,7 +496,7 @@ latency.
 * Every changed page mirrors its Markdown. `manifest/documents.json`: the
   changed papers are audited 2026-11-13.
 
-### v16.9.113 - Training Suite v16.9.216 to v16.9.222 Kaggle Run Fixes
+### [v16.9.113]
 
 * `PAPER_TRAINING_SUITE.md` and its page (version line v16.9.222): new
   Section 2.47 "Kaggle Run Fixes: Manifold Dedupe, Log Lines, Decode
@@ -504,7 +517,7 @@ latency.
 * `manifest/documents.json`: Training Suite paper at baseline v16.9.222.
   The component baselines are unchanged.
 
-### v16.9.112 - Shard Offset Index and `repair shard-offsets`
+### [v16.9.112]
 
 * `PAPER_DATASET_COMPILER.md` and its page (version line v16.9.108): new
   Section 4.13 "Shard Offset Index (v16.9.108)": `shard_offsets.json` in
@@ -533,7 +546,7 @@ latency.
 * `manifest/documents.json`: dataset compiler paper at baseline v16.9.108,
   Training Suite paper at v16.9.218. The component baselines are unchanged.
 
-### v16.9.111 - GUI v2.10.68 Kaggle Advanced Launch Controls
+### [v16.9.111]
 
 * `GUI_CONTROL_REGISTRY.md` and its page (version line v2.10.68): section
   3.6 lists the Kaggle launch "Advanced" group `kaggle-fieldset-advanced` and
@@ -553,7 +566,7 @@ latency.
   and session window options.
 * `manifest/documents.json`: both documents at baseline v2.10.68.
 
-### v16.9.110 - ClassificationMaster Per-Source and Per-Class Counts
+### [v16.9.110]
 
 * `PAPER_DATASET_COMPILER.md` and its page, Section 7
   `LemGendizedClassificationMaster`: per-source train / val counts counted
@@ -565,7 +578,7 @@ latency.
   field, so the paper names the label repair as the source of the per-class
   counts.
 
-### v16.9.109 - RetinaFace Paper Describes the Single-Box Model
+### [v16.9.109]
 
 * `PAPER_LEMGENDARY_RETINAFACE.md` and its page: the abstract, Section 1.1
   and Sections 5, 6 and 8 now describe the model in the training suite's
@@ -586,7 +599,7 @@ latency.
   and `RetinaFace-Detection.pt` and per-metric `vault_<metric>.pth` (there
   is no `vault_hard_ap.pth`). Section 4.4 (v16.9.100 metrics) is unchanged.
 
-### v16.9.108 - Forex Paper States Only Measured Results
+### [v16.9.108]
 
 * `PAPER_FOREX_PREDICTOR.md` and its page (revision 2.9.0): no result figure
   has a backing measurement. The owner's `metrics.csv` row 1 copies the
@@ -616,7 +629,7 @@ latency.
   unexplained 14.2 MB). Disk footprint figures point to the Dataset
   Compiler paper instead of being repeated.
 
-### v16.9.107 - Component Baselines
+### [v16.9.107]
 
 * Both capability registries: `runtime_engine_baseline` v16.9.214-STABLE
   (LemGendary Model Training Suite), `dataset_compiler_baseline`
@@ -630,7 +643,7 @@ latency.
   `VERSIONING_POLICY.md` and `ECOSYSTEM_ARCHITECTURE.md` (and their pages)
   name the same component versions and the hub release v16.9.107.
 
-### v16.9.106 - Environment Manager v16.9.81 to v16.9.85, Registry Sync
+### [v16.9.106]
 
 * `PAPER_ENV_MANAGER.md` and its page (version line v16.9.85-STABLE): new
   Section 6.8 on the one Kaggle credential loader and the `access_token`
@@ -653,7 +666,7 @@ latency.
   capabilities `kaggle_cloud_training` and `frozen_run_settings`. README hub
   features name them.
 
-### v16.9.105 - GUI v2.10.67 Control Registry and Kaggle Launch Options
+### [v16.9.105]
 
 * `GUI_CONTROL_REGISTRY.md` and its page, recounted against LemGendary AI
   Studio GUI v2.10.67: 193 distinct IDs (123 controls, 70 dialogs, status
@@ -682,7 +695,7 @@ latency.
   Soup dialog; the authentication row and the variation select of Section
   7.3 are corrected.
 
-### v16.9.104 - Dataset Compiler v16.9.85 to v16.9.107 in the Paper
+### [v16.9.104]
 
 * `PAPER_DATASET_COMPILER.md` and its page (version line v16.9.107-STABLE):
   new Section 4.12 documents the JSON label schema (`face_landmarks`,
@@ -703,7 +716,7 @@ latency.
   the MDS writer needs the optional `mosaicml-streaming` package, which the
   Environment Manager no longer installs.
 
-### v16.9.103 - Training Suite v16.9.158 to v16.9.214 in the Papers
+### [v16.9.103]
 
 * `PAPER_TRAINING_SUITE.md` and its page (version line v16.9.214-STABLE): six
   new sections. 2.40: the `torch.export` ONNX exporter, the three release
@@ -728,7 +741,7 @@ latency.
   with an IR 9 single-file MT5 graph; new Section 6.3 describes the
   generated MQL5 Expert Advisor.
 
-### v16.9.102 - CLI and API Reference: Kaggle Routes, Sync Pull, Repairs
+### [v16.9.102]
 
 * `MANUAL_CLI.md` and its page: Section 5.10 documents `sync pull --only`
   and `--output`, the missing-root fix, the file-by-file fallback when Kaggle
@@ -754,7 +767,7 @@ latency.
   origins, `/api/kaggle/status` lists the four credential sources, and
   `quick-compile` takes `max_gb`, `workers` and `shard_ext`.
 
-### v16.9.101 - Kaggle Cloud Training How-To
+### [v16.9.101]
 
 * `MANUAL_CLI.md` and its page (checked against LemGendary Model Training
   Suite v16.9.214): new Section 6.13 "Kaggle Cloud Training How-To
@@ -772,7 +785,7 @@ latency.
 * Section 6.2: `--override-frozen` and the frozen / epoch run settings of a
   resume. Section 6.9: `VariationKey` values and the epoch-based pull merge.
 
-### v16.9.100 - RetinaFace Box IoU, AP and Landmark NME
+### [v16.9.100]
 
 * `PAPER_LEMGENDARY_FACE_SUITE.md` and its page (revision 1.1.0, checked
   against LemGendary Model Training Suite v16.9.214): the RetinaFace targets
@@ -796,7 +809,7 @@ latency.
 * `PAPER_TRAINING_SUITE.md` and its page: the `retinaface` registry row lists
   the provisional targets.
 
-### v16.9.99 - Merged Similar Training Pathologies
+### [v16.9.99]
 
 * `PAPER_TRAINING_PATHOLOGY.md` and its page: revision 1.12.0. Five similar
   pairs are merged into the lower number, each combined entry keeping both
@@ -816,7 +829,7 @@ latency.
 * **Version** - hub version v16.9.99 in `README.md`, `index.html`, manifest,
   both registries and the Current State and Versioning Policy documents.
 
-### v16.9.98 - Training Pathology Numbering
+### [v16.9.98]
 
 * `PAPER_TRAINING_PATHOLOGY.md` and its page: revision 1.11.0. Only
   Pathologies 24 to 39 carried a number; the guide describes 63 distinct
@@ -837,7 +850,7 @@ latency.
 * **Version** - hub version v16.9.98 in `README.md`, `index.html`, manifest,
   both registries and the Current State and Versioning Policy documents.
 
-### v16.9.97 - Pathology Page Parity & Master API Python Examples
+### [v16.9.97]
 
 * `papers/training-pathology.html`: the Section 2 master table lacked the
   Pathology 36 row (Static OS Worker Throttling & WebDataset Tar
@@ -874,7 +887,7 @@ latency.
   `VERSIONING_POLICY.md` Section 8 wraps its 90-column line at 80 columns
   (markdownlint MD013).
 
-### v16.9.96 - Training Suite v16.9.157 & Environment Manager v16.9.80 Sync
+### [v16.9.96]
 
 * `canonical_capabilities.json`, `canonical_capabilities.yaml`:
   `runtime_engine_baseline` and every model `runtime_baseline` set to
@@ -927,7 +940,7 @@ latency.
   v16.9.157-STABLE, env manager v16.9.80-STABLE, touched documents audited
   2026-11-12.
 
-### v16.9.95 - Current State and Versioning Policy Version Sync (Audit DOCS-4)
+### [v16.9.95]
 
 * `LEMGENDARY_CURRENT_STATE.md`, `VERSIONING_POLICY.md` and their pages:
   component versions synced with the component sources: LemGendary
@@ -945,7 +958,7 @@ latency.
 * `manifest/documents.json`: `current-state` and `versioning-policy`
   audited 2026-11-12.
 
-### v16.9.94 - AI Studio GUI v2.10.57 Control Registry, Manual & Whitepaper
+### [v16.9.94]
 
 * `GUI_CONTROL_REGISTRY.md` and its page: recounted against the
   `lemgendary-ai-studio-gui` source of v2.10.57: 150 distinct IDs (91
@@ -976,7 +989,7 @@ latency.
   the GUI since v2.10.57 (`train-btn-soup-{model_key}`).
 * `manifest/documents.json`: the three GUI documents at baseline v2.10.57.
 
-### v16.9.93 - LemGendary Dataset Compiler Suite v16.9.84 (Audit DOCS-2)
+### [v16.9.93]
 
 * `PAPER_DATASET_COMPILER.md` and `papers/dataset-compiler.html`: baseline
   v16.9.84-STABLE (was v16.9.65; the audit named v16.9.75, but the suite
@@ -991,7 +1004,7 @@ latency.
   and logged instead of swallowed errors.
 * `manifest/documents.json`: `dataset-compiler` baseline v16.9.84-STABLE.
 
-### v16.9.92 - Environment Manager v16.9.79 & PyTorch Index Claims
+### [v16.9.92]
 
 * `PAPER_ENV_MANAGER.md` and `papers/env_manager.html`: baseline
   v16.9.79-STABLE (the page abstract still said v16.9.60). Documents the
@@ -1017,7 +1030,7 @@ latency.
 * `manifest/documents.json`: `env_manager` baseline v16.9.79-STABLE; audit
   dates of the edited documents.
 
-### v16.9.91 - Audit Checks for Sidebars, Alert Markers & Component Versions
+### [v16.9.91]
 
 * `scripts/docs_audit/`: three new checks.
   * `toc-sidebar`: the `nav.toc-sidebar` links of a page list the same
@@ -1048,7 +1061,7 @@ latency.
 * Tests: 9 new audit tests; the fixture workspace gains the four version
   files and the `projects` list.
 
-### v16.9.90 - Training Pathology Table of Contents Repair (Audit DOCS-1)
+### [v16.9.90]
 
 * `MD-Papers/PAPER_TRAINING_PATHOLOGY.md`: removed the orphan fragment and
   the duplicated Pathology 26 to 34 entries from the table of contents and
@@ -1065,7 +1078,7 @@ latency.
   stands on its own line, which GitHub needs to render the alert.
 * `manifest/documents.json`: `training-pathology` audited 2026-11-12.
 
-### v16.9.89 - WCAG 2.2 AA Contrast Fixes (Audit WCAG)
+### [v16.9.89]
 
 * `style.css`: new colour token `--accent-fill` (`#006ee6`, 4.8:1 against
   white text) for the active tab pill. The accent colour `#007aff` gave white
@@ -1083,7 +1096,7 @@ latency.
   now pins `pylint`, which the validator runs in this venv.
 * All 49 pages pass pa11y (WCAG2AA) with no findings.
 
-### v16.9.89 - Dynamic Worker Topology & Boundary Tooltip Positioning
+### [v16.9.89]
 
 * `manifest/documents.json`, `canonical_capabilities.json`,
   `canonical_capabilities.yaml`:
@@ -1094,7 +1107,7 @@ latency.
   covering dynamic worker sizing, memory headroom equations, and fork-safe tar
   handle isolation.
 
-### v16.9.87 - Sidecar Process Lifecycle Hardening & Multitask Loss Alignment
+### [v16.9.87]
 
 * `MD-Papers/LEMGENDARY_CURRENT_STATE.md` and `papers/current-state.html`:
   Documented persistent `server.pid` recording upon detached sidecar launch and
@@ -1105,7 +1118,7 @@ latency.
   multitask loss normalization ($int64$ tensor resolution across DataLoader
   collation string tuples).
 
-### v16.9.86 - PyTorch 2.15.0+cu134 Toolchain Upgrade & Baseline Refresh
+### [v16.9.86]
 
 * Updated ecosystem baselines to LemGendary Environment Manager v16.9.63,
   LemGendary Dataset Compiler Suite v16.9.72, LemGendary Model Training Suite
@@ -1114,7 +1127,7 @@ latency.
   0.29.2+cu134, and TorchAudio 2.11.1+cu134 runtime acceleration under CUDA
   13.4.
 
-### v16.9.85 - Edge GPU 4GB VRAM Containment & Causal LLM Quantization Hardening
+### [v16.9.85]
 
 * `MD-Papers/PAPER_LEMGENDARY_LLM.md`: documented 4-bit NF4 QLoRA quantization,
   SDPA execution, gradient checkpointing, and Paged 8-bit AdamW containment
@@ -1125,7 +1138,7 @@ profile.
 * `MD-Papers/PAPER_TRAINING_SUITE.md`: detailed Section 7.6 Edge Hardware
   Optimization Profile for sub-4GB consumer accelerators.
 
-### v16.9.84 - Three-Way Split (Train/Val/Test) & Held-Out Test Evaluation
+### [v16.9.84]
 
 * `MD-Papers/PAPER_DATASET_COMPILER.md` and `papers/dataset-compiler.html`:
   documented Three-Way Partitioning (`val_split` and `test_split`) with
@@ -1140,7 +1153,7 @@ post-training
 `v16.9.128-STABLE`
   and dataset compiler baseline to `v16.9.71-STABLE`.
 
-### v16.9.83 - Master API Manual .secrets.yaml SSOT Alignment
+### [v16.9.83]
 
 * `MD-Papers/MANUAL_API.md` and `papers/api-manual.html`: updated `GET
   /api/secrets` and `POST /api/secrets` specifications to establish
@@ -1148,7 +1161,7 @@ post-training
   ecosystem, removing references to legacy token dotfiles. Aligned
   `/api/kaggle/status` credential reporting with `.secrets.yaml`.
 
-### v16.9.82 - Merge of `main`: LLM Whitepapers from the Owner
+### [v16.9.82]
 
 * **Merge** - `origin/main` commit `8645505` (owner's LLM pathology, QLoRA
   and vault milestone additions, released on `main` as v16.9.64) is merged
@@ -1174,7 +1187,7 @@ post-training
   both capability registries, `VERSIONING_POLICY.md` and
   `LEMGENDARY_CURRENT_STATE.md` (+ HTML).
 
-### v16.9.81 - Final Refresh to the Current Component Releases
+### [v16.9.81]
 
 * **Training Suite** (`PAPER_TRAINING_SUITE.md`, v16.9.122): new Section 2.34
   Version Single Source, Lint & Review Fixes: the version lives only in
@@ -1222,7 +1235,7 @@ post-training
   `test_docs_audit.py` into parity, backlog and registry classes (same 65
   passing tests, 2 skips).
 
-### v16.9.80 - Later Phase Documentation Sync (DOCS-3)
+### [v16.9.80]
 
 * **Training Suite** (`PAPER_TRAINING_SUITE.md`, v16.9.107): new Sections
   2.30 Ecosystem Facts & GUI Training Verdict (required `training_status` and
@@ -1273,7 +1286,7 @@ post-training
   `LEMGENDARY_CURRENT_STATE.md` (+ HTML). HTML pages updated with the same
   changes as their Markdown sources.
 
-### v16.9.79 - Strict YAML Lint (DOCS-2)
+### [v16.9.79]
 
 * **YAML** - every tracked YAML file passes `yamllint -s` with the new
   `.yamllint.yaml` (defaults, line length 120 as error, same as
@@ -1286,7 +1299,7 @@ post-training
   both registries and the Current State and Versioning Policy documents
   (Markdown and HTML).
 
-### v16.9.78 - Ecosystem Registry Checks and Documentation (DOCS-1)
+### [v16.9.78]
 
 * **Audit** - three new checks in `scripts/docs_audit/`:
   `registry-parity` (`canonical_capabilities.json` and `.yaml` hold the same
@@ -1321,7 +1334,7 @@ post-training
   both capability registries, `VERSIONING_POLICY.md` and
   `LEMGENDARY_CURRENT_STATE.md` (+ HTML).
 
-### v16.9.77 - Parity Backlog Cleared: Hub Index and Lint
+### [v16.9.77]
 
 * **Hub Index** - `index.html` now has the template's `nav.toc-sidebar`
   (a centered category bar linking to the 14 catalog cards, which carry
@@ -1338,7 +1351,7 @@ post-training
   both capability registries, `VERSIONING_POLICY.md` and
   `LEMGENDARY_CURRENT_STATE.md` (+ HTML).
 
-### v16.9.76 - Parity Backlog Batch 6: Knowledge Bases
+### [v16.9.76]
 
 * **Approved Template** - `ai-helper-troubleshooting-knowledge` and
   `general-ai-training-knowledge` regenerated from their Markdown sources on
@@ -1359,7 +1372,7 @@ post-training
   both capability registries, `VERSIONING_POLICY.md` and
   `LEMGENDARY_CURRENT_STATE.md` (+ HTML).
 
-### v16.9.75 - Parity Backlog Batch 5: Master API and CLI Manuals
+### [v16.9.75]
 
 * **Approved Template** - `api-manual` and `cli-manual` regenerated from
   `MANUAL_API.md` and `MANUAL_CLI.md` on the approved template (manuals tab
@@ -1381,7 +1394,7 @@ post-training
   both capability registries, `VERSIONING_POLICY.md` and
   `LEMGENDARY_CURRENT_STATE.md` (+ HTML).
 
-### v16.9.74 - Parity Backlog Batch 4: Suite Masters, Manuals Hub and Policy
+### [v16.9.74]
 
 * **Approved Template** - `nima-master`, `restoration-master`, `ultrazoom`,
   `versioning-policy` and `manuals-hub` regenerated from their Markdown
@@ -1404,7 +1417,7 @@ post-training
   both capability registries, `VERSIONING_POLICY.md` and
   `LEMGENDARY_CURRENT_STATE.md` (+ HTML).
 
-### v16.9.73 - Parity Backlog Batch 3: Model Specifications and Engine Paper
+### [v16.9.73]
 
 * **Approved Template** - `degradation-engine`, `detection-classification`,
   `detection-yolov8n`, `foundation-models-master`, `restoration-suite`,
@@ -1424,7 +1437,7 @@ post-training
   both capability registries, `VERSIONING_POLICY.md` and
   `LEMGENDARY_CURRENT_STATE.md` (+ HTML).
 
-### v16.9.72 - Parity Backlog Batch 2: Face, Hybrid and Restoration Papers
+### [v16.9.72]
 
 * **Approved Template** - `face-codeformer`, `face-parsenet`,
   `face-retinaface`, `face-suite`, `hybrid-upn-v2`, `hybrid-film-restorer`,
@@ -1444,7 +1457,7 @@ post-training
   both capability registries, `VERSIONING_POLICY.md` and
   `LEMGENDARY_CURRENT_STATE.md` (+ HTML).
 
-### v16.9.71 - Parity Backlog Batch 1: Quality, Foundation and Vision Papers
+### [v16.9.71]
 
 * **Approved Template** - `nima-mobile`, `nima-efficientnet`, `nima-pro`,
   `nima-technical`, `nima-authenticity`, `foundation-diffusion`,
@@ -1464,7 +1477,7 @@ post-training
   both capability registries, `VERSIONING_POLICY.md` and
   `LEMGENDARY_CURRENT_STATE.md` (+ HTML).
 
-### v16.9.70 - Strict Documentation Audit, Test Fixes and Lint Config
+### [v16.9.70]
 
 * **One Audit Module** - `scripts/audit_parity.py` and
   `scripts/audit_deep_parity.py` (H2 counts, image sets and length ratios
@@ -1502,7 +1515,7 @@ post-training
   both capability registries, `VERSIONING_POLICY.md` and
   `LEMGENDARY_CURRENT_STATE.md` (+ HTML).
 
-### v16.9.69 - Hub Versions, Links, Paths and Canonical Names
+### [v16.9.69]
 
 * **Version Split** - Hub version is v16.9.69 in `README.md`, `index.html`
   (Last Reviewed 2026-11-03), `manifest/documents.json`, both capability
@@ -1529,7 +1542,7 @@ post-training
 * **W3C** - fixed 4 errors (unescaped `<` in the AI helper and Forex pages,
   duplicate `class` in `mirnet.html`).
 
-### v16.9.68 - Capability Registries, Manifest, Glossary and Current State Sync
+### [v16.9.68]
 
 * **Capability Registries** - `canonical_capabilities.json` and `.yaml`
   (identical after parsing): baselines updated (documents v16.9.68, Model
@@ -1566,7 +1579,7 @@ post-training
 * **Environment Manager paper** - category banner reads "Category 01.1 ENV",
   which fixes `test_category_taxonomy_uniqueness`.
 
-### v16.9.67 - Model Training Suite v16.9.68 Paper Sync (Pair-Rule Ratchet)
+### [v16.9.67]
 
 * **Training Suite Whitepaper** - `PAPER_TRAINING_SUITE.md` and
   `papers/training-suite-master.html` retitled "LemGendary Model Training
@@ -1596,7 +1609,7 @@ post-training
   HTML files rebuilt on the approved template with MathJax. markdownlint 0,
   W3C 0, anchors resolve, MD/HTML headings identical (52 and 53).
 
-### v16.9.66 - Dataset Compiler Suite v16.9.27 Whitepaper Sync
+### [v16.9.66]
 
 * **Dataset Compiler Whitepaper** - `PAPER_DATASET_COMPILER.md` and
   `papers/dataset-compiler.html` describe release v16.9.27 in exactly the eight
@@ -1622,7 +1635,7 @@ post-training
   and MathJax. W3C valid, markdownlint clean, MD and HTML heading lists
   identical.
 
-### v16.9.65 - Environment Manager v16.9.18 and Ecosystem Architecture Sync
+### [v16.9.65]
 
 * **Environment Manager Whitepaper** - `PAPER_ENV_MANAGER.md` and
   `papers/env_manager.html` describe release v16.9.18: driver-aware PyTorch
@@ -1644,7 +1657,7 @@ post-training
   template; mermaid pinned to 10.9.1. W3C valid, markdownlint clean, MD and HTML
   heading lists identical.
 
-### v16.9.64 - LemGendary AI Studio GUI v2.10.19 Documentation Sync
+### [v16.9.64]
 
 * **GUI Control Registry Rebuilt from Code** - `GUI_CONTROL_REGISTRY.md` and
   `papers/gui-control-registry.html` now list the 119 `id` attributes of GUI
@@ -1667,7 +1680,7 @@ post-training
   the approved template (`header`, `nav.toc-sidebar`, `section`, `footer`) and
   validate with the W3C Nu validator; Markdown passes markdownlint.
 
-### v16.9.64 - LLM Training Pathology, Hardware Probing & Vault Whitepapers
+### [v16.9.64]
 
 * **Training Pathology Master Guide (`PAPER_TRAINING_PATHOLOGY.md`)** -
   Documented Pathologies 26 through 30 (numbered 28 to 32 since v16.9.82)
@@ -1684,7 +1697,7 @@ post-training
   instruction tuning, empirical VRAM safety boundaries, and vault milestone
   persistence.
 
-### v16.9.63 - Tripartite Sidecar Termination & UI Control Alignment
+### [v16.9.63]
 
 * **Tripartite Sidecar Lifecycle Documentation** - Updated system operations
   documentation to reflect bidirectional daemon control over all three sidecar
@@ -1693,19 +1706,19 @@ post-training
   to reflect the removal of redundant header and toolbar test buttons in favor
   of dedicated panel workflows.
 
-### v16.9.62 - Absolute Paths Elimination & Relative Link Governance
+### [v16.9.62]
 
 * **Universal Relative Path Normalization** - Converted all legacy drive-rooted
   `file:` URI links across 34 Markdown whitepapers and `MANUAL_API.md` payload
   specifications into clean, portable relative paths (`./`, `../`).
 
-### v16.9.61 - Pipeline Step 5 Safe Dependency Upgrade Execution Specification
+### [v16.9.61]
 
 * **Pipeline Step 5 Active Safe Upgrade Specification** - Synchronized
   MANUAL_AI_STUDIO_GUI.md, ai-studio-manual.html, and GUI control documentation
   to reflect active bottom-up safe package upgrade execution in Pipeline Step 5.
 
-### v16.9.60 - Generic LLM, In-Process Test Orchestrator & Publication Sync
+### [v16.9.60]
 
 * **Generic LLM Compiler & Instruction Tuning Documentation Synchronization** -
   Synchronized PAPER_DATASET_COMPILER.md and dataset-compiler.html with Section
@@ -1726,7 +1739,7 @@ post-training
 
 ---
 
-### v16.9.59 - Training Hardening, Pareto Model Soup & Manual Parity
+### [v16.9.59]
 
 * **Pareto Model Soup Documentation Parity** - Updated MANUAL_CLI.md,
   cli-manual.html, MANUAL_API.md, api-manual.html, MANUAL_AI_STUDIO_GUI.md, and

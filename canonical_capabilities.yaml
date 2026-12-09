@@ -5,7 +5,7 @@ runtime_engine_baseline: v16.9.263-STABLE
 desktop_client_baseline: v2.10.82
 dataset_compiler_baseline: v16.9.125-STABLE
 environment_manager_baseline: v16.9.91-STABLE
-last_audited: '2026-12-04'
+last_audited: '2026-12-09'
 control_planes:
   gui:
     framework: Tauri v2 + React 19 + Vite 8
