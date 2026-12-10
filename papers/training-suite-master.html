@@ -2746,6 +2746,8 @@ A: Re-generate the updated ChatML dataset (containing both unchanged docs and ne
 A: Run <code>python -m training.notebook_generator --all</code> inside <code>lemgendary-training-suite</code> (or click <strong>Training Notebook</strong> / <strong>Usage Notebook</strong> on a model card) to synchronize all 23 model notebooks across the workspace.</p>
 <p><strong>Q: What prevents <code>apply_due_settings</code> from overriding a <code>[RESUME CLAMP]</code> batch size on 4 GB GPUs?</strong><br>
 A: <code>_resolve_rebuilt_batch</code> in <code>training/training/engine.py</code> caps any CLI/GUI <code>batch_size</code> override against the governor's hardware-clamped <code>current_batch</code>, and <code>_unpack_batch</code> (<code>to_device</code>) in <code>training/training/epoch.py</code> executes inside the OOM <code>try/except</code> block so host-to-GPU transfer OOMs are intercepted by <code>run.relieve_oom</code> rather than crashing the training worker.</p>
+<p><strong>Q: How does the suite accelerate high-resolution LPIPS training and DDP resumes on Kaggle T4x2 nodes?</strong><br>
+A: <code>MultiTaskLoss._perceptual_loss</code> in <code>training/losses.py</code> bilinear-downsamples tensors above <code>256px</code> to <code>256x256</code> before VGG16 LPIPS (cutting LPIPS FLOPs by 4x at <code>512px</code> while keeping validation LPIPS at full resolution), both <code>losses.py</code> and <code>val_metrics.py</code> serialize VGG16 downloads with a DDP rank-0 <code>torch.distributed.barrier()</code>, and <code>context_resume.py</code> allows <code>mirnet_exposure</code> to scale a clamped checkpoint batch up to <code>min(batch_size, hw_safe_batch)</code>.</p>
 </section>
 </main>
 <footer>

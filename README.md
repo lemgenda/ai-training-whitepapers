@@ -74,6 +74,17 @@
   * **Invariants & Config**: `document_baseline: v16.9.236-STABLE`,
     `last_audited: 2026-12-10`
   * **Status**: `ACTIVE`
+* **[DOCS] Pathology & Training Suite Kaggle DDP / LPIPS / LLM Addendum**
+  (`MD-Papers/PAPER_TRAINING_PATHOLOGY.md`, `papers/training-pathology.html`,
+  `MD-Papers/PAPER_TRAINING_SUITE.md`, `papers/training-suite-master.html`,
+  `manifest/documents.json`)
+  * **Mechanism**: Added the 2026-12-10 pathology addendum covering Kaggle
+    `scipy-stubs`/`optype` PEFT resolution, Forex DDP worker OOM-kill,
+    concurrent DDP VGG16/LPIPS cache downloads, Qwen2 0-token `eval_step`
+    crashes, and canonical docs missing record IDs; documented 256px training
+    LPIPS downsampling, rank-0 LPIPS barrier, and `mirnet_exposure` resume
+    batch scale-up; synced `manifest/documents.json` to `v16.9.265-STABLE`.
+  * **Status**: `ACTIVE`
 
 ### [v16.9.235]
 

@@ -2021,3 +2021,41 @@ Status: SOTA-Autonomous & High-Fidelity Hardened.
 - **Mitigation**: `_resolve_rebuilt_batch` now caps CLI `batch_size` by the
   governor's clamped `current_batch`, and `_unpack_batch` runs inside the OOM
   `try/except` handler routed to `run.relieve_oom`.
+
+---
+
+## Pathology Addendum: Kaggle DDP, PEFT Resolution & LLM Empty-Batch Hardening
+
+- **Kaggle `scipy-stubs` / `optype` Conflict Blocking `peft` (`deps.py`)**:
+  `scipy-stubs==1.18.1.1` in `requirements.txt` pulled `optype[numpy]==0.15.0`,
+  conflicting with `numpy==2.6.0rc1` and aborting `pip install` on Kaggle.
+  Without `peft`, `GenericCausalLLM` fell back to standard mode and failed
+  resume with `FrozenSettingsChanged` on `model.param_groups`. Mitigated by
+  filtering `scipy-stubs` and `optype` out of `requirements-without-torch.txt`
+  in `training/notebooks/cells/deps.py` and adding a manifest-driven PEFT/LoRA
+  fallback install.
+- **Forex DDP Forked Worker OOM-Kill & NCCL Watchdog Abort (`workers.py`)**:
+  On Kaggle T4x2 DDP, forked persistent workers (`num_workers=2`,
+  `prefetch_factor=4`, `batch_size=512`) dirtied CoW pages and exhausted
+  `/dev/shm` and host RAM, triggering `SIGKILL` on rank 0 workers and an 1800s
+  `WorkNCCL` timeout on rank 1. Mitigated by forcing `num_workers=0` for
+  `is_forex` under multi-rank Kaggle/Colab DDP in `compute_worker_topology` and
+  setting `persistent_workers: false`, `prefetch_factor: 2` on
+  `forex_predictor`.
+- **Concurrent DDP VGG16/LPIPS Cache Download Race (`losses.py`,
+  `val_metrics.py`)**: All DDP ranks downloaded `vgg16-397923af.pth`
+  simultaneously to `/root/.cache/torch/hub/checkpoints`, risking cache
+  corruption. Mitigated by serializing LPIPS/VGG initialization with
+  `torch.distributed.barrier()` so rank 0 downloads first and non-zero ranks
+  load from cache.
+- **Qwen2 `eval_step` Crash on 0-Token Batches (`generic_causal_llm.py`)**:
+  An empty 0-token validation sample triggered `cannot reshape tensor of 0
+  elements into shape [1, 0, -1, 128]` in Qwen2 self-attention. Mitigated by
+  short-circuiting `train_step` and `eval_step` with a safe zero-loss dict when
+  `input_ids` has 0 elements or sequence length 0.
+- **Canonical Docs Synthesizer Missing Record IDs
+  (`canonical_docs_adapter.py`)**: `_chatml_item()` and `_dpo_item()` emitted
+  records without `"id"`, failing `BaseLLMCompiler._require_valid()` with
+  `Missing required record id` and `Duplicate record ID found: ""`. Mitigated
+  by generating deterministic SHA-256 `"id"` fields from `doc.doc_id`,
+  `category`, and prompt text.

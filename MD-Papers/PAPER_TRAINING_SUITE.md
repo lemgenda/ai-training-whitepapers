@@ -2894,3 +2894,12 @@ A: `_resolve_rebuilt_batch` in `training/training/engine.py` caps any CLI/GUI
 and `_unpack_batch` (`to_device`) in `training/training/epoch.py` executes
 inside the OOM `try/except` block so host-to-GPU transfer OOMs are intercepted
 by `run.relieve_oom` rather than crashing the training worker.
+
+**Q: How does the suite accelerate high-resolution LPIPS training and DDP
+resumes on Kaggle T4x2 nodes?**
+A: `MultiTaskLoss._perceptual_loss` in `training/losses.py` bilinear-downsamples
+tensors above `256px` to `256x256` before VGG16 LPIPS (cutting LPIPS FLOPs by
+4x at `512px` while keeping validation LPIPS at full resolution), both
+`losses.py` and `val_metrics.py` serialize VGG16 downloads with a DDP rank-0
+`torch.distributed.barrier()`, and `context_resume.py` allows `mirnet_exposure`
+to scale a clamped checkpoint batch up to `min(batch_size, hw_safe_batch)`.
