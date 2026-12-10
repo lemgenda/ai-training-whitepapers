@@ -353,6 +353,26 @@
 
 ## Changelog
 
+### [v16.9.237] - 2026-12-10
+
+#### Features & Architecture
+
+* **[FEAT] Documentation: Four-Sidecar GUI & AILemGend Port 8300 Sync**
+  (`MD-Papers/PAPER_AI_STUDIO_GUI.md`, `papers/ai-studio-whitepaper.html`,
+  `MD-Papers/MANUAL_AI_STUDIO_GUI.md`, `papers/ai-studio-manual.html`,
+  `MD-Papers/GUI_CONTROL_REGISTRY.md`, `papers/gui-control-registry.html`,
+  `MD-Papers/MANUAL_API.md`, `papers/api-manual.html`,
+  `manifest/documents.json`, `canonical_capabilities.json`,
+  `canonical_capabilities.yaml`)
+  * **Mechanism**: Synchronized Markdown and HTML GUI whitepaper, operator
+    manual, control registry, and API manual for the 4-sidecar topology
+    (`8000`, `8150`, `8200`, `8300`), `.service-grid-4` equal-height row, and
+    `ailemgend_sidecar: 8300` in canonical capability manifests.
+  * **Control Planes**: Documentation Hub HTML/MD; `lem-env validate`
+  * **Invariants & Config**: `documents.json` and canonical baselines aligned
+    to GUI `v2.10.95` and audited `2026-12-10`.
+  * **Status**: `ACTIVE`
+
 ### [v16.9.232] - 2026-12-09
 
 #### Features & Architecture

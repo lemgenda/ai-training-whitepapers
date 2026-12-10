@@ -238,11 +238,11 @@ published with this release, so treat the figures as indicative:</p>
 
 <section id="sec-6-synthesis-flow--topology">
 <h2>6. Synthesis Flow &amp; Topology</h2>
-<p>The LemGendary AI Studio GUI coordinates three headless sidecars:</p>
+<p>The LemGendary AI Studio GUI coordinates four headless sidecars:</p>
 <ol>
 <li><strong>Native Host Layer (Rust &amp; Tauri v2)</strong>: Manages the window lifecycle, the
 Content Security Policy, the shell capability and background process launch.</li>
-<li><strong>Tripartite Sidecar Mesh Boundary</strong>:
+<li><strong>Four-Sidecar Mesh Boundary</strong>:
 <ul>
 <li><strong>LemGendary Environment Manager (Port 8000)</strong>: Probes host hardware,
 virtual environments, pip packages and npm workspaces; runs the clean
@@ -252,6 +252,8 @@ manifold catalog, format statistics, compiler presets, and compilation and
 modernization jobs.</li>
 <li><strong>LemGendary Model Training Suite (Port 8200)</strong>: Streams training runs, GPU
 utilization, loss convergence and export jobs.</li>
+<li><strong>LemGendary AILemGend (Port 8300)</strong>: Serves the local ONNX GenAI INT8 CPU
+inference engine and RAG-backed <code>AIHelperLemGend</code> technical assistant.</li>
 </ul>
 </li>
 <li><strong>Reactive Presentation Layer (React 19, Vite 8 &amp; Vanilla CSS)</strong>: Subscribes to the
@@ -580,7 +582,7 @@ and spatial ladder transitions of local jobs.</li>
 types <code>kaggle_train</code>, <code>kaggle_monitor</code> and <code>cloud_push</code>
 (<code>isRemoteTrainingEvent</code>); local events exclude them.</li>
 <li><strong>Ecosystem Mesh Stream</strong>: Health probes, audit logs and service events across
-ports 8000, 8150 and 8200.</li>
+ports 8000, 8150, 8200 and 8300.</li>
 <li><strong>Accessible Radix UI Progress Architecture</strong>: <code>@radix-ui/react-progress</code>
 shows a metrics header (operation, percentage, sizes, throughput and ETA)
 above the progress indicator.</li>
@@ -593,7 +595,7 @@ is attached, the panel polls <code>GET /api/jobs/{job_id}</code> every 3 seconds
 clears the job on <code>completed</code>, <code>failed</code> or <code>cancelled</code>.</li>
 </ul>
 <h3 id="sec-612-security-model">6.12 Security Model</h3>
-<p>The GUI and the three sidecars share one security contract:</p>
+<p>The GUI and the four sidecars share one security contract:</p>
 <ul>
 <li><strong>Loopback Binding</strong>: Each sidecar listens on <code>127.0.0.1</code> by default.</li>
 <li><strong>Origin Guard</strong>: Each sidecar keeps an allow-list of origins in one module
@@ -611,7 +613,7 @@ other web pages from calling the sidecars.</li>
 <code>default-src 'self'</code>, <code>script-src 'self'</code>, <code>object-src 'none'</code> and
 <code>frame-src 'none'</code>; styles and fonts only from the app and Google Fonts;
 images from the app plus <code>data:</code> and <code>blob:</code> (for screenshots); <code>connect-src</code>
-limited to Tauri IPC, the three sidecars on ports 8000, 8150 and 8200 of
+limited to Tauri IPC, the four sidecars on ports 8000, 8150, 8200 and 8300 of
 <code>127.0.0.1</code> and <code>localhost</code>, and <code>https://fonts.gstatic.com</code> for font
 embedding in screenshots. A separate <code>devCsp</code> adds what the Vite dev server
 needs.</li>

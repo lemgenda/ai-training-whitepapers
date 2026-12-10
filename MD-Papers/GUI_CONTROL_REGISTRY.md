@@ -53,9 +53,9 @@ and 74 to dialogs, status regions, landmarks and headings (section 3.9).
 Automated tests, accessibility checks and the bug report module select use these
 IDs, so an ID changes only together with this registry.
 
-The GUI talks to three local sidecars: the LemGendary Environment Manager on
-port 8000, the LemGendary Dataset Compiler Suite on port 8150 and the LemGendary
-Model Training Suite on port 8200.
+The GUI talks to four local sidecars: the LemGendary Environment Manager on
+port 8000, the LemGendary Dataset Compiler Suite on port 8150, the LemGendary
+Model Training Suite on port 8200, and LemGendary AILemGend on port 8300.
 
 ---
 

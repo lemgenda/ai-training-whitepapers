@@ -187,11 +187,11 @@ published with this release, so treat the figures as indicative:
 
 ## 6. Synthesis Flow & Topology
 
-The LemGendary AI Studio GUI coordinates three headless sidecars:
+The LemGendary AI Studio GUI coordinates four headless sidecars:
 
 1. **Native Host Layer (Rust & Tauri v2)**: Manages the window lifecycle, the
    Content Security Policy, the shell capability and background process launch.
-2. **Tripartite Sidecar Mesh Boundary**:
+2. **Four-Sidecar Mesh Boundary**:
    - **LemGendary Environment Manager (Port 8000)**: Probes host hardware,
      virtual environments, pip packages and npm workspaces; runs the clean
      install pipeline; stores secrets; receives bug reports.
@@ -200,6 +200,8 @@ The LemGendary AI Studio GUI coordinates three headless sidecars:
      modernization jobs.
    - **LemGendary Model Training Suite (Port 8200)**: Streams training runs, GPU
      utilization, loss convergence and export jobs.
+   - **LemGendary AILemGend (Port 8300)**: Serves the local ONNX GenAI INT8 CPU
+     inference engine and RAG-backed `AIHelperLemGend` technical assistant.
 3. **Reactive Presentation Layer (React 19, Vite 8 & Vanilla CSS)**: Subscribes
    to the sidecars over WebSockets and REST, with one store for telemetry,
    compilation jobs, training cards and log streams. A 6-tab sidebar navigation
@@ -550,7 +552,7 @@ Compiler Suite and Health views use the shared log panel:
   types `kaggle_train`, `kaggle_monitor` and `cloud_push`
   (`isRemoteTrainingEvent`); local events exclude them.
 - **Ecosystem Mesh Stream**: Health probes, audit logs and service events across
-  ports 8000, 8150 and 8200.
+  ports 8000, 8150, 8200 and 8300.
 - **Accessible Radix UI Progress Architecture**: `@radix-ui/react-progress`
   shows a metrics header (operation, percentage, sizes, throughput and ETA)
   above the progress indicator.
@@ -564,7 +566,7 @@ Compiler Suite and Health views use the shared log panel:
 
 ### 6.12 Security Model
 
-The GUI and the three sidecars share one security contract:
+The GUI and the four sidecars share one security contract:
 
 - **Loopback Binding**: Each sidecar listens on `127.0.0.1` by default.
 - **Origin Guard**: Each sidecar keeps an allow-list of origins in one module
@@ -582,7 +584,7 @@ The GUI and the three sidecars share one security contract:
   `default-src 'self'`, `script-src 'self'`, `object-src 'none'` and
   `frame-src 'none'`; styles and fonts only from the app and Google Fonts;
   images from the app plus `data:` and `blob:` (for screenshots); `connect-src`
-  limited to Tauri IPC, the three sidecars on ports 8000, 8150 and 8200 of
+  limited to Tauri IPC, the four sidecars on ports 8000, 8150, 8200 and 8300 of
   `127.0.0.1` and `localhost`, and `https://fonts.gstatic.com` for font
   embedding in screenshots. A separate `devCsp` adds what the Vite dev server
   needs.

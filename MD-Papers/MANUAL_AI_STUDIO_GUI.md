@@ -314,8 +314,8 @@ Callout bindings (control type; endpoint or action):
 
 ### 2.2 Tripartite Sidecar Process Control & Auto-Start
 
-The Ecosystem Sidecar Services grid permanently monitors and coordinates the
-three local microservices:
+The Ecosystem Sidecar Services grid (`.service-grid-4`, 4 equal-height cards in
+one row) permanently monitors and coordinates the four local microservices:
 
 - **LemGendary Environment Manager (`Port 8000`)**: Core orchestrator and
   validation authority (`./lemgendary-env-manager/`).
@@ -323,6 +323,8 @@ three local microservices:
   streaming storage server (`./lemgendary-datasets/`).
 - **LemGendary Model Training Suite (`Port 8200`)**: Neural architecture
   training and evaluation engine (`./lemgendary-training-suite/`).
+- **LemGendary AILemGend (`Port 8300`)**: Local ONNX GenAI INT8 CPU inference
+  engine and RAG-backed `AIHelperLemGend` assistant (`./AILemGend/`).
 
 ![Figure 3: Ecosystem Sidecar Services Grid](../assets/gui/gui_service_tiles.png)
 *Figure 3: Ecosystem Sidecar Services Grid: Live monitoring and lifecycle
@@ -346,11 +348,14 @@ so a build started outside the GUI folder still finds the sidecars.
 3. **Model Training Suite Service Card**: Identifies the port 8200 service
    managing PyTorch neural architectures, Sawtooth Governor VRAM safeguards, and
    training ladders (`ONLINE`, PID, uptime, direct navigation button).
-4. **Run Full System Audit Action Button**: Runs the 7-step pipeline without
+4. **AILemGend Service Card**: Identifies the port 8300 service hosting the
+   local ONNX GenAI INT8 inference engine and `AIHelperLemGend` assistant
+   (`ONLINE`, PID, uptime, quick-open button).
+5. **Run Full System Audit Action Button**: Runs the 7-step pipeline without
    deleting anything (`POST /api/pipeline/run` with `clean: false`), which
    audits hardware, toolchain, environments and dependencies across all
    workspace projects.
-5. **Bidirectional Sidecar Controls (Start / Stop Service)**: Offline cards show
+6. **Bidirectional Sidecar Controls (Start / Stop Service)**: Offline cards show
    "Start Service"; online cards show "Stop Service". Both go to the Environment
    Manager (`POST /api/services/{id}/start` or `/stop`) when it answers. If the
    Environment Manager itself is offline, the desktop app starts or stops
@@ -358,7 +363,7 @@ so a build started outside the GUI folder still finds the sidecars.
    plain browser session you get a clear error instead. When exiting the
    desktop application, Tauri triggers automated native teardown of all
    sidecars (`stop_all_services_native`), killing listeners on ports 8000, 8150,
-   and 8200.
+   8200, and 8300.
 
 Callout bindings (control type; endpoint or action):
 
@@ -368,9 +373,11 @@ Callout bindings (control type; endpoint or action):
   compiler readiness with a navigation button.
 - **3. Training Suite Card** (Service Tile; `GET /api/health` (8200)): Shows
   training readiness with a navigation button.
-- **4. Run Full System Audit** (Action Button; `POST /api/pipeline/run`):
+- **4. AILemGend Card** (Service Tile; `GET /api/ping` (8300)): Shows local
+  ONNX GenAI assistant readiness with a quick-open button.
+- **5. Run Full System Audit** (Action Button; `POST /api/pipeline/run`):
   Non-destructive pipeline run (`clean: false`).
-- **5. Start / Stop Service** (Action Button; `POST /api/services/{id}/start` or
+- **6. Start / Stop Service** (Action Button; `POST /api/services/{id}/start` or
   `/stop`): Starts or stops one sidecar.
 
 ---

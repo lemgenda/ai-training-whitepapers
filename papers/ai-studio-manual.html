@@ -221,11 +221,12 @@
 <p><strong>TIP:</strong> <strong>Layout note</strong>: <code>Config &amp; Secrets</code> (<code>sidebar-btn-config</code>) and <code>Tests &amp; Diagnostics</code> (<code>header-btn-test-modal</code>) sit in the sidebar action group above the brand footer, while <code>Report Issue</code> (<code>header-btn-report-issue</code>) sits in the top header. The Documentation Hub is now a first-class workspace tab (<code>tab-docs</code>).</p>
 </div>
 <h3 id="sec-22-tripartite-sidecar-process-control--auto-start">2.2 Tripartite Sidecar Process Control &amp; Auto-Start</h3>
-<p>The Ecosystem Sidecar Services grid permanently monitors and coordinates the three local microservices:</p>
+<p>The Ecosystem Sidecar Services grid (<code>.service-grid-4</code>, 4 equal-height cards in one row) permanently monitors and coordinates the four local microservices:</p>
 <ul>
 <li><strong>LemGendary Environment Manager (<code>Port 8000</code>)</strong>: Core orchestrator and validation authority (<code>./lemgendary-env-manager/</code>).</li>
 <li><strong>LemGendary Dataset Compiler Suite (<code>Port 8150</code>)</strong>: Manifold compiler and streaming storage server (<code>./lemgendary-datasets/</code>).</li>
 <li><strong>LemGendary Model Training Suite (<code>Port 8200</code>)</strong>: Neural architecture training and evaluation engine (<code>./lemgendary-training-suite/</code>).</li>
+<li><strong>LemGendary AILemGend (<code>Port 8300</code>)</strong>: Local ONNX GenAI INT8 CPU inference engine and RAG-backed <code>AIHelperLemGend</code> assistant (<code>./AILemGend/</code>).</li>
 </ul>
 <figure id="figure-3" class="figure-center"><img src="../assets/gui/gui_service_tiles.png" alt="Figure 3: Ecosystem Sidecar Services Grid" class="img-paper" loading="lazy"><figcaption>Figure 3: Ecosystem Sidecar Services Grid: Live monitoring and lifecycle controls for Environment Manager (port 8000), Dataset Compiler (port 8150), and Training Suite (port 8200).</figcaption></figure>
 <p>Stopping a sidecar on macOS and Linux sends SIGTERM and waits up to 3 s before SIGKILL, so the sidecar can flush its logs; Linux falls back to <code>ss -tlpnH</code> when <code>lsof</code> is missing, and Windows uses <code>taskkill /T /F</code> (v2.10.54). Sibling projects are found from the working directory and from the executable's folders, so a build started outside the GUI folder still finds the sidecars.</p>
@@ -234,15 +235,17 @@
 <li><strong>Environment Manager Service Card</strong>: Identifies the primary port 8000 governance daemon governing virtual environments, hardware discovery, and registry validation (<code>ONLINE</code>, PID, uptime, active endpoints).</li>
 <li><strong>Dataset Compiler Suite Service Card</strong>: Identifies the port 8150 service managing WebDataset, Parquet, and MDS manifolds (<code>ONLINE</code>, PID, uptime, direct navigation button).</li>
 <li><strong>Model Training Suite Service Card</strong>: Identifies the port 8200 service managing PyTorch neural architectures, Sawtooth Governor VRAM safeguards, and training ladders (<code>ONLINE</code>, PID, uptime, direct navigation button).</li>
+<li><strong>AILemGend Service Card</strong>: Identifies the port 8300 service hosting the local ONNX GenAI INT8 inference engine and <code>AIHelperLemGend</code> assistant (<code>ONLINE</code>, PID, uptime, quick-open button).</li>
 <li><strong>Run Full System Audit Action Button</strong>: Runs the 7-step pipeline without deleting anything (<code>POST /api/pipeline/run</code> with <code>clean: false</code>), which audits hardware, toolchain, environments and dependencies across all workspace projects.</li>
-<li><strong>Bidirectional Sidecar Controls (Start / Stop Service)</strong>: Offline cards show "Start Service"; online cards show "Stop Service". Both go to the Environment Manager (<code>POST /api/services/{id}/start</code> or <code>/stop</code>) when it answers. If the Environment Manager itself is offline, the desktop app starts or stops sidecars through its native launcher (<code>spawn_service</code>, <code>stop_service</code>); in a plain browser session you get a clear error instead. When exiting the desktop application, Tauri triggers automated native teardown of all sidecars (<code>stop_all_services_native</code>), killing listeners on ports 8000, 8150, and 8200.</li>
+<li><strong>Bidirectional Sidecar Controls (Start / Stop Service)</strong>: Offline cards show "Start Service"; online cards show "Stop Service". Both go to the Environment Manager (<code>POST /api/services/{id}/start</code> or <code>/stop</code>) when it answers. If the Environment Manager itself is offline, the desktop app starts or stops sidecars through its native launcher (<code>spawn_service</code>, <code>stop_service</code>); in a plain browser session you get a clear error instead. When exiting the desktop application, Tauri triggers automated native teardown of all sidecars (<code>stop_all_services_native</code>), killing listeners on ports 8000, 8150, 8200, and 8300.</li>
 </ol>
 <p>Callout bindings (control type; endpoint or action):</p>
 <ul>
 <li><strong>1. Env Manager Card</strong> (Service Tile; <code>GET /api/ping</code> (8000)): Shows readiness, PID and uptime. Probed every 4 seconds.</li>
 <li><strong>2. Compiler Suite Card</strong> (Service Tile; <code>GET /api/health</code> (8150)): Shows compiler readiness with a navigation button.</li>
 <li><strong>3. Training Suite Card</strong> (Service Tile; <code>GET /api/health</code> (8200)): Shows training readiness with a navigation button.</li>
-<li><strong>4. Run Full System Audit</strong> (Action Button; <code>POST /api/pipeline/run</code>): Non-destructive pipeline run (<code>clean: false</code>).</li>
+<li><strong>4. AILemGend Card</strong> (Service Tile; <code>GET /api/ping</code> (8300)): Shows local ONNX GenAI assistant readiness with a quick-open button.</li>
+<li><strong>5. Run Full System Audit</strong> (Action Button; <code>POST /api/pipeline/run</code>): Non-destructive pipeline run (<code>clean: false</code>).</li>
 <li><strong>5. Start / Stop Service</strong> (Action Button; <code>POST /api/services/{id}/start</code> or <code>/stop</code>): Starts or stops one sidecar.</li>
 </ul>
 <h3 id="sec-23-centralized-state-zustand--modular-micro-components">2.3 Centralized State (Zustand) &amp; Modular Micro-Components</h3>

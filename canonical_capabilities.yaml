@@ -9,11 +9,12 @@ last_audited: '2026-12-10'
 control_planes:
   gui:
     framework: Tauri v2 + React 19 + Vite 8
-    version: v2.10.82
+    version: v2.10.95
     ports:
       environment_manager_sidecar: 8000
       dataset_compiler_sidecar: 8150
       training_sidecar: 8200
+      ailemgend_sidecar: 8300
   cli:
     engine: Typer (all three Python projects)
     entrypoints:

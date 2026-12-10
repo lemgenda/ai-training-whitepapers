@@ -54,6 +54,11 @@ All REST endpoints follow standard HTTP semantics, return strict JSON payloads
 conforming to Pydantic models,
 and maintain zero extraneous metadata.
 
+The four local sidecars are Environment Manager (`127.0.0.1:8000`), Dataset
+Compiler (`127.0.0.1:8150`), Model Training Suite (`127.0.0.1:8200`), and
+AILemGend (`127.0.0.1:8300`, exposing `GET /api/ping` and `GET /api/health` for
+local ONNX GenAI INT8 assistant readiness).
+
 ---
 
 ## 2. Environment Manager REST API

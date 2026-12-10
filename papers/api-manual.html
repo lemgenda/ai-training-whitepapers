@@ -93,6 +93,11 @@
 <p>The LemGendary Ecosystem exposes clean, typed, deterministic API surfaces for
 machine-to-machine integration,
 desktop UI orchestration, and automated pipeline execution.
+The four local sidecars are Environment Manager (<code>127.0.0.1:8000</code>),
+Dataset Compiler (<code>127.0.0.1:8150</code>), Model Training Suite
+(<code>127.0.0.1:8200</code>), and AILemGend (<code>127.0.0.1:8300</code>,
+exposing <code>GET /api/ping</code> and <code>GET /api/health</code> for local
+ONNX GenAI INT8 assistant readiness).
 Central to the ecosystem is the authoritative FastAPI daemon running in
 <code>lemgendary-env-manager</code>, providing both
 high-throughput HTTP REST endpoints and bidirectional WebSocket streams.</p>
