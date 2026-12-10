@@ -298,6 +298,8 @@ Manifests maintained:
 - `requirements-env-manager.txt`
 - `requirements-datasets.txt`
 - `requirements-training.txt`
+- `requirements-ailemgend.txt`
+- `lemgendary-env-manager.package.json`
 - `lemgendary-ai-studio-gui.package.json`
 
 This is called automatically by `install` and `update` — use directly only when

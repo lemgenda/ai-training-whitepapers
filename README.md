@@ -56,7 +56,24 @@
   known parity backlog (`parity_backlog.json`).
 * **`index.html`** — Central documentation catalog and entry portal.
 
+<!-- markdownlint-disable MD024 -->
 ## Current Changelog
+
+### [v16.9.236] - 2026-12-10
+
+#### Features & Architecture
+
+* **[FEAT] Documentation: Dependency Audit & Manifest Baseline Sync**
+  (`MD-Papers/PAPER_ENV_MANAGER.md`)
+  * **Mechanism**: Documented `CO_DEPENDENT_PAIRS` lockstep resolution in
+    `PAPER_ENV_MANAGER.md` / `env_manager.html`, updated
+    `dist/kaggle/onnx_genai/` path in `PAPER_TRAINING_SUITE.md`, added
+    `requirements-ailemgend.txt` and `lemgendary-env-manager.package.json` to
+    `MANUAL_CLI.md`, and bumped canonical baselines to `v16.9.236-STABLE`.
+  * **Control Planes**: None - Internal
+  * **Invariants & Config**: `document_baseline: v16.9.236-STABLE`,
+    `last_audited: 2026-12-10`
+  * **Status**: `ACTIVE`
 
 ### [v16.9.235]
 
@@ -334,7 +351,6 @@
 * Synchronized `canonical_capabilities.json` and `canonical_capabilities.yaml`
   with secret management requirements.
 
-<!-- markdownlint-disable MD024 -->
 ## Changelog
 
 ### [v16.9.232] - 2026-12-09
@@ -346,7 +362,7 @@
   * **Mechanism**: Added `requirements-ailemgend.txt` ->
     `AILemGend/requirements.txt` to `PAPER_ENV_MANAGER.md` and
     `papers/env_manager.html`, and updated `last_audited` in
-    `last_audited` in `manifest/documents.json` and `canonical_capabilities`.
+    `manifest/documents.json` and `canonical_capabilities`.
   * **Control Planes**: None - Internal
   * **Invariants & Config**: `last_audited: 2026-12-09`
   * **Status**: `ACTIVE`

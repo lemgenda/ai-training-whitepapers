@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "document_baseline": "v16.9.235-STABLE",
-  "last_audited": "2026-12-04",
+  "document_baseline": "v16.9.236-STABLE",
+  "last_audited": "2026-12-10",
   "total_publications": 49,
   "author": "Lem Treursic",
   "documents": [
@@ -72,7 +72,7 @@
       "html_path": "papers/cli-manual.html",
       "md_path": "MD-Papers/MANUAL_CLI.md",
       "baseline_version": "v16.9.231-STABLE",
-      "last_audited": "2026-11-29",
+      "last_audited": "2026-12-10",
       "status": "Canonical"
     },
     {
@@ -152,7 +152,7 @@
       "html_path": "papers/env_manager.html",
       "md_path": "MD-Papers/PAPER_ENV_MANAGER.md",
       "baseline_version": "v16.9.91-STABLE",
-      "last_audited": "2026-12-09",
+      "last_audited": "2026-12-10",
       "status": "Canonical"
     },
     {
@@ -462,7 +462,7 @@
       "html_path": "papers/training-suite-master.html",
       "md_path": "MD-Papers/PAPER_TRAINING_SUITE.md",
       "baseline_version": "v16.9.263-STABLE",
-      "last_audited": "2026-12-03",
+      "last_audited": "2026-12-10",
       "status": "Canonical"
     },
     {

@@ -1,11 +1,11 @@
 ---
 schema_version: 1.0.0
-document_baseline: v16.9.235-STABLE
-runtime_engine_baseline: v16.9.263-STABLE
-desktop_client_baseline: v2.10.82
-dataset_compiler_baseline: v16.9.125-STABLE
-environment_manager_baseline: v16.9.91-STABLE
-last_audited: '2026-12-09'
+document_baseline: v16.9.236-STABLE
+runtime_engine_baseline: v16.9.265-STABLE
+desktop_client_baseline: v2.10.95
+dataset_compiler_baseline: v16.9.131-STABLE
+environment_manager_baseline: v16.9.99-STABLE
+last_audited: '2026-12-10'
 control_planes:
   gui:
     framework: Tauri v2 + React 19 + Vite 8
@@ -28,8 +28,8 @@ control_planes:
       kaggle_launch: lemtrain kaggle launch MODEL_KEY [--accelerator ID] [--git-ref
         REF] [--env-manager-ref REF] [--limit-hours H] [--margin-minutes M] [--override-frozen]
       dataset_sync_push: 'python cli.py sync push --model KEY [--url SLUG] [--no-wait]
-        [--notes TEXT] [--force] [--report PATH] [--json] (--notes: what changed, added
-        after the generated version notes)'
+        [--notes TEXT] [--force] [--report PATH] [--json] (--notes: what changed,
+        added after the generated version notes)'
       dataset_sync_pull: python cli.py sync pull --url SLUG[@VERSION] [--version V]
         [--only PREFIX] [--output DIR] [--force] [--report PATH] [--json]
   api:
@@ -1464,8 +1464,8 @@ platform_capabilities:
       - GOOGLE_DRIVE (optional)
     session_guard: 'kaggle_session in config.yaml: limit_hours 12, margin_minutes
       30, auto_resume false, max_resumes 3; the deadline stop saves progress, writes
-      session_deadline.json, syncs the Hub with KAGGLE_DISABLE_CACHE=true and
-      column-aligned metrics.csv/history.csv epoch union-merging (training.telemetry.csv_merge),
+      session_deadline.json, syncs the Hub with KAGGLE_DISABLE_CACHE=true and column-aligned
+      metrics.csv/history.csv epoch union-merging (training.telemetry.csv_merge),
       and exits 0'
     variations:
       - pytorch/default
@@ -1524,7 +1524,8 @@ platform_capabilities:
       code: lemgendary-training-suite/training/run_settings/
       whitepaper: lemgendary-docs/MD-Papers/PAPER_TRAINING_SUITE.md
   - id: registry_and_config_studio
-    name: Registry & Configuration Studio (Structured YAML CRUD, Source Probing, 7-Point Compatibility)
+    name: Registry & Configuration Studio (Structured YAML CRUD, Source Probing, 7-Point
+      Compatibility)
     status: implemented
     owner_project: lemgendary-ai-studio-gui
     baseline: v2.10.82
@@ -1532,16 +1533,17 @@ platform_capabilities:
     behaviour:
       - Dedicated 7th sidebar tab (#tab-registry) with 5 sub-tabs for unified_data.yaml,
         unified_models_v2.yaml, config.yaml, presets.yaml, and Raw YAML & Diff.
-      - Interactive Benchmark Targets (sota_targets) table enabling operators to set and
-        edit target values for any metric, select primary ratchet metric, and specify provisional flags.
-      - Full configuration coverage across unified_data.yaml, unified_models_v2.yaml, and config.yaml
-        including metadata, budget extensions, and cloud backup parameters.
-      - Comment-preserving PyYAML yaml.compose() line-span patching with atomic writes and
-        .bak snapshots.
-      - Non-destructive multi-protocol dataset source reachability probing (kaggle://, hf://,
-        gh://, gdrive://, http(s)://, local, mt5_terminal).
-      - 7-point model-dataset compatibility validation, dataclass kwargs introspection, and
-        zero-VRAM torch.device('meta') dry-run parameter calculation.
+      - Interactive Benchmark Targets (sota_targets) table enabling operators to set
+        and edit target values for any metric, select primary ratchet metric, and
+        specify provisional flags.
+      - Full configuration coverage across unified_data.yaml, unified_models_v2.yaml,
+        and config.yaml including metadata, budget extensions, and cloud backup parameters.
+      - Comment-preserving PyYAML yaml.compose() line-span patching with atomic writes
+        and .bak snapshots.
+      - Non-destructive multi-protocol dataset source reachability probing (kaggle://,
+        hf://, gh://, gdrive://, http(s)://, local, mt5_terminal).
+      - 7-point model-dataset compatibility validation, dataclass kwargs introspection,
+        and zero-VRAM torch.device('meta') dry-run parameter calculation.
       - Strictly registry-only deletion (never touches LemGendaryDatasets/ or LemGendaryModels/
         on disk) with 409 Conflict reference guards and strict GUI lockout of requirements-*
         and runtime_env.yaml.

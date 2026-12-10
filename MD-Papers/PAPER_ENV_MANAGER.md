@@ -773,8 +773,10 @@ at runtime.
 **Q: How does safe bottom-up dependency upgrading avoid breaking PyTorch CUDA?**
 A: Step 5 (`DEPENDENCY AUDIT & UPGRADES`) checks every candidate upgrade against
 all installed package constraints (blocking conflicting upgrades such as
-`astroid`, `mpmath`, or `python-dateutil`), runs `pip check`, and verifies
-`torch` CUDA runtime health before synchronizing manifests.
+`astroid`, `mpmath`, or `python-dateutil`, while vetting co-dependent pairs like
+`pylint`/`astroid`, `gradio`/`gradio-client`, and `transformers`/`tokenizers`
+in lockstep via `CO_DEPENDENT_PAIRS`), runs `pip check`, and verifies `torch`
+CUDA runtime health before synchronizing manifests.
 
 **Q: How do I fix line-length violations reported by the pre-commit hook?**
 A: Run `lem-env fix-lines --staged` (or `python

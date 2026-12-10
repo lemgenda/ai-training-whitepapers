@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "document_baseline": "v16.9.235-STABLE",
-  "runtime_engine_baseline": "v16.9.263-STABLE",
-  "desktop_client_baseline": "v2.10.82",
-  "dataset_compiler_baseline": "v16.9.125-STABLE",
-  "environment_manager_baseline": "v16.9.91-STABLE",
-  "last_audited": "2026-12-09",
+  "document_baseline": "v16.9.236-STABLE",
+  "runtime_engine_baseline": "v16.9.265-STABLE",
+  "desktop_client_baseline": "v2.10.95",
+  "dataset_compiler_baseline": "v16.9.131-STABLE",
+  "environment_manager_baseline": "v16.9.99-STABLE",
+  "last_audited": "2026-12-10",
   "control_planes": {
     "gui": {
       "framework": "Tauri v2 + React 19 + Vite 8",

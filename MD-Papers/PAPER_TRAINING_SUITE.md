@@ -2860,8 +2860,8 @@ it to Kaggle Models Hub?**
 A: Click **Export Binaries** on the model card (or run `lem-train export --model
 <key>`). Vision/Forex models export PyTorch `.pt`, ONNX FP32, and ONNX FP16;
 LLM models (`category: llm`) also build a native KV-cache `onnxruntime-genai`
-INT8 CPU bundle under `dist/genai_int8/` via `AILemGend\.venv`. Click **Push
-Model** to stage and upload all variations to Kaggle Models Hub.
+INT8 CPU bundle under `dist/kaggle/onnx_genai/` via `AILemGend\.venv`.
+Click **Push Model** to stage and upload all variations to Kaggle Models Hub.
 
 **Q: How do I resume a Kaggle training run after hitting the 12-hour session
 limit?**
