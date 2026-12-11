@@ -80,7 +80,7 @@
 <section id="sec-1-abstract">
 <h2>1. Abstract</h2>
 <p>This registry lists every element of the LemGendary AI Studio GUI (<code>lemgendary-ai-studio-gui</code>) that carries an <code>id</code> attribute, with its label, element type, the sidecar endpoint it calls and its behaviour. It is recounted from the <code>id</code> attributes in <code>src/**/*.tsx</code> of GUI release <code>v2.10.82</code>, including the IDs that the shared <code>Modal</code>, <code>ConfirmDialog</code> and <code>Tabs</code> components build from their props, with a template such as <code>train-btn-start-{model_key}</code> counted once: 206 distinct IDs, of which 132 belong to controls (sections 3.1 to 3.8) and 74 to dialogs, status regions, landmarks and headings (section 3.9). Automated tests, accessibility checks and the bug report module select use these IDs, so an ID changes only together with this registry.</p>
-<p>The GUI talks to four local sidecars: the LemGendary Environment Manager on port 8000, the LemGendary Dataset Compiler Suite on port 8150, the LemGendary Model Training Suite on port 8200, and LemGendary AILemGend on port 8300.</p>
+<p>The GUI talks to four local sidecars: the LemGendary Environment Manager on port 8000, the LemGendary Dataset Compiler Suite on port 8150, the LemGendary Model Training Suite on port 8200, and LemGendary lemgendary-ai-helper on port 8300.</p>
 </section>
 <section id="sec-2-control-id-taxonomy--schema">
 <h2>2. Control ID Taxonomy &amp; Schema</h2>
@@ -102,6 +102,7 @@ $$</p>
 <h3 id="sec-31-header--sidebar">3.1 Header &amp; Sidebar</h3>
 <ul>
 <li><code>sidebar-btn-config</code> (<code>button</code>): "Config &amp; Secrets". None. Opens the Universal Configuration, Registry Editor &amp; Secrets Vault Modal (section 3.8).</li>
+<li><code>header-btn-ai-helper</code> (<code>button</code>): "AI Helper LemGend" (animated D20 die icon in LemGendary logo blue <code>#3b82f6</code>). <code>GET http://127.0.0.1:8300/api/health</code>, <code>POST http://127.0.0.1:8300/api/chat</code>. Opens the draggable, resizable floating <code>AiHelperModal</code> dialog (<code>ai-helper-modal-title</code>, left-aligned title with green/red status dot, 2x centered floating D20 die at <code>top: -30px</code>, bottom-right resize handle, and <code>CloseIconButton</code> X icon with <code>"Close"</code> tooltip). All modal <code>"Close"</code> text buttons (<code>AiHelperModal</code>, <code>CloudTrainModal</code>, <code>ConfigEditorModal</code>, <code>TestModal</code>) use the shared accessible <code>CloseIconButton</code> inline SVG (<code>30x30 px</code>, <code>title="Close"</code>).</li>
 <li><code>header-btn-report-issue</code> (<code>button</code>): "Report Issue". None. Opens the Report Issue dialog (section 3.2) with the module set to the current tab.</li>
 <li><code>header-btn-test-modal</code> (<code>button</code>): "Tests &amp; Diagnostics". None. Opens the Test &amp; Diagnostic Orchestrator (section 3.3).</li>
 <li><code>dash-btn-refresh-projects</code> (<code>button</code>): "Refresh Projects". <code>GET /api/projects</code> (8000). Re-reads project health and replaces only the project rows of the health report; disabled while the Environment Manager is offline or no report is loaded.</li>

@@ -1548,6 +1548,22 @@ within <code>save_progress_now()</code> prior to evaluating the distributed rank
 (<code>dist.get_rank() != 0</code>). Both primary and worker ranks maintain identical elapsed
 time counters, guaranteeing that subsequent collective agreement checks strictly honor the 15-minute
 cadence without cascade loops.</p>
+<h3 id="torchmetrics-lpips-wrapper-ddp-sync-state-decay-pathology-71">TorchMetrics LPIPS Wrapper DDP Sync &amp; State Decay (Pathology 71)</h3>
+<p><strong>The Issue:</strong> Calling <code>LearnedPerceptualImagePatchSimilarity.forward()</code>
+directly as a training loss in <code>AutocastLPIPS</code> routes every micro-batch through
+<code>torchmetrics.Metric.forward()</code>. Under multi-GPU DDP (e.g., Kaggle T4x2),
+<code>Metric.forward()</code> triggers per-batch distributed synchronization (<code>all_reduce</code>)
+that bypasses <code>no_sync()</code> during gradient accumulation and accumulates internal
+metric state (<code>sum_scores</code> / <code>total</code>) without <code>.reset()</code>. Over multi-hour
+epochs, per-batch latency grows linearly (<code>4.18 it/s</code> decaying to <code>1.31 it/s</code>)
+while CPU usage spikes above 200% and host RAM climbs.</p>
+<p><strong>Remedy:</strong> <strong>Direct LPIPS Backbone Invocation &amp; Pressure-Gated Cache Flush</strong>.
+Instantiate <code>LearnedPerceptualImagePatchSimilarity</code> with <code>sync_on_compute=False</code>
+and invoke the underlying pure <code>nn.Module</code> backbone (<code>perc_net.net(x, y)</code>) directly
+inside <code>AutocastLPIPS.forward()</code>. Pair this with <code>target_effective_batch</code> fallback
+in <code>_clamp_resumed_batch()</code>, capping <code>over.prefetch_factor</code> by constrained
+Kaggle/DDP topology (<code>2</code>), and gating <code>torch.cuda.empty_cache()</code> at
+<code>&gt;= 85%</code> reserved VRAM via <code>_maybe_release_cuda_cache()</code>.</p>
 </section>
 
 <section id="sec-6-best-practices-checklist">
@@ -1986,6 +2002,10 @@ hardware.</p>
 <li><strong>Concurrent DDP VGG16/LPIPS Cache Download Race (<code>losses.py</code>, <code>val_metrics.py</code>)</strong>: All DDP ranks downloaded <code>vgg16-397923af.pth</code> simultaneously to <code>/root/.cache/torch/hub/checkpoints</code>, risking cache corruption. Mitigated by serializing LPIPS/VGG initialization with <code>torch.distributed.barrier()</code> so rank 0 downloads first and non-zero ranks load from cache.</li>
 <li><strong>Qwen2 <code>eval_step</code> Crash on 0-Token Batches (<code>generic_causal_llm.py</code>)</strong>: An empty 0-token validation sample triggered <code>cannot reshape tensor of 0 elements into shape [1, 0, -1, 128]</code> in Qwen2 self-attention. Mitigated by short-circuiting <code>train_step</code> and <code>eval_step</code> with a safe zero-loss dict when <code>input_ids</code> has 0 elements or sequence length 0.</li>
 <li><strong>Canonical Docs Synthesizer Missing Record IDs (<code>canonical_docs_adapter.py</code>)</strong>: <code>_chatml_item()</code> and <code>_dpo_item()</code> emitted records without <code>"id"</code>, failing <code>BaseLLMCompiler._require_valid()</code> with <code>Missing required record id</code> and <code>Duplicate record ID found: ""</code>. Mitigated by generating deterministic SHA-256 <code>"id"</code> fields from <code>doc.doc_id</code>, <code>category</code>, and prompt text.</li>
+<li><strong>SFT Instruction Loader Picking <code>*_dpo_*.jsonl</code> (<code>context_data.py</code>)</strong>: When <code>{model_key}_train.jsonl</code> was absent, <code>data_dir.glob("*_train.jsonl")[0]</code> matched <code>ai_helper_dpo_train.jsonl</code> alphabetically ahead of <code>ai_helper_train.jsonl</code> (2,515 samples), yielding 2 samples, 0 batches, and premature <code>PARTIALLY_TRAINED</code> early stopping. Mitigated by excluding <code>_dpo_</code> files from SFT fallback globs in <code>instruction_all_jsonl_paths</code>.</li>
+<li><strong>Kaggle 19.5 GiB Disk Exhaustion on <code>latest.pth</code> (<code>manager.py</code>)</strong>: Five 3 GB LLM checkpoints left ~3.06 GB free on <code>/kaggle/working</code>, causing <code>torch.save</code> to fail (<code>inline_container.cc: unexpected pos</code>) when writing <code>latest.pth.tmp</code> alongside existing <code>latest.pth</code>. Mitigated in <code>safe_atomic_save</code> by unlinking stale <code>latest.pth</code> or <code>progress.pth</code> before saving when <code>free_gb &lt; min_free_gb</code>.</li>
+<li><strong>Zero-Loss / Unity-Perplexity Sentinel Shadowing (<code>target_audit.py</code>)</strong>: Empty validation rows (<code>eval_loss=0.0</code>, <code>perplexity=1.0</code>) won <code>min()</code> over real <code>AvgValLoss</code> in <code>resolve_all_time_best_metrics</code>. Mitigated by ignoring non-finite values, <code>val &lt;= 0.0</code> on lower-is-better metrics, and <code>perplexity &lt;= 1.0</code> in <code>_update_metric_record</code>.</li>
+<li><strong>Kaggle Cloud Sync Queue Pileup &amp; Publish Cell Failures (<code>core_loop.py</code>, <code>cloud_sync.py</code>, <code>kaggle_hub.py</code>, <code>release_publish.py</code>, <code>kaggle_api_sync.py</code>)</strong>: Fast epochs queued redundant background upload threads that hit <code>cannot schedule new futures after interpreter shutdown</code> and a 300s <code>atexit</code> timeout; empty <code>dist/kaggle/</code> folders triggered <code>ALL_VARIATIONS</code> isolation failures when LLM export was skipped on Kaggle; and scoped <code>KGAT_</code> <code>403</code> metadata denials failed <code>release.success</code>. Mitigated via <code>wait=True</code> on final sync, skipping background syncs while <code>_sync_lock</code> is held, checking <code>any(p.is_file() for p in dist_dir.rglob("*"))</code>, and marking <code>403</code> metadata syncs as <code>skipped_403</code>.</li>
 </ul>
 </section>
 </main>

@@ -123,6 +123,8 @@ Guide](./PAPER_TRAINING_PATHOLOGY.md)
     (v16.9.240)](#253-single-repository-cloud-notebook-execution-architecture-v169240)
   - [2.54. CPython 3.14.10, ONNX Export & Cloud/DDP Hardening
     (v16.9.247-254)](#254-cpython-31410-onnx-export--cloudddp-hardening-v169247-254)
+  - [2.55. Kaggle DDP LPIPS, Resume Scaling & Cache-Flush Hardening
+    (v16.9.265)](#255-kaggle-ddp-lpips-resume-scaling--cache-flush-hardening-v169265)
 - [3. Judicial Audit Engine](#3-judicial-audit-engine)
   - [3.1. Framework Agnosticism & Type
     Guards](#31-framework-agnosticism--type-guards)
@@ -2342,6 +2344,31 @@ guarantee zero AGPL copyleft exposure, align the Dataset Compiler port to
   `boto3==1.44.12`, `botocore==1.44.12`, `jmespath==1.1.0`, and `six==1.17.0`
   for S3 streaming in `litdata==0.2.76`, preventing solver backtracking.
 
+### 2.55. Kaggle DDP LPIPS, Resume Scaling & Cache-Flush Hardening (v16.9.265)
+
+Release `v16.9.265` resolves multi-hour DDP throughput decay and GPU
+underutilization observed on Kaggle T4x2 runs (notably `mirnet_exposure`):
+
+- **Direct LPIPS Backbone Invocation (`training/losses.py`)**: Instantiates
+  `LearnedPerceptualImagePatchSimilarity` with `sync_on_compute=False` and
+  calls `perc_net.net(x, y)` directly inside `AutocastLPIPS.forward()`,
+  eliminating per-batch `torchmetrics.Metric.forward()` DDP synchronization
+  and unbounded state accumulation (Pathology 71).
+- **Resumed Micro-Batch Scale-Up (`training/context_resume.py`,
+  `unified_models_v2.yaml`)**: Generalizes `_clamp_resumed_batch()` across all
+  models, falling back to `target_effective_batch` when `batch_size` is absent
+  and setting explicit `batch_size: 16` for `mirnet_exposure`, allowing any
+  resumed run to scale up within its live VRAM budget.
+- **Pressure-Gated CUDA Cache Flush (`training/training/epoch.py`)**: Replaces
+  unconditional 50-batch `torch.cuda.empty_cache()` calls with
+  `_maybe_release_cuda_cache(device, threshold=0.85)`.
+- **Kaggle/DDP Prefetch Cap & Legacy Locality Logging
+  (`training/data/loaders.py`,
+  `training/data/locality_resume.py`)**: Caps `over.prefetch_factor` by
+  constrained `topology.prefetch_factor` (`2` on Kaggle/DDP) and emits
+  structured info logs when resuming pre-locality checkpoints
+  (`window_shards=0`).
+
 ---
 
 ## 3. Judicial Audit Engine
@@ -2860,7 +2887,8 @@ it to Kaggle Models Hub?**
 A: Click **Export Binaries** on the model card (or run `lem-train export --model
 <key>`). Vision/Forex models export PyTorch `.pt`, ONNX FP32, and ONNX FP16;
 LLM models (`category: llm`) also build a native KV-cache `onnxruntime-genai`
-INT8 CPU bundle under `dist/kaggle/onnx_genai/` via `AILemGend\.venv`.
+INT8 CPU bundle under `dist/kaggle/onnx_genai/` via
+`lemgendary-ai-helper\.venv`.
 Click **Push Model** to stage and upload all variations to Kaggle Models Hub.
 
 **Q: How do I resume a Kaggle training run after hitting the 12-hour session

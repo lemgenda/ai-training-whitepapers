@@ -83,6 +83,7 @@
 </li>
 <li><a href="#sec-6-error-handling-status-codes--resilience">6. Error Handling, Status Codes &amp; Resilience</a></li>
 <li><a href="#sec-7-registry-and-configuration-studio-endpoints">7. Registry &amp; Configuration Studio Endpoints</a></li>
+<li><a href="#sec-8-ai-helper-sidecar-api-port-8300">8. AI Helper Sidecar API (Port 8300)</a></li>
 <li><a href="#companion-documentation">Companion Documentation</a></li>
 
 </ul>
@@ -95,7 +96,7 @@ machine-to-machine integration,
 desktop UI orchestration, and automated pipeline execution.
 The four local sidecars are Environment Manager (<code>127.0.0.1:8000</code>),
 Dataset Compiler (<code>127.0.0.1:8150</code>), Model Training Suite
-(<code>127.0.0.1:8200</code>), and AILemGend (<code>127.0.0.1:8300</code>,
+(<code>127.0.0.1:8200</code>), and lemgendary-ai-helper (<code>127.0.0.1:8300</code>,
 exposing <code>GET /api/ping</code> and <code>GET /api/health</code> for local
 ONNX GenAI INT8 assistant readiness).
 Central to the ecosystem is the authoritative FastAPI daemon running in
@@ -2064,6 +2065,16 @@ counts: Environment Manager <code>33</code>, Dataset Compiler <code>48</code>, T
 </ul>
 </section>
 
+<section id="sec-8-ai-helper-sidecar-api-port-8300">
+<h2>8. AI Helper Sidecar API (Port 8300)</h2>
+<p>The <strong>LemGendary AI Helper</strong> sidecar (<code>lemgendary-ai-helper/server.py</code>, FastAPI <code>v0.3.0</code>) runs on <code>http://127.0.0.1:8300</code> and serves local <code>onnxruntime-genai</code> inference augmented with documentation RAG over <code>lemgendary-docs/MD-Papers/</code>.</p>
+<ul>
+<li><strong><code>GET /api/ping</code></strong>: Lightweight liveness probe returning <code>{"status": "ok"}</code>.</li>
+<li><strong><code>GET /api/health</code></strong>: Returns sidecar health and model availability: <code>{"status": "ok", "service": "ailemgend", "model_ready": true|false, "model_source": "env"|"workspace"|"local"|"appdata"|"missing"}</code>.</li>
+<li><strong><code>POST /api/chat</code></strong>: Accepts <code>ChatRequest</code> (<code>message</code>: <code>1..16000</code> chars, <code>history</code>: list of <code>{role: "system"|"user"|"assistant", content: str}</code>) and returns <code>ChatResponse</code> (<code>{"reply": str, "model": "ai_helper_lemgend", "status": "ok"}</code>). Returns <code>400</code> for empty prompts, <code>503</code> when no ONNX GenAI model bundle is available, and <code>500</code> on inference runtime errors.</li>
+<li><strong>Model Resolution &amp; Auto-Pull (<code>resolve_model_dir</code> / <code>ensure_model_available</code>)</strong>: Resolves <code>genai_config.json</code> in priority order: (1) <code>AILEMGEND_MODEL_DIR</code> env override, (2) <code>LemGendaryModels/ai_helper_lemgend/dist/kaggle/onnx_genai</code> (<code>workspace</code>), (3) <code>lemgendary-ai-helper/ai_lemgend_model/</code> (<code>local</code>), and (4) OS app-data cache (<code>appdata</code>). When missing from all locations, the startup <code>lifespan</code> hook automatically pulls <code>lemtreursi/ai-helper-lemgend/onnx/genai</code> via <code>kagglehub.model_download()</code> into <code>lemgendary-ai-helper/ai_lemgend_model/</code>.</li>
+</ul>
+</section>
 <section id="companion-documentation">
 <h2>Companion Documentation</h2>
 <ul>

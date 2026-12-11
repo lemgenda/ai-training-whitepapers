@@ -55,7 +55,8 @@ IDs, so an ID changes only together with this registry.
 
 The GUI talks to four local sidecars: the LemGendary Environment Manager on
 port 8000, the LemGendary Dataset Compiler Suite on port 8150, the LemGendary
-Model Training Suite on port 8200, and LemGendary AILemGend on port 8300.
+Model Training Suite on port 8200, and LemGendary lemgendary-ai-helper on port
+8300.
 
 ---
 
@@ -96,6 +97,16 @@ Each entry reads: ID (element type): label. Endpoint. Behaviour.
 
 - `sidebar-btn-config` (`button`): "Config & Secrets". None. Opens the
   Universal Configuration, Registry Editor & Secrets Vault Modal (section 3.8).
+- `header-btn-ai-helper` (`button`): "AI Helper LemGend" (animated D20 die
+  icon in LemGendary logo blue `#3b82f6`). `GET
+  http://127.0.0.1:8300/api/health`,
+  `POST http://127.0.0.1:8300/api/chat`. Opens the draggable, resizable
+  floating `AiHelperModal` dialog (`ai-helper-modal-title`, left-aligned title
+  with green/red status dot, 2x centered floating D20 die at `top: -30px`,
+  bottom-right resize handle, and `CloseIconButton` X icon with `"Close"`
+  tooltip). All modal `"Close"` text buttons (`AiHelperModal`,
+  `CloudTrainModal`, `ConfigEditorModal`, `TestModal`) use the shared
+  accessible `CloseIconButton` inline SVG (`30x30 px`, `title="Close"`).
 - `header-btn-report-issue` (`button`): "Report Issue". None. Opens the Report
   Issue dialog (section 3.2) with the module set to the current tab.
 - `header-btn-test-modal` (`button`): "Tests & Diagnostics". None. Opens the

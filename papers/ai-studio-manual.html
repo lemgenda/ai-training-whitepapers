@@ -47,7 +47,7 @@
 <li><a href="#sec-2-interface-topology--visual-navigation-matrix">2. Interface Topology &amp; Visual Navigation Matrix</a>
 <ul class="sub-item">
 <li><a href="#sec-21-workspace-global-shell-elements--numbered-navigation-guide">2.1 Workspace Global Shell Elements &amp; Numbered Navigation Guide</a></li>
-<li><a href="#sec-22-tripartite-sidecar-process-control--auto-start">2.2 Tripartite Sidecar Process Control &amp; Auto-Start</a></li>
+<li><a href="#sec-22-quad-sidecar-process-control--auto-start">2.2 Quad-Sidecar Process Control &amp; Auto-Start</a></li>
 <li><a href="#sec-23-centralized-state-zustand--modular-micro-components">2.3 Centralized State (Zustand) &amp; Modular Micro-Components</a></li>
 </ul></li>
 <li><a href="#sec-3-universal-configuration--secrets-vault">3. Universal Configuration &amp; Secrets Vault</a>
@@ -102,7 +102,7 @@
 <li><a href="#sec-101-local-static-offline-documentation-server">10.1 Local Static Offline Documentation Server</a></li>
 <li><a href="#sec-102-live-github-pages-online-synchronization">10.2 Live GitHub Pages Online Synchronization</a></li>
 </ul></li>
-<li><a href="#sec-11-tripartite-multi-sidecar-network-architecture">11. Tripartite Multi-Sidecar Network Architecture</a>
+<li><a href="#sec-11-quad-sidecar-network-architecture">11. Quad-Sidecar Network Architecture</a>
 <ul class="sub-item">
 <li><a href="#sec-111-dynamic-configuration--environment-overrides">11.1 Dynamic Configuration &amp; Environment Overrides</a></li>
 <li><a href="#sec-112-semantic-origin-routing--telemetry-stream-governance">11.2 Semantic Origin Routing &amp; Telemetry Stream Governance</a></li>
@@ -124,6 +124,7 @@
 <li><a href="#sec-135-when-sending-fails">13.5 When Sending Fails</a></li>
 <li><a href="#sec-136-screen-recording">13.6 Screen Recording</a></li>
 </ul></li>
+<li><a href="#sec-14-ai-helper-lemgend-floating-assistant">14. AI Helper LemGend Floating Assistant</a></li>
 </ul>
 </nav>
 <h3 id="sec-table-of-figures">Table of Figures</h3>
@@ -220,13 +221,13 @@
 <div class="callout callout-tip">
 <p><strong>TIP:</strong> <strong>Layout note</strong>: <code>Config &amp; Secrets</code> (<code>sidebar-btn-config</code>) and <code>Tests &amp; Diagnostics</code> (<code>header-btn-test-modal</code>) sit in the sidebar action group above the brand footer, while <code>Report Issue</code> (<code>header-btn-report-issue</code>) sits in the top header. The Documentation Hub is now a first-class workspace tab (<code>tab-docs</code>).</p>
 </div>
-<h3 id="sec-22-tripartite-sidecar-process-control--auto-start">2.2 Tripartite Sidecar Process Control &amp; Auto-Start</h3>
+<h3 id="sec-22-quad-sidecar-process-control--auto-start">2.2 Quad-Sidecar Process Control &amp; Auto-Start</h3>
 <p>The Ecosystem Sidecar Services grid (<code>.service-grid-4</code>, 4 equal-height cards in one row) permanently monitors and coordinates the four local microservices:</p>
 <ul>
 <li><strong>LemGendary Environment Manager (<code>Port 8000</code>)</strong>: Core orchestrator and validation authority (<code>./lemgendary-env-manager/</code>).</li>
 <li><strong>LemGendary Dataset Compiler Suite (<code>Port 8150</code>)</strong>: Manifold compiler and streaming storage server (<code>./lemgendary-datasets/</code>).</li>
 <li><strong>LemGendary Model Training Suite (<code>Port 8200</code>)</strong>: Neural architecture training and evaluation engine (<code>./lemgendary-training-suite/</code>).</li>
-<li><strong>LemGendary AILemGend (<code>Port 8300</code>)</strong>: Local ONNX GenAI INT8 CPU inference engine and RAG-backed <code>AIHelperLemGend</code> assistant (<code>./AILemGend/</code>).</li>
+<li><strong>LemGendary lemgendary-ai-helper (<code>Port 8300</code>)</strong>: Local ONNX GenAI INT8 CPU inference engine and RAG-backed <code>AIHelperLemGend</code> assistant (<code>./lemgendary-ai-helper/</code>).</li>
 </ul>
 <figure id="figure-3" class="figure-center"><img src="../assets/gui/gui_service_tiles.png" alt="Figure 3: Ecosystem Sidecar Services Grid" class="img-paper" loading="lazy"><figcaption>Figure 3: Ecosystem Sidecar Services Grid: Live monitoring and lifecycle controls for Environment Manager (port 8000), Dataset Compiler (port 8150), and Training Suite (port 8200).</figcaption></figure>
 <p>Stopping a sidecar on macOS and Linux sends SIGTERM and waits up to 3 s before SIGKILL, so the sidecar can flush its logs; Linux falls back to <code>ss -tlpnH</code> when <code>lsof</code> is missing, and Windows uses <code>taskkill /T /F</code> (v2.10.54). Sibling projects are found from the working directory and from the executable's folders, so a build started outside the GUI folder still finds the sidecars.</p>
@@ -235,7 +236,7 @@
 <li><strong>Environment Manager Service Card</strong>: Identifies the primary port 8000 governance daemon governing virtual environments, hardware discovery, and registry validation (<code>ONLINE</code>, PID, uptime, active endpoints).</li>
 <li><strong>Dataset Compiler Suite Service Card</strong>: Identifies the port 8150 service managing WebDataset, Parquet, and MDS manifolds (<code>ONLINE</code>, PID, uptime, direct navigation button).</li>
 <li><strong>Model Training Suite Service Card</strong>: Identifies the port 8200 service managing PyTorch neural architectures, Sawtooth Governor VRAM safeguards, and training ladders (<code>ONLINE</code>, PID, uptime, direct navigation button).</li>
-<li><strong>AILemGend Service Card</strong>: Identifies the port 8300 service hosting the local ONNX GenAI INT8 inference engine and <code>AIHelperLemGend</code> assistant (<code>ONLINE</code>, PID, uptime, quick-open button).</li>
+<li><strong>lemgendary-ai-helper Service Card</strong>: Identifies the port 8300 service hosting the local ONNX GenAI INT8 inference engine and <code>AIHelperLemGend</code> assistant (<code>ONLINE</code>, PID, uptime, quick-open button).</li>
 <li><strong>Run Full System Audit Action Button</strong>: Runs the 7-step pipeline without deleting anything (<code>POST /api/pipeline/run</code> with <code>clean: false</code>), which audits hardware, toolchain, environments and dependencies across all workspace projects.</li>
 <li><strong>Bidirectional Sidecar Controls (Start / Stop Service)</strong>: Offline cards show "Start Service"; online cards show "Stop Service". Both go to the Environment Manager (<code>POST /api/services/{id}/start</code> or <code>/stop</code>) when it answers. If the Environment Manager itself is offline, the desktop app starts or stops sidecars through its native launcher (<code>spawn_service</code>, <code>stop_service</code>); in a plain browser session you get a clear error instead. When exiting the desktop application, Tauri triggers automated native teardown of all sidecars (<code>stop_all_services_native</code>), killing listeners on ports 8000, 8150, 8200, and 8300.</li>
 </ol>
@@ -244,7 +245,7 @@
 <li><strong>1. Env Manager Card</strong> (Service Tile; <code>GET /api/ping</code> (8000)): Shows readiness, PID and uptime. Probed every 4 seconds.</li>
 <li><strong>2. Compiler Suite Card</strong> (Service Tile; <code>GET /api/health</code> (8150)): Shows compiler readiness with a navigation button.</li>
 <li><strong>3. Training Suite Card</strong> (Service Tile; <code>GET /api/health</code> (8200)): Shows training readiness with a navigation button.</li>
-<li><strong>4. AILemGend Card</strong> (Service Tile; <code>GET /api/ping</code> (8300)): Shows local ONNX GenAI assistant readiness with a quick-open button.</li>
+<li><strong>4. lemgendary-ai-helper Card</strong> (Service Tile; <code>GET /api/ping</code> (8300)): Shows local ONNX GenAI assistant readiness with a quick-open button.</li>
 <li><strong>5. Run Full System Audit</strong> (Action Button; <code>POST /api/pipeline/run</code>): Non-destructive pipeline run (<code>clean: false</code>).</li>
 <li><strong>5. Start / Stop Service</strong> (Action Button; <code>POST /api/services/{id}/start</code> or <code>/stop</code>): Starts or stops one sidecar.</li>
 </ul>
@@ -830,18 +831,21 @@
 <p>The Kaggle tab can also attach to a kernel that is already running: enter <code>owner/kernel-slug</code> in <code>kaggle-monitor-slug</code> and press <strong>Attach Monitor</strong> (<code>kaggle-monitor-btn</code>, <code>POST /api/training/kaggle/monitor</code>); the kernel is then tracked as the remote job (v2.10.55). A running cloud job is restored when the Training panel opens, and the remote job is polled (<code>GET /api/jobs/{job_id}</code>) until it completes, fails or is cancelled, which shows a notice or an error (v2.10.50).</p>
 <h4 id="sec-cloud--registry-dispatch-numbered-reference">Cloud &amp; Registry Dispatch Numbered Reference</h4>
 <ol>
-<li><strong>Modal Header &amp; Model Identity</strong>: Displays active model target (<code>LemGendary Forex Predictor</code>) alongside contextual guidance tooltip icon.</li>
-<li><strong>Cloud Platform Switcher Buttons</strong>: Three-way toggle button group switching between <code>Kaggle GPU Cloud</code>, <code>Google Colab FUSE</code>, and <code>Kaggle Models Hub</code> modes.</li>
+<li><strong>Close Icon Button (<code>X</code>)</strong>: Shared <code>CloseIconButton</code> (<code>title="Close"</code>) that dismisses the Cloud &amp; Registry Dispatch modal cleanly.</li>
+<li><strong>Kaggle Cloud Tab</strong>: Switches the modal to Kaggle GPU Cloud launch configuration and accelerator selection.</li>
+<li><strong>Google Colab FUSE Tab</strong>: Switches the modal to Google Colab FUSE notebook and Drive mount configuration.</li>
+<li><strong>Kaggle Models Hub Tab</strong>: Active tab for multi-variation binary isolation staging and Kaggle Models Hub publishing.</li>
 <li><strong>Pre-Flight Canonical Notebook Template Row</strong>: Verifies presence and AST syntax of canonical Kaggle training notebook template.</li>
 <li><strong>Pre-Flight Required Dataset Manifold Row</strong>: Confirms dataset manifold shards are registered in <code>unified_data.yaml</code> and ready for cloud mounting.</li>
 <li><strong>Pre-Flight Checkpoint Vault Row</strong>: Audits remote checkpoint vault status and validates cryptographic weight hashes.</li>
 <li><strong>Pre-Flight API Authentication Row</strong>: Shows the result of the real authenticated call of <code>GET /api/training/kaggle/status</code> (user and method, or the HTTP status and reason).</li>
 <li><strong>Regen Docs &amp; Meta Action Button</strong>: Dispatches <code>POST /api/training/generate-docs</code>, regenerating Markdown Model Card (<code>README.md</code>) and <code>model-metadata.json</code>.</li>
 <li><strong>Stage Variations Action Button</strong>: Dispatches <code>POST /api/training/stage</code>, packaging binary artifacts into isolated directory trees under <code>dist/kaggle/</code>.</li>
-<li><strong>PyTorch (.pt) Variation Card</strong>: Displays binary isolation status, file size, and SHA256 checksum for native PyTorch weights.</li>
-<li><strong>ONNX FP32 Variation Card</strong>: Displays binary isolation status and verification metrics for the full-precision ONNX computational graph.</li>
-<li><strong>ONNX FP16 Variation Card</strong>: Displays binary isolation status and verification metrics for the half-precision ONNX graph.</li>
-<li><strong>Framework Variation Select Dropdown</strong>: Selects target payload to publish (<code>all</code> or a <code>VariationKey</code>: <code>pytorch/default</code>, <code>pytorch/fp32</code>, <code>onnx/fp16</code>, <code>onnx/fp32</code>).</li>
+<li><strong>PyTorch Checkpoints (<code>pytorch/default</code>) Variation Card</strong>: Displays binary isolation status (<code>ISOLATED</code> / <code>PENDING</code>) and file count for training checkpoints.</li>
+<li><strong>PyTorch FP32 (<code>pytorch/fp32</code>) Variation Card</strong>: Displays binary isolation status and file count for full-precision PyTorch weights.</li>
+<li><strong>ONNX FP16 (<code>onnx/fp16</code>) Variation Card</strong>: Displays binary isolation status and file count for the half-precision ONNX graph.</li>
+<li><strong>ONNX FP32 (<code>onnx/fp32</code>) Variation Card</strong>: Displays binary isolation status and file count for the full-precision ONNX computational graph.</li>
+<li><strong>Framework Variation Select Dropdown</strong>: Selects target payload to publish (<code>all</code> or a <code>VariationKey</code>: <code>pytorch/default</code>, <code>pytorch/fp32</code>, <code>onnx/fp16</code>, <code>onnx/fp32</code>, <code>onnx/genai</code>).</li>
 <li><strong>Dry-Run Validation Checkbox Toggle</strong>: Enables dry-run validation mode to simulate isolation checks and folder verification without executing live cloud upload.</li>
 <li><strong>Kaggle Notebook Link Button</strong>: External navigation link opening the canonical remote training workbook on Kaggle.</li>
 <li><strong>Kaggle Models Hub Link Button</strong>: External navigation link opening the official model registry repository on Kaggle Models Hub.</li>
@@ -850,23 +854,26 @@
 </ol>
 <p>Callout bindings (control type; endpoint or action):</p>
 <ul>
-<li><strong>1. Modal Header</strong> (Dialog Header; None): Confirms model identity and target publishing parameters.</li>
-<li><strong>2. Platform Switcher</strong> (Button Group; <code>setTargetPlatform()</code>): Switches between remote GPU compute dispatch and registry publishing.</li>
-<li><strong>3. Pre-Flight Notebook Template</strong> (Verification Row; Pre-flight checklist audit): Validates existence and syntax of canonical training notebook.</li>
-<li><strong>4. Pre-Flight Dataset Manifold</strong> (Verification Row; Pre-flight checklist audit): Confirms dataset manifold registration in <code>unified_data.yaml</code>.</li>
-<li><strong>5. Pre-Flight Checkpoint Vault</strong> (Verification Row; Pre-flight checklist audit): Audits remote checkpoint availability and cryptographic hashes.</li>
-<li><strong>6. Pre-Flight API Authentication</strong> (Verification Row; Pre-flight checklist audit): Verifies Kaggle API credentials loaded from Secrets Vault.</li>
-<li><strong>7. Regen Docs &amp; Meta</strong> (Action Button; <code>POST /api/training/generate-docs</code>): Regenerates model card README and Kaggle metadata file.</li>
-<li><strong>8. Stage Variations</strong> (Action Button; <code>POST /api/training/stage</code>): Stages isolated variation folders under <code>dist/kaggle/</code>.</li>
-<li><strong>9. PyTorch Status Card</strong> (Status Card; Artifact scan): Displays isolation readiness of native PyTorch weights.</li>
-<li><strong>10. ONNX FP32 Status Card</strong> (Status Card; Artifact scan): Displays isolation readiness of 32-bit ONNX graph.</li>
-<li><strong>11. ONNX FP16 Status Card</strong> (Status Card; Artifact scan): Displays isolation readiness of half-precision ONNX graph.</li>
-<li><strong>12. Variation Select Dropdown</strong> (Select Dropdown; <code>setSelectedVariation()</code>): Selects target format variation to stage or publish.</li>
-<li><strong>13. Dry-Run Validation Toggle</strong> (Checkbox Input; <code>setDryRunOnly()</code>): Simulates isolation verification without remote cloud publishing.</li>
-<li><strong>14. Kaggle Notebook Link</strong> (External Link; Opens browser URL): Direct link opening remote Kaggle training notebook.</li>
-<li><strong>15. Kaggle Models Hub Link</strong> (External Link; Opens browser URL): Direct link opening model repository on Kaggle Models Hub.</li>
-<li><strong>16. Cancel Action Button</strong> (Secondary Button; <code>onCloseModal()</code>): Closes dialog cleanly without altering local or remote state.</li>
-<li><strong>17. Push to Kaggle / Validate</strong> (Primary Button; <code>POST /api/training/kaggle/push</code>): Publishes multi-variation release weights to Kaggle Models Hub.</li>
+<li><strong>1. Close Icon Button (<code>X</code>)</strong> (Icon Button; <code>onCloseModal()</code>): Dismisses the dialog cleanly without altering local or remote state.</li>
+<li><strong>2. Kaggle Cloud Tab</strong> (Tab Button; <code>setTargetPlatform('kaggle')</code>): Switches to remote Kaggle GPU compute dispatch.</li>
+<li><strong>3. Google Colab FUSE Tab</strong> (Tab Button; <code>setTargetPlatform('colab')</code>): Switches to Google Colab FUSE configuration.</li>
+<li><strong>4. Kaggle Models Hub Tab</strong> (Tab Button; <code>setTargetPlatform('hub')</code>): Displays multi-variation isolation staging and publishing controls.</li>
+<li><strong>5. Pre-Flight Notebook Template</strong> (Verification Row; Pre-flight checklist audit): Validates existence and syntax of canonical training notebook.</li>
+<li><strong>6. Pre-Flight Dataset Manifold</strong> (Verification Row; Pre-flight checklist audit): Confirms dataset manifold registration in <code>unified_data.yaml</code>.</li>
+<li><strong>7. Pre-Flight Checkpoint Vault</strong> (Verification Row; Pre-flight checklist audit): Audits remote checkpoint availability and cryptographic hashes.</li>
+<li><strong>8. Pre-Flight API Authentication</strong> (Verification Row; Pre-flight checklist audit): Verifies Kaggle API credentials loaded from Secrets Vault.</li>
+<li><strong>9. Regen Docs &amp; Meta</strong> (Action Button; <code>POST /api/training/generate-docs</code>): Regenerates model card README and Kaggle metadata file.</li>
+<li><strong>10. Stage Variations</strong> (Action Button; <code>POST /api/training/stage</code>): Stages isolated variation folders under <code>dist/kaggle/</code>.</li>
+<li><strong>11. PyTorch Checkpoints Card</strong> (Status Card; Artifact scan): Displays isolation readiness of <code>pytorch/default</code> checkpoints.</li>
+<li><strong>12. PyTorch FP32 Card</strong> (Status Card; Artifact scan): Displays isolation readiness of <code>pytorch/fp32</code> weights.</li>
+<li><strong>13. ONNX FP16 Card</strong> (Status Card; Artifact scan): Displays isolation readiness of half-precision ONNX graph.</li>
+<li><strong>14. ONNX FP32 Card</strong> (Status Card; Artifact scan): Displays isolation readiness of 32-bit ONNX graph.</li>
+<li><strong>15. Variation Select Dropdown</strong> (Select Dropdown; <code>setSelectedVariation()</code>): Selects target format variation to stage or publish.</li>
+<li><strong>16. Dry-Run Validation Toggle</strong> (Checkbox Input; <code>setDryRunOnly()</code>): Simulates isolation verification without remote cloud publishing.</li>
+<li><strong>17. Kaggle Notebook Link</strong> (External Link; Opens browser URL): Direct link opening remote Kaggle training notebook.</li>
+<li><strong>18. Kaggle Models Hub Link</strong> (External Link; Opens browser URL): Direct link opening model repository on Kaggle Models Hub.</li>
+<li><strong>19. Cancel Action Button</strong> (Secondary Button; <code>onCloseModal()</code>): Closes dialog cleanly without altering local or remote state.</li>
+<li><strong>20. Push to Kaggle / Validate</strong> (Primary Button; <code>POST /api/training/kaggle/push</code>): Publishes multi-variation release weights to Kaggle Models Hub.</li>
 </ul>
 <p><strong>Fleet Synchronization Note:</strong> In addition to publishing individual model variations through the Cloud &amp; Registry Dispatch dialog, operators can execute fleet-wide synchronization to stage, validate, and publish all 23 registered neural models and checkpoints to Kaggle Models Hub simultaneously using the <code>Push All Models to Kaggle</code> button in the Training Orchestrator Toolbar (Section 6.1) or via the Master CLI command (<code>lemtrain sync push --all</code>).</p>
 <h3 id="sec-74-kaggle-launch-options-transfers--resume-refusal-v21058-v21068">7.4 Kaggle Launch Options, Transfers &amp; Resume Refusal (v2.10.58-v2.10.68)</h3>
@@ -996,7 +1003,7 @@
 <p>Both local and web documentation portals share identical CSS styling, SVG typography, and structural content, ensuring total parity across offline and online environments.</p>
 </section>
 <section id="sec-11-tripartite-multi-sidecar-network-architecture">
-<h2>11. Tripartite Multi-Sidecar Network Architecture</h2>
+<h2 id="sec-11-quad-sidecar-network-architecture">11. Quad-Sidecar Network Architecture</h2>
 <p>The LemGendary AI Studio GUI is one visual client for three background services. Their addresses come from one registry (<code>src/api/config.ts</code>), so the same build works with local, intranet or hosted services. Every request carries the header <code>X-LemGendary-Client: ai-studio-gui</code>, which the services require for browser writes:</p>
 <pre><code class="language-text">+------------------------------------------------------------------+
 |                  LemGendary AI Studio GUI                        |
@@ -1131,6 +1138,19 @@ lem-env validate</code></pre>
 <li>Click <strong>Stop and attach</strong> (<code>recording-btn-stop</code>). The form returns with the clip summary (<code>bug-modal-recording-summary</code>: length, resolution, size, MP4). <strong>Remove recording</strong> (<code>bug-modal-btn-remove-recording</code>) discards it.</li>
 </ol>
 <p>Recording stops by itself at the 60-second limit or when the capture fails; the error appears in the form. The clip is H.264 MP4 at 24 frames per second, scaled into 854x480, and is sent as <code>recording.mp4</code> (the Environment Manager accepts up to 50 MB). On macOS and Linux the recorder reports that recording is not supported on this platform yet; describe the steps in the description instead.</p>
+</section>
+<section id="sec-14-ai-helper-lemgend-floating-assistant">
+<h2>14. AI Helper LemGend Floating Assistant</h2>
+<p>Click the animated D20 die button (<code>header-btn-ai-helper</code>) in the top header to open the draggable, resizable <strong>AI Helper LemGend</strong> floating chat dialog backed by the local <code>lemgendary-ai-helper</code> sidecar (<code>http://127.0.0.1:8300</code>).</p>
+<figure><img src="../assets/gui/gui_ai_helper_modal.png" alt="Figure 42: AI Helper LemGend Floating Modal"><figcaption><em>Figure 42: AI Helper LemGend floating modal: (1) Centered 2x floating D20 die icon (<code>top: -30px</code>, logo blue <code>#3b82f6</code>), (2) Live sidecar status dot next to the left-aligned title (green = running, red = stopped), (3) Accessible <code>CloseIconButton</code> X icon with <code>"Close"</code> tooltip, (4) Chat prompt input (<code>POST /api/chat</code>), and (5) Bottom-right width/height resize handle.</em></figcaption></figure>
+<h3 id="sec-numbered-control-reference">Numbered Control Reference</h3>
+<ol>
+<li><strong>Floating 2x D20 Die Icon (<code>.ai-helper-header-die</code>)</strong>: Centered above the modal header (<code>top: -30px</code>) in LemGendary logo blue (<code>#3b82f6</code>); also acts as a drag handle for moving the modal.</li>
+<li><strong>Sidecar Status Dot (<code>.ai-helper-status-dot</code>)</strong>: Live indicator next to the left-aligned title (<code>ai-helper-modal-title</code>) — green when <code>GET /api/health</code> on port <code>8300</code> succeeds, red when stopped, with hover tooltip (<code>Running (:8300)</code> / <code>Stopped (:8300)</code>).</li>
+<li><strong>Close Icon Button (<code>CloseIconButton</code> / <code>.modal-close-icon-btn</code>)</strong>: Shared WCAG 2.2 AA inline-SVG X icon (<code>30x30 px</code>, <code>title="Close"</code>) used across all GUI modals (<code>AiHelperModal</code>, <code>CloudTrainModal</code>, <code>ConfigEditorModal</code>, <code>TestModal</code>).</li>
+<li><strong>Prompt Input (<code>.ai-helper-input</code>)</strong>: Message input field submitting to <code>POST http://127.0.0.1:8300/api/chat</code> alongside the adjacent Send button.</li>
+<li><strong>Resize Handle (<code>.ai-helper-resize-handle</code>)</strong>: Bottom-right corner handle for dragging to resize both modal width and height (<code>min 320x320</code>).</li>
+</ol>
 </section>
 </main>
 <footer>

@@ -148,6 +148,7 @@ Probing</a></li>
 <li><a href="#sec-252-standardized-telemetry--history-recording-pipelines-v169236">2.52. Standardized Telemetry &amp; History Recording Pipelines (v16.9.236)</a></li>
 <li><a href="#sec-253-single-repository-cloud-notebook-execution-architecture-v169240">2.53. Single-Repository Cloud Notebook Execution Architecture (v16.9.240)</a></li>
 <li><a href="#sec-254-cpython-31410-onnx-export--cloudddp-hardening-v169247-254">2.54. CPython 3.14.10, ONNX Export &amp; Cloud/DDP Hardening (v16.9.247-254)</a></li>
+<li><a href="#sec-255-kaggle-ddp-lpips-resume-scaling--cache-flush-hardening-v169265">2.55. Kaggle DDP LPIPS, Resume Scaling &amp; Cache-Flush Hardening (v16.9.265)</a></li>
 </ul>
 </li>
 <li><a href="#sec-3-judicial-audit-engine">3. Judicial Audit Engine</a>
@@ -2277,6 +2278,14 @@ external <code>requirements/requirements-training.txt</code> manifests.</li>
 <li><strong>Dataset Compiler Port Alignment &amp; Kaggle Page Sync Resilience (<code>v16.9.252</code>, <code>v16.9.253</code>)</strong>: Aligned Dataset Compiler service port references from <code>8100</code> to <code>8150</code>, and hardened <code>training/cloud/kaggle_hub.py</code> for fault-tolerant Kaggle model page synchronization.</li>
 <li><strong>AWS S3 <code>boto3</code> Stack Pinning (<code>v16.9.251</code>, <code>v16.9.254</code>)</strong>: Pinned modern <code>boto3==1.44.12</code>, <code>botocore==1.44.12</code>, <code>jmespath==1.1.0</code>, and <code>six==1.17.0</code> for S3 streaming in <code>litdata==0.2.76</code>, preventing solver backtracking.</li>
 </ul>
+<h3 id="sec-255-kaggle-ddp-lpips-resume-scaling--cache-flush-hardening-v169265">2.55. Kaggle DDP LPIPS, Resume Scaling &amp; Cache-Flush Hardening (v16.9.265)</h3>
+<p>Release <code>v16.9.265</code> resolves multi-hour DDP throughput decay and GPU underutilization observed on Kaggle T4x2 runs (notably <code>mirnet_exposure</code>):</p>
+<ul>
+<li><strong>Direct LPIPS Backbone Invocation (<code>training/losses.py</code>)</strong>: Instantiates <code>LearnedPerceptualImagePatchSimilarity</code> with <code>sync_on_compute=False</code> and calls <code>perc_net.net(x, y)</code> directly inside <code>AutocastLPIPS.forward()</code>, eliminating per-batch <code>torchmetrics.Metric.forward()</code> DDP synchronization and unbounded state accumulation (Pathology 71).</li>
+<li><strong>Resumed Micro-Batch Scale-Up (<code>training/context_resume.py</code>, <code>unified_models_v2.yaml</code>)</strong>: Generalizes <code>_clamp_resumed_batch()</code> across all models, falling back to <code>target_effective_batch</code> when <code>batch_size</code> is absent and setting explicit <code>batch_size: 16</code> for <code>mirnet_exposure</code>, allowing any resumed run to scale up within its live VRAM budget.</li>
+<li><strong>Pressure-Gated CUDA Cache Flush (<code>training/training/epoch.py</code>)</strong>: Replaces unconditional 50-batch <code>torch.cuda.empty_cache()</code> calls with <code>_maybe_release_cuda_cache(device, threshold=0.85)</code>.</li>
+<li><strong>Kaggle/DDP Prefetch Cap &amp; Legacy Locality Logging (<code>training/data/loaders.py</code>, <code>training/data/locality_resume.py</code>)</strong>: Caps <code>over.prefetch_factor</code> by constrained <code>topology.prefetch_factor</code> (<code>2</code> on Kaggle/DDP) and emits structured info logs when resuming pre-locality checkpoints (<code>window_shards=0</code>).</li>
+</ul>
 </section>
 
 <section id="sec-3-judicial-audit-engine">
@@ -2735,7 +2744,7 @@ gates the production-ready verdict on <code>status == "completed"</code>.</li>
 <p><strong>Q: How do I train a model locally vs. on Kaggle cloud GPUs?</strong><br>
 A: Select any model card in <strong>LemGendary AI Studio GUI -&gt; Model Training</strong> and click <strong>Local Training</strong> for local GPU execution or <strong>Cloud Training</strong> to push the generated Kaggle notebook (<code>kaggle_training/&lt;model&gt;_kaggle_training.ipynb</code>). The <code>SmartTrainingGovernor</code> manages curriculum fraction, resolution ladder, VRAM OOM throttling, and automatic KaggleHub checkpoint recovery.</p>
 <p><strong>Q: How do I export a trained model (including INT8 ONNX for LLMs) and publish it to Kaggle Models Hub?</strong><br>
-A: Click <strong>Export Binaries</strong> on the model card (or run <code>lem-train export --model &lt;key&gt;</code>). Vision/Forex models export PyTorch <code>.pt</code>, ONNX FP32, and ONNX FP16; LLM models (<code>category: llm</code>) also build a native KV-cache <code>onnxruntime-genai</code> INT8 CPU bundle under <code>dist/kaggle/onnx_genai/</code> via <code>AILemGend\.venv</code>. Click <strong>Push Model</strong> to stage and upload all variations to Kaggle Models Hub.</p>
+A: Click <strong>Export Binaries</strong> on the model card (or run <code>lem-train export --model &lt;key&gt;</code>). Vision/Forex models export PyTorch <code>.pt</code>, ONNX FP32, and ONNX FP16; LLM models (<code>category: llm</code>) also build a native KV-cache <code>onnxruntime-genai</code> INT8 CPU bundle under <code>dist/kaggle/onnx_genai/</code> via <code>lemgendary-ai-helper\.venv</code>. Click <strong>Push Model</strong> to stage and upload all variations to Kaggle Models Hub.</p>
 <p><strong>Q: How do I resume a Kaggle training run after hitting the 12-hour session limit?</strong><br>
 A: Start a fresh Kaggle session and re-run the generated notebook. Recovery automatically probes Kaggle Models Hub (<code>lemtreursi/&lt;slug&gt;/pytorch/default</code>), restores <code>latest.pth</code> / <code>best.pth</code> (or <code>progress.pth</code> if mid-epoch), and resumes from the exact epoch and governor state.</p>
 <p><strong>Q: Why did the governor reduce my batch size or lock the resolution ladder?</strong><br>

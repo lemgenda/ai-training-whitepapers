@@ -2,8 +2,8 @@
 
 ## Category 03 | LemGendary AI Documentation Hub | Master Operations Manual
 
-**Version**: `v2.10.82` (LemGendary AI Studio GUI) · **Last audited**:
-2026-11-29 · **Sidecars**: LemGendary Environment Manager (port 8000),
+**Version**: `v2.10.95` (LemGendary AI Studio GUI) · **Last audited**:
+2026-12-10 · **Sidecars**: LemGendary Environment Manager (port 8000),
 LemGendary Dataset Compiler Suite (port 8150), LemGendary Model Training Suite
 (port 8200); each keeps its own `v16.x` release line · **Parent Authority**:
 [Master Ecosystem Architecture](./ECOSYSTEM_ARCHITECTURE.md) · [Document
@@ -19,8 +19,8 @@ ID Registry](./GUI_CONTROL_REGISTRY.md)
   Matrix](#2-interface-topology--visual-navigation-matrix)
   - [2.1 Workspace Global Shell Elements & Numbered Navigation
     Guide](#21-workspace-global-shell-elements--numbered-navigation-guide)
-  - [2.2 Tripartite Sidecar Process Control &
-    Auto-Start](#22-tripartite-sidecar-process-control--auto-start)
+  - [2.2 Quad-Sidecar Process Control &
+    Auto-Start](#22-quad-sidecar-process-control--auto-start)
   - [2.3 Centralized State (Zustand) & Modular
     Micro-Components](#23-centralized-state-zustand--modular-micro-components)
 - [3. Universal Configuration & Secrets
@@ -90,8 +90,8 @@ Synchronization](#10-permanent-offline-documentation-hub--online-synchronization
     Server](#101-local-static-offline-documentation-server)
   - [10.2 Live GitHub Pages Online
     Synchronization](#102-live-github-pages-online-synchronization)
-- [11. Tripartite Multi-Sidecar Network
-  Architecture](#11-tripartite-multi-sidecar-network-architecture)
+- [11. Quad-Sidecar Network
+  Architecture](#11-quad-sidecar-network-architecture)
   - [11.1 Dynamic Configuration & Environment
     Overrides](#111-dynamic-configuration--environment-overrides)
   - [11.2 Semantic Origin Routing & Telemetry Stream
@@ -107,6 +107,7 @@ Synchronization](#10-permanent-offline-documentation-hub--online-synchronization
   - [13.4 Sending & the Local ZIP Report](#134-sending--the-local-zip-report)
   - [13.5 When Sending Fails](#135-when-sending-fails)
   - [13.6 Screen Recording](#136-screen-recording)
+- [14. AI Helper LemGend Floating Assistant](#14-ai-helper-lemgend-floating-assistant)
 
 ---
 
@@ -312,7 +313,7 @@ Callout bindings (control type; endpoint or action):
 
 ---
 
-### 2.2 Tripartite Sidecar Process Control & Auto-Start
+### 2.2 Quad-Sidecar Process Control & Auto-Start
 
 The Ecosystem Sidecar Services grid (`.service-grid-4`, 4 equal-height cards in
 one row) permanently monitors and coordinates the four local microservices:
@@ -323,8 +324,9 @@ one row) permanently monitors and coordinates the four local microservices:
   streaming storage server (`./lemgendary-datasets/`).
 - **LemGendary Model Training Suite (`Port 8200`)**: Neural architecture
   training and evaluation engine (`./lemgendary-training-suite/`).
-- **LemGendary AILemGend (`Port 8300`)**: Local ONNX GenAI INT8 CPU inference
-  engine and RAG-backed `AIHelperLemGend` assistant (`./AILemGend/`).
+- **LemGendary lemgendary-ai-helper (`Port 8300`)**: Local ONNX GenAI INT8 CPU
+  inference
+  engine and RAG-backed `AIHelperLemGend` assistant (`./lemgendary-ai-helper/`).
 
 ![Figure 3: Ecosystem Sidecar Services Grid](../assets/gui/gui_service_tiles.png)
 *Figure 3: Ecosystem Sidecar Services Grid: Live monitoring and lifecycle
@@ -348,7 +350,8 @@ so a build started outside the GUI folder still finds the sidecars.
 3. **Model Training Suite Service Card**: Identifies the port 8200 service
    managing PyTorch neural architectures, Sawtooth Governor VRAM safeguards, and
    training ladders (`ONLINE`, PID, uptime, direct navigation button).
-4. **AILemGend Service Card**: Identifies the port 8300 service hosting the
+4. **lemgendary-ai-helper Service Card**: Identifies the port 8300 service
+   hosting the
    local ONNX GenAI INT8 inference engine and `AIHelperLemGend` assistant
    (`ONLINE`, PID, uptime, quick-open button).
 5. **Run Full System Audit Action Button**: Runs the 7-step pipeline without
@@ -373,7 +376,8 @@ Callout bindings (control type; endpoint or action):
   compiler readiness with a navigation button.
 - **3. Training Suite Card** (Service Tile; `GET /api/health` (8200)): Shows
   training readiness with a navigation button.
-- **4. AILemGend Card** (Service Tile; `GET /api/ping` (8300)): Shows local
+- **4. lemgendary-ai-helper Card** (Service Tile; `GET /api/ping` (8300)): Shows
+  local
   ONNX GenAI assistant readiness with a quick-open button.
 - **5. Run Full System Audit** (Action Button; `POST /api/pipeline/run`):
   Non-destructive pipeline run (`clean: false`).
@@ -1749,83 +1753,95 @@ until it completes, fails or is cancelled, which shows a notice or an error
 
 #### Cloud & Registry Dispatch Numbered Reference
 
-1. **Modal Header & Model Identity**: Displays active model target
-   (`LemGendary Forex Predictor`) alongside contextual guidance tooltip icon.
-2. **Cloud Platform Switcher Buttons**: Three-way toggle button group switching
-   between `Kaggle GPU Cloud`, `Google Colab FUSE`, and `Kaggle Models Hub`
-   modes.
-3. **Pre-Flight Canonical Notebook Template Row**: Verifies presence and AST
+1. **Close Icon Button (`X`)**: Shared `CloseIconButton` (`title="Close"`) that
+   dismisses the Cloud & Registry Dispatch modal cleanly.
+2. **Kaggle Cloud Tab**: Switches the modal to Kaggle GPU Cloud launch
+   configuration and accelerator selection.
+3. **Google Colab FUSE Tab**: Switches the modal to Google Colab FUSE notebook
+   and Drive mount configuration.
+4. **Kaggle Models Hub Tab**: Active tab for multi-variation binary isolation
+   staging and Kaggle Models Hub publishing.
+5. **Pre-Flight Canonical Notebook Template Row**: Verifies presence and AST
    syntax of canonical Kaggle training notebook template.
-4. **Pre-Flight Required Dataset Manifold Row**: Confirms dataset manifold
+6. **Pre-Flight Required Dataset Manifold Row**: Confirms dataset manifold
    shards are registered in `unified_data.yaml` and ready for cloud mounting.
-5. **Pre-Flight Checkpoint Vault Row**: Audits remote checkpoint vault status
+7. **Pre-Flight Checkpoint Vault Row**: Audits remote checkpoint vault status
    and validates cryptographic weight hashes.
-6. **Pre-Flight API Authentication Row**: Shows the result of the real
+8. **Pre-Flight API Authentication Row**: Shows the result of the real
    authenticated call of `GET /api/training/kaggle/status` (user and method,
    or the HTTP status and reason).
-7. **Regen Docs & Meta Action Button**: Dispatches
+9. **Regen Docs & Meta Action Button**: Dispatches
    `POST /api/training/generate-docs`, regenerating Markdown Model Card
    (`README.md`) and `model-metadata.json`.
-8. **Stage Variations Action Button**: Dispatches `POST /api/training/stage`,
-   packaging binary artifacts into isolated directory trees under
-   `dist/kaggle/`.
-9. **PyTorch (.pt) Variation Card**: Displays binary isolation status, file
-   size, and SHA256 checksum for native PyTorch weights.
-10. **ONNX FP32 Variation Card**: Displays binary isolation status and
-    verification metrics for the full-precision ONNX computational graph.
-11. **ONNX FP16 Variation Card**: Displays binary isolation status and
-    verification metrics for the half-precision ONNX graph.
-12. **Framework Variation Select Dropdown**: Selects target payload to publish
+10. **Stage Variations Action Button**: Dispatches `POST /api/training/stage`,
+    packaging binary artifacts into isolated directory trees under
+    `dist/kaggle/`.
+11. **PyTorch Checkpoints (`pytorch/default`) Variation Card**: Displays binary
+    isolation status (`ISOLATED` / `PENDING`) and file count for training
+    checkpoints.
+12. **PyTorch FP32 (`pytorch/fp32`) Variation Card**: Displays binary isolation
+    status and file count for full-precision PyTorch weights.
+13. **ONNX FP16 (`onnx/fp16`) Variation Card**: Displays binary isolation status
+    and file count for the half-precision ONNX graph.
+14. **ONNX FP32 (`onnx/fp32`) Variation Card**: Displays binary isolation status
+    and file count for the full-precision ONNX computational graph.
+15. **Framework Variation Select Dropdown**: Selects target payload to publish
     (`all` or a `VariationKey`: `pytorch/default`, `pytorch/fp32`,
-    `onnx/fp16`, `onnx/fp32`).
-13. **Dry-Run Validation Checkbox Toggle**: Enables dry-run validation mode to
+    `onnx/fp16`, `onnx/fp32`, `onnx/genai`).
+16. **Dry-Run Validation Checkbox Toggle**: Enables dry-run validation mode to
     simulate isolation checks and folder verification without executing live
     cloud upload.
-14. **Kaggle Notebook Link Button**: External navigation link opening the
+17. **Kaggle Notebook Link Button**: External navigation link opening the
     canonical remote training workbook on Kaggle.
-15. **Kaggle Models Hub Link Button**: External navigation link opening the
+18. **Kaggle Models Hub Link Button**: External navigation link opening the
     official model registry repository on Kaggle Models Hub.
-16. **Cancel Action Button**: Dismisses the publishing dialog and returns to the
+19. **Cancel Action Button**: Dismisses the publishing dialog and returns to the
     Training Dashboard without mutating remote state.
-17. **Push to Kaggle Models / Validate Isolation Button**: Authenticates and
+20. **Push to Kaggle Models / Validate Isolation Button**: Authenticates and
     publishes verified multi-variation release weights to Kaggle Models Hub (or
     executes isolation check).
 
 Callout bindings (control type; endpoint or action):
 
-- **1. Modal Header** (Dialog Header; None): Confirms model identity and target
-  publishing parameters.
-- **2. Platform Switcher** (Button Group; `setTargetPlatform()`): Switches
-  between remote GPU compute dispatch and registry publishing.
-- **3. Pre-Flight Notebook Template** (Verification Row; Pre-flight checklist
-  audit): Validates existence and syntax of canonical training notebook.
-- **4. Pre-Flight Dataset Manifold** (Verification Row; Pre-flight checklist
-  audit): Confirms dataset manifold registration in `unified_data.yaml`.
-- **5. Pre-Flight Checkpoint Vault** (Verification Row; Pre-flight checklist
-  audit): Audits remote checkpoint availability and cryptographic hashes.
-- **6. Pre-Flight API Authentication** (Verification Row; Pre-flight checklist
-  audit): Verifies Kaggle API credentials loaded from Secrets Vault.
-- **7. Regen Docs & Meta** (Action Button; `POST /api/training/generate-docs`):
-  Regenerates model card README and Kaggle metadata file.
-- **8. Stage Variations** (Action Button; `POST /api/training/stage`): Stages
-  isolated variation folders under `dist/kaggle/`.
-- **9. PyTorch Status Card** (Status Card; Artifact scan): Displays isolation
-  readiness of native PyTorch weights.
-- **10. ONNX FP32 Status Card** (Status Card; Artifact scan): Displays isolation
-  readiness of 32-bit ONNX graph.
-- **11. ONNX FP16 Status Card** (Status Card; Artifact scan): Displays isolation
-  readiness of half-precision ONNX graph.
-- **12. Variation Select Dropdown** (Select Dropdown; `setSelectedVariation()`):
-  Selects target format variation to stage or publish.
-- **13. Dry-Run Validation Toggle** (Checkbox Input; `setDryRunOnly()`):
-  Simulates isolation verification without remote cloud publishing.
-- **14. Kaggle Notebook Link** (External Link; Opens browser URL): Direct link
-  opening remote Kaggle training notebook.
-- **15. Kaggle Models Hub Link** (External Link; Opens browser URL): Direct link
-  opening model repository on Kaggle Models Hub.
-- **16. Cancel Action Button** (Secondary Button; `onCloseModal()`): Closes
+- **1. Close Icon Button (`X`)** (Icon Button; `onCloseModal()`): Dismisses the
   dialog cleanly without altering local or remote state.
-- **17. Push to Kaggle / Validate** (Primary Button;
+- **2. Kaggle Cloud Tab** (Tab Button; `setTargetPlatform('kaggle')`): Switches
+  to remote Kaggle GPU compute dispatch.
+- **3. Google Colab FUSE Tab** (Tab Button; `setTargetPlatform('colab')`):
+  Switches to Google Colab FUSE configuration.
+- **4. Kaggle Models Hub Tab** (Tab Button; `setTargetPlatform('hub')`):
+  Displays multi-variation isolation staging and publishing controls.
+- **5. Pre-Flight Notebook Template** (Verification Row; Pre-flight checklist
+  audit): Validates existence and syntax of canonical training notebook.
+- **6. Pre-Flight Dataset Manifold** (Verification Row; Pre-flight checklist
+  audit): Confirms dataset manifold registration in `unified_data.yaml`.
+- **7. Pre-Flight Checkpoint Vault** (Verification Row; Pre-flight checklist
+  audit): Audits remote checkpoint availability and cryptographic hashes.
+- **8. Pre-Flight API Authentication** (Verification Row; Pre-flight checklist
+  audit): Verifies Kaggle API credentials loaded from Secrets Vault.
+- **9. Regen Docs & Meta** (Action Button; `POST /api/training/generate-docs`):
+  Regenerates model card README and Kaggle metadata file.
+- **10. Stage Variations** (Action Button; `POST /api/training/stage`): Stages
+  isolated variation folders under `dist/kaggle/`.
+- **11. PyTorch Checkpoints Card** (Status Card; Artifact scan): Displays
+  isolation readiness of `pytorch/default` checkpoints.
+- **12. PyTorch FP32 Card** (Status Card; Artifact scan): Displays isolation
+  readiness of `pytorch/fp32` weights.
+- **13. ONNX FP16 Card** (Status Card; Artifact scan): Displays isolation
+  readiness of half-precision ONNX graph.
+- **14. ONNX FP32 Card** (Status Card; Artifact scan): Displays isolation
+  readiness of 32-bit ONNX graph.
+- **15. Variation Select Dropdown** (Select Dropdown; `setSelectedVariation()`):
+  Selects target format variation to stage or publish.
+- **16. Dry-Run Validation Toggle** (Checkbox Input; `setDryRunOnly()`):
+  Simulates isolation verification without remote cloud publishing.
+- **17. Kaggle Notebook Link** (External Link; Opens browser URL): Direct link
+  opening remote Kaggle training notebook.
+- **18. Kaggle Models Hub Link** (External Link; Opens browser URL): Direct link
+  opening model repository on Kaggle Models Hub.
+- **19. Cancel Action Button** (Secondary Button; `onCloseModal()`): Closes
+  dialog cleanly without altering local or remote state.
+- **20. Push to Kaggle / Validate** (Primary Button;
   `POST /api/training/kaggle/push`): Publishes multi-variation release weights
   to Kaggle Models Hub.
 
@@ -2173,7 +2189,7 @@ online environments.
 
 ---
 
-## 11. Tripartite Multi-Sidecar Network Architecture
+## 11. Quad-Sidecar Network Architecture
 
 The LemGendary AI Studio GUI is one visual client for three background services.
 Their addresses come from one registry (`src/api/config.ts`), so the same build
@@ -2459,3 +2475,36 @@ scaled into 854x480, and is sent as `recording.mp4` (the Environment Manager
 accepts up to 50 MB). On macOS and Linux the recorder reports that recording
 is not supported on this platform yet; describe the steps in the description
 instead.
+
+---
+
+## 14. AI Helper LemGend Floating Assistant
+
+Click the animated D20 die button (`header-btn-ai-helper`) in the top header to
+open the draggable, resizable **AI Helper LemGend** floating chat dialog backed
+by the local `lemgendary-ai-helper` sidecar (`http://127.0.0.1:8300`).
+
+![Figure 42: AI Helper LemGend Floating Modal](../assets/gui/gui_ai_helper_modal.png)
+*Figure 42: AI Helper LemGend floating modal: (1) Centered 2x floating D20 die
+icon (`top: -30px`, logo blue `#3b82f6`), (2) Live sidecar status dot next to
+the left-aligned title (green = running, red = stopped), (3) Accessible
+`CloseIconButton` X icon with `"Close"` tooltip, (4) Chat prompt input
+(`POST /api/chat`), and (5) Bottom-right width/height resize handle.*
+
+### Numbered Control Reference
+
+1. **Floating 2x D20 Die Icon (`.ai-helper-header-die`)**: Centered above the
+   modal header (`top: -30px`) in LemGendary logo blue (`#3b82f6`); also acts
+   as a drag handle for moving the modal.
+2. **Sidecar Status Dot (`.ai-helper-status-dot`)**: Live indicator next to the
+   left-aligned title (`ai-helper-modal-title`) — green when `GET /api/health`
+   on port `8300` succeeds, red when stopped, with hover tooltip
+   (`Running (:8300)` / `Stopped (:8300)`).
+3. **Close Icon Button (`CloseIconButton` / `.modal-close-icon-btn`)**: Shared
+   WCAG 2.2 AA inline-SVG X icon (`30x30 px`, `title="Close"`) used across all
+   GUI modals (`AiHelperModal`, `CloudTrainModal`, `ConfigEditorModal`,
+   `TestModal`).
+4. **Prompt Input (`.ai-helper-input`)**: Message input field submitting to
+   `POST http://127.0.0.1:8300/api/chat` alongside the adjacent Send button.
+5. **Resize Handle (`.ai-helper-resize-handle`)**: Bottom-right corner handle
+   for dragging to resize both modal width and height (`min 320x320`).

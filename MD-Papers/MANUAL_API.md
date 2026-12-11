@@ -37,6 +37,7 @@
   - [5.8 Python In-Process Engine & Streaming Pipeline APIs](#58-python-in-process-engine--streaming-pipeline-apis)
 - [6. Error Handling, Status Codes & Resilience](#6-error-handling-status-codes--resilience)
 - [7. Registry & Configuration Studio Endpoints](#7-registry--configuration-studio-endpoints)
+- [8. AI Helper Sidecar API (Port 8300)](#8-ai-helper-sidecar-api-port-8300)
 - [Companion Documentation](#companion-documentation)
 
 ---
@@ -56,7 +57,8 @@ and maintain zero extraneous metadata.
 
 The four local sidecars are Environment Manager (`127.0.0.1:8000`), Dataset
 Compiler (`127.0.0.1:8150`), Model Training Suite (`127.0.0.1:8200`), and
-AILemGend (`127.0.0.1:8300`, exposing `GET /api/ping` and `GET /api/health` for
+lemgendary-ai-helper (`127.0.0.1:8300`, exposing `GET /api/ping` and `GET
+/api/health` for
 local ONNX GenAI INT8 assistant readiness).
 
 ---
@@ -2462,6 +2464,34 @@ counts: Environment Manager `33`, Dataset Compiler `48`, Training Suite `54`):
     validation and patching for `config.yaml`.
   - `GET/POST/PUT/DELETE /api/gui/registry/presets`: Training preset CRUD with
     `409 Conflict` guard against deleting the last remaining preset.
+
+---
+
+## 8. AI Helper Sidecar API (Port 8300)
+
+The **LemGendary AI Helper** sidecar (`lemgendary-ai-helper/server.py`, FastAPI
+`v0.3.0`) runs on `http://127.0.0.1:8300` and serves local `onnxruntime-genai`
+inference augmented with documentation RAG over `lemgendary-docs/MD-Papers/`.
+
+- **`GET /api/ping`**: Lightweight liveness probe returning `{"status": "ok"}`.
+- **`GET /api/health`**: Returns sidecar health and model availability:
+  `{"status": "ok", "service": "ailemgend", "model_ready": true|false,
+  "model_source": "env"|"workspace"|"local"|"appdata"|"missing"}`.
+- **`POST /api/chat`**: Accepts `ChatRequest` (`message`: `1..16000` chars,
+  `history`: list of `{role: "system"|"user"|"assistant", content: str}`) and
+  returns `ChatResponse` (`{"reply": str, "model": "ai_helper_lemgend",
+  "status": "ok"}`).
+  Returns `400` for empty prompts, `503` when no ONNX GenAI model bundle is
+  available, and `500` on inference runtime errors.
+- **Model Resolution & Auto-Pull (`resolve_model_dir` /
+  `ensure_model_available`)**:
+  Resolves `genai_config.json` in priority order: (1) `AILEMGEND_MODEL_DIR`
+  env override, (2) `LemGendaryModels/ai_helper_lemgend/dist/kaggle/onnx_genai`
+  (`workspace`), (3) `lemgendary-ai-helper/ai_lemgend_model/` (`local`), and
+  (4) OS app-data cache (`appdata`). When missing from all locations, the
+  startup `lifespan` hook automatically pulls
+  `lemtreursi/ai-helper-lemgend/onnx/genai` via `kagglehub.model_download()`
+  into `lemgendary-ai-helper/ai_lemgend_model/`.
 
 ---
 

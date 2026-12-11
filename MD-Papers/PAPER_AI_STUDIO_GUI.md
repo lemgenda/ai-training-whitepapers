@@ -200,7 +200,8 @@ The LemGendary AI Studio GUI coordinates four headless sidecars:
      modernization jobs.
    - **LemGendary Model Training Suite (Port 8200)**: Streams training runs, GPU
      utilization, loss convergence and export jobs.
-   - **LemGendary AILemGend (Port 8300)**: Serves the local ONNX GenAI INT8 CPU
+   - **LemGendary lemgendary-ai-helper (Port 8300)**: Serves the local ONNX
+     GenAI INT8 CPU
      inference engine and RAG-backed `AIHelperLemGend` technical assistant.
 3. **Reactive Presentation Layer (React 19, Vite 8 & Vanilla CSS)**: Subscribes
    to the sidecars over WebSockets and REST, with one store for telemetry,
@@ -736,6 +737,17 @@ $$
 
 This gives operators a visual check of checkpoint integrity before cloud
 deployments or edge quantization.
+
+### 7.1. Floating AI Helper LemGend & Global Icon Close Controls
+
+In `v2.10.95`, the top header exposes `header-btn-ai-helper` (animated D20 die
+in LemGendary logo blue `#3b82f6`), launching a non-blocking, draggable, and
+width/height-resizable `AiHelperModal` connected to the local
+`lemgendary-ai-helper` sidecar (`127.0.0.1:8300`). The header places the title
+and live green/red status dot on the left, floats a 2x D20 die centered at
+`top: -30px` above the modal frame, and standardizes all modal close actions
+(`AiHelperModal`, `CloudTrainModal`, `ConfigEditorModal`, `TestModal`) on the
+shared WCAG 2.2 AA `CloseIconButton` inline SVG (`30x30 px`, `title="Close"`).
 
 ## 8. Conclusion
 

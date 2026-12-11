@@ -252,7 +252,7 @@ manifold catalog, format statistics, compiler presets, and compilation and
 modernization jobs.</li>
 <li><strong>LemGendary Model Training Suite (Port 8200)</strong>: Streams training runs, GPU
 utilization, loss convergence and export jobs.</li>
-<li><strong>LemGendary AILemGend (Port 8300)</strong>: Serves the local ONNX GenAI INT8 CPU
+<li><strong>LemGendary lemgendary-ai-helper (Port 8300)</strong>: Serves the local ONNX GenAI INT8 CPU
 inference engine and RAG-backed <code>AIHelperLemGend</code> technical assistant.</li>
 </ul>
 </li>
@@ -753,6 +753,8 @@ model together with its latest resolution, data fraction and epochs from
 <div class="math-block">$$\forall m \in \mathcal{M}_{\text{registry}}, \quad \text{Exists}(m.\text{checkpoint}) \implies \text{ValidCheckpointHeader}(m) = \text{True}$$</div>
 <p>This gives operators a visual check of checkpoint integrity before cloud
 deployments or edge quantization.</p>
+<h3 id="sec-71-floating-ai-helper-lemgend--global-icon-close-controls">7.1. Floating AI Helper LemGend &amp; Global Icon Close Controls</h3>
+<p>In <code>v2.10.95</code>, the top header exposes <code>header-btn-ai-helper</code> (animated D20 die in LemGendary logo blue <code>#3b82f6</code>), launching a non-blocking, draggable, and width/height-resizable <code>AiHelperModal</code> connected to the local <code>lemgendary-ai-helper</code> sidecar (<code>127.0.0.1:8300</code>). The header places the title and live green/red status dot on the left, floats a 2x D20 die centered at <code>top: -30px</code> above the modal frame, and standardizes all modal close actions (<code>AiHelperModal</code>, <code>CloudTrainModal</code>, <code>ConfigEditorModal</code>, <code>TestModal</code>) on the shared WCAG 2.2 AA <code>CloseIconButton</code> inline SVG (<code>30x30 px</code>, <code>title="Close"</code>).</p>
 </section>
 
 <section id="sec-8-conclusion">

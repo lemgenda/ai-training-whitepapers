@@ -63,6 +63,34 @@
 
 #### Features & Architecture
 
+* **[DOCS] AI Helper Port 8300 API & GUI Control / Manual Sync**
+  (`MD-Papers/MANUAL_API.md`, `papers/api-manual.html`,
+  `MD-Papers/GUI_CONTROL_REGISTRY.md`, `papers/gui-control-registry.html`,
+  `MD-Papers/PAPER_AI_STUDIO_GUI.md`, `papers/ai-studio-whitepaper.html`,
+  `MD-Papers/MANUAL_AI_STUDIO_GUI.md`, `papers/ai-studio-manual.html`,
+  `assets/gui/gui_ai_helper_modal.png`)
+  * **Mechanism**: Added Section 8 (AI Helper Sidecar API on port `8300` with
+    `/api/ping`, `/api/health`, `/api/chat`, and model resolution/auto-pull),
+    registered `header-btn-ai-helper`, `AiHelperModal`, and global
+    `CloseIconButton` in `GUI_CONTROL_REGISTRY` and `PAPER_AI_STUDIO_GUI`, and
+    added Section 14 with numbered-badge Figure 38 (`gui_ai_helper_modal.png`)
+    to `MANUAL_AI_STUDIO_GUI` (MD + HTML).
+  * **Control Planes**: GUI `header-btn-ai-helper` | API `POST /api/chat`
+  * **Invariants & Config**: `desktop_client_baseline: v2.10.95`,
+    `document_baseline: v16.9.236-STABLE`
+  * **Status**: `ACTIVE`
+* **[DOCS] Pathology 71 & Training Suite Section 2.55 (Kaggle DDP Speedups)**
+  (`MD-Papers/PAPER_TRAINING_PATHOLOGY.md`, `papers/training-pathology.html`,
+  `MD-Papers/PAPER_TRAINING_SUITE.md`, `papers/training-suite-master.html`)
+  * **Mechanism**: Added Pathology 71 (TorchMetrics LPIPS `Metric.forward()`
+    DDP sync & state decay) and Section 2.55 (`AutocastLPIPS` direct `.net`
+    backbone call, `mirnet_exposure` resume batch scaling, 85% VRAM-gated
+    `empty_cache`, Kaggle/DDP `prefetch_factor` cap, and legacy locality
+    logging) in synchronized Markdown and HTML.
+  * **Control Planes**: None - Internal
+  * **Invariants & Config**: `runtime_engine_baseline: v16.9.265-STABLE`,
+    `document_baseline: v16.9.236-STABLE`
+  * **Status**: `ACTIVE`
 * **[FEAT] Documentation: Dependency Audit & Manifest Baseline Sync**
   (`MD-Papers/PAPER_ENV_MANAGER.md`)
   * **Mechanism**: Documented `CO_DEPENDENT_PAIRS` lockstep resolution in
@@ -81,9 +109,12 @@
   * **Mechanism**: Added the 2026-12-10 pathology addendum covering Kaggle
     `scipy-stubs`/`optype` PEFT resolution, Forex DDP worker OOM-kill,
     concurrent DDP VGG16/LPIPS cache downloads, Qwen2 0-token `eval_step`
-    crashes, and canonical docs missing record IDs; documented 256px training
-    LPIPS downsampling, rank-0 LPIPS barrier, and `mirnet_exposure` resume
-    batch scale-up; synced `manifest/documents.json` to `v16.9.265-STABLE`.
+    crashes, canonical docs missing record IDs, SFT `*_dpo_*.jsonl` glob
+    shadowing, `/kaggle/working` low-disk `latest.pth` saves, zero-loss target
+    audit sentinels, and Kaggle cloud sync/publish hardening; documented 256px
+    training LPIPS downsampling, rank-0 LPIPS barrier, and `mirnet_exposure`
+    resume batch scale-up; synced `manifest/documents.json` to
+    `v16.9.265-STABLE`.
   * **Status**: `ACTIVE`
 
 ### [v16.9.235]
@@ -368,7 +399,8 @@
 
 #### Features & Architecture
 
-* **[FEAT] Documentation: Four-Sidecar GUI & AILemGend Port 8300 Sync**
+* **[FEAT] Documentation: Four-Sidecar GUI & lemgendary-ai-helper Port 8300
+  Sync**
   (`MD-Papers/PAPER_AI_STUDIO_GUI.md`, `papers/ai-studio-whitepaper.html`,
   `MD-Papers/MANUAL_AI_STUDIO_GUI.md`, `papers/ai-studio-manual.html`,
   `MD-Papers/GUI_CONTROL_REGISTRY.md`, `papers/gui-control-registry.html`,
@@ -388,10 +420,10 @@
 
 #### Features & Architecture
 
-* **[FEAT] Documentation: AILemGend Environment Sync**
+* **[FEAT] Documentation: lemgendary-ai-helper Environment Sync**
   (`MD-Papers/PAPER_ENV_MANAGER.md`)
   * **Mechanism**: Added `requirements-ailemgend.txt` ->
-    `AILemGend/requirements.txt` to `PAPER_ENV_MANAGER.md` and
+    `lemgendary-ai-helper/requirements.txt` to `PAPER_ENV_MANAGER.md` and
     `papers/env_manager.html`, and updated `last_audited` in
     `manifest/documents.json` and `canonical_capabilities`.
   * **Control Planes**: None - Internal
