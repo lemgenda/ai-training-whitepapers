@@ -2108,3 +2108,37 @@ Status: SOTA-Autonomous & High-Fidelity Hardened.
   final sync, skipping background syncs while `_sync_lock` is held, checking
   `any(p.is_file() for p in dist_dir.rglob("*"))`, and marking `403` metadata
   syncs as `skipped_403`.
+
+---
+
+## Pathology Addendum: Forex Label, Focal & DDP Hardening (2026-12-15)
+
+- **SELL TP/SL Polarity Inversion & Tick-Spread Clamping (`mt5_features.py`,
+  `forex/labels.py`, `forex_index.py`)**: Unconditional `up_move - spread` and
+  `down_move + spread` assignment inverted `tp_pips` and `sl_pips` on 100% of
+  `SELL (0)` rows, while broker-tick `PAIR_SPREADS_PIPS` values clamped
+  commodity/index `tp_pips` to `0.00`. Mitigated by symmetric `BUY`/`SELL`
+  assignment, `pip_size`-aligned spreads, vectorized legacy Parquet excursion
+  recovery, and 20-bar walk-forward boundary purging.
+- **Weighted/Smoothed Focal $p_t$ Inversion & HOLD Magnitude Collapse
+  (`losses.py`, `governor_setup.py`)**: Computing `exp(-ce_loss)` over
+  class-weighted, label-smoothed CE inverted focal modulation at high
+  confidence, while entropy gating trained `MagnitudeHead` on high-confidence
+  `HOLD` bars and training temperature sharpening desynchronized ONNX logits.
+  Mitigated by decoupling true
+  $p_t = \exp(\log \text{softmax}(\mathbf{z})_{y_i})$,
+  masking magnitude gradients onto directional bars, and pinning Forex at
+  $T = 1.0$.
+- **2M-Bar Sequential Compounding Underflow & Unprofitable Promotion
+  (`forex_equity.py`, `val_metrics.py`, `quality_score.py`)**: Unfiltered
+  overlapping M1..D1 compounding forced `MaxDD = 100.0%` and promoted
+  `PF = 0.45` checkpoints. Mitigated by `min_confidence` selective execution,
+  3-state R-multiples, 504-period basket drawdown, 10-bin ECE (`dir_ece`), and
+  a `ProfitFactor < 1.0` score gate.
+- **DDP Validation Half-Split Desync, Pre-Val Plateau Skip & Missing
+  `curriculum_state.json` (`validation.py`, `epoch.py`, `engine.py`,
+  `variations.py`)**: Rank-0 validation broadcasting skipped Rank 1 shards,
+  pre-validation `ReduceLROnPlateau.step()` skipped LR decay, and
+  `pytorch/default` uploads omitted `curriculum_state.json`. Mitigated via
+  `merge_ddp_accumulators()`, post-validation plateau stepping, and
+  `curriculum_state.json` cloud payload persistence + CSV reconciliation.

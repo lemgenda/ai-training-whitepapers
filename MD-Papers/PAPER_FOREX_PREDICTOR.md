@@ -493,10 +493,19 @@ $$
 
 ### 4.4 Performance Metrics
 
-**Status: not yet measured.** The owner's Forex `metrics.csv` holds two rows,
-and neither is a valid measurement:
+**Status: Fold 1-2 baseline diagnostics recorded; post-fix Fold 3 resume
+active.**
+During pre-fix Kaggle T4x2 execution, Fold 1 (`Epochs 2..8`, 2019-2020 -> 2021)
+and Fold 2 (`Epochs 9..10`, 2019-2021 -> 2022) reached `DirAcc = 40.90%` and
+`WinRate = 38.66%` at Epoch 10 prior to directional `SELL (0)` TP/SL
+rectification, selective confidence gating, and decoupled Focal $p_t$
+remediation. A stale Fold 4 `Epoch 11` row caused by pre-`6d6dfd8` fold
+skipping was purged alongside mid-epoch `progress.pth`, and checkpoints were
+rebuilt from clean Epoch 10 weights to resume Fold 3 (`2019..2022 -> val 2023`,
+starting at `Epoch 11`). Post-fix Fold 3+ validation results remain **not yet
+measured**. Note that earlier `metrics.csv` rows also showed:
 
-- **Row 1 (fold 1, epoch 1)** equals the registry `sota_targets` digit for
+- **Row 1 (fold 1, epoch 1)** equalled the registry `sota_targets` digit for
   digit (58.5 / 56 / 1.65 / 1.85 / 2.1 / 12 / 12.5 / 12.5) with
   `Quality_Score` = 100 − `Val_Loss` (99.7291). No committed version of the
   validation code writes such a row; since Training Suite v16.9.164 a row
@@ -617,6 +626,34 @@ every completed epoch of a valid run's `metrics.csv`.
    measured; the figures of earlier revisions are removed. Checkpoint
    resumption enforces curriculum fraction overrides to prevent legacy $100\%$
    fraction resurrected states from diluting early-epoch convergence.
+9. **Directional Triple-Barrier Polarity & 20-Bar Boundary Purging**:
+   `generate_labels()` (`mt5_features.py`, `forex/labels.py`) assigns favorable
+   excursion minus spread to `tp_pips` and adverse excursion plus spread to
+   `sl_pips` symmetrically for `BUY (2)` and `SELL (0)`. `PAIR_SPREADS_PIPS`
+   uses true `pip_size` units across commodities and indices (`NAS100`/`DE40`),
+   `_rectify_legacy_parquet_magnitudes()` repairs legacy Parquet inversions on
+   the fly, and `forex_index.py` purges the final `LABEL_HORIZON_BARS = 20`
+   bars per `(pair, tf)` at the train/val year boundary.
+10. **Decoupled Focal Modulator & Directional Magnitude Gating (`v16.9.271`)**:
+    `ForexDualLoss` computes true
+    $p_t = \exp(\log \text{softmax}(\mathbf{z})_{y_i})$
+    outside class weights and label smoothing, weights magnitude regression by
+    directional conviction with $50:1$ suppression of `HOLD` (`direction == 1`)
+    bars, pins training softmax temperature at $T = 1.0$, and provides opt-in
+    parameter-free causal window normalization (`ForexArch.use_revin`).
+11. **Selective Confidence Execution, 3-State R-Multiples & 504-Basket Equity**:
+    Validation gates simulated trades at `evaluation.min_confidence` (0.50),
+    assigns $-0.25R$ friction to `Sideways` horizon expiries, aggregates
+    high-frequency signals into 504 chronological portfolio baskets in
+    `portfolio_drawdown_pct()` to eliminate M1 compounding underflow, reports
+    10-bin Expected Calibration Error (`dir_ece`), and attenuates promotion
+    scores whenever `ProfitFactor < 1.0`.
+12. **DDP Validation Sharding & Cloud Curriculum Persistence**:
+    `validate_one_epoch()` shards Forex validation across DDP ranks and merges
+    scalar sums, 10-bin calibration histograms, and strided return lists via
+    `merge_ddp_accumulators()`, `epoch.py`/`engine.py` step `ReduceLROnPlateau`
+    post-validation, and `variations.py`/`train_forex_curriculum.py` persist
+    `checkpoints/curriculum_state.json` and auto-reconcile completed folds.
 
 ### 4.7 Consolidated SOTA Benchmarks
 

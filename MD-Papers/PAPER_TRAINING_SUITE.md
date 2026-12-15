@@ -2870,6 +2870,14 @@ performance.
   `epoch_signals.py` use scale-aware `parameter_prediction` turbulence
   thresholds, and `target_audit.py` gates the production-ready verdict on
   `status == "completed"`.
+- **DDP Validation Sharding, Post-Validation LR Scheduling & Forex Hardening
+  (2026-12-15)**: `validate_one_epoch()` and `merge_ddp_accumulators()` now
+  shard validation (including Forex) across DDP ranks and reduce scalar totals,
+  10-bin calibration histograms, and strided trade series; `epoch.py` and
+  `engine.py` defer `ReduceLROnPlateau.step()` until after validation;
+  `run_settings/capture.py` merges `model_info.lr_schedule`; and `variations.py`
+  / `train_forex_curriculum.py` persist `checkpoints/curriculum_state.json`
+  and auto-reconcile completed walk-forward folds from `metrics.csv`.
 
 ---
 

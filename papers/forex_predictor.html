@@ -409,10 +409,18 @@ MACD (12,26,9), MACD Signal, ATR (14), Bollinger Band Width (20,2), Session
 Sine, Session Cosine, ATR Percentile, Bar Range Ratio.</li>
 </ul>
 <h3 id="sec-44-performance-metrics">4.4 Performance Metrics</h3>
-<p><strong>Status: not yet measured.</strong> The owner's Forex <code>metrics.csv</code> holds two rows,
-and neither is a valid measurement:</p>
+<p><strong>Status: Fold 1-2 baseline diagnostics recorded; post-fix Fold 3 resume active.</strong>
+During pre-fix Kaggle T4x2 execution, Fold 1 (<code>Epochs 2..8</code>, 2019-2020 -&gt; 2021)
+and Fold 2 (<code>Epochs 9..10</code>, 2019-2021 -&gt; 2022) reached <code>DirAcc = 40.90%</code> and
+<code>WinRate = 38.66%</code> at Epoch 10 prior to directional <code>SELL (0)</code> TP/SL
+rectification, selective confidence gating, and decoupled Focal $p_t$
+remediation. A stale Fold 4 <code>Epoch 11</code> row caused by pre-<code>6d6dfd8</code> fold
+skipping was purged alongside mid-epoch <code>progress.pth</code>, and checkpoints were
+rebuilt from clean Epoch 10 weights to resume Fold 3 (<code>2019..2022 -&gt; val 2023</code>,
+starting at <code>Epoch 11</code>). Post-fix Fold 3+ validation results remain <strong>not yet
+measured</strong>. Note that earlier <code>metrics.csv</code> rows also showed:</p>
 <ul>
-<li><strong>Row 1 (fold 1, epoch 1)</strong> equals the registry <code>sota_targets</code> digit for
+<li><strong>Row 1 (fold 1, epoch 1)</strong> equalled the registry <code>sota_targets</code> digit for
 digit (58.5 / 56 / 1.65 / 1.85 / 2.1 / 12 / 12.5 / 12.5) with
 <code>Quality_Score</code> = 100 − <code>Val_Loss</code> (99.7291). No committed version of the
 validation code writes such a row; since Training Suite v16.9.164 a row
@@ -529,6 +537,33 @@ duplication. The RAM, throughput and iteration savings are not yet
 measured; the figures of earlier revisions are removed. Checkpoint
 resumption enforces curriculum fraction overrides to prevent legacy $100\%$
 fraction resurrected states from diluting early-epoch convergence.</li>
+<li><strong>Directional Triple-Barrier Polarity &amp; 20-Bar Boundary Purging</strong>:
+<code>generate_labels()</code> (<code>mt5_features.py</code>, <code>forex/labels.py</code>) assigns favorable
+excursion minus spread to <code>tp_pips</code> and adverse excursion plus spread to
+<code>sl_pips</code> symmetrically for <code>BUY (2)</code> and <code>SELL (0)</code>. <code>PAIR_SPREADS_PIPS</code>
+uses true <code>pip_size</code> units across commodities and indices (<code>NAS100</code>/<code>DE40</code>),
+<code>_rectify_legacy_parquet_magnitudes()</code> repairs legacy Parquet inversions on
+the fly, and <code>forex_index.py</code> purges the final <code>LABEL_HORIZON_BARS = 20</code>
+bars per <code>(pair, tf)</code> at the train/val year boundary.</li>
+<li><strong>Decoupled Focal Modulator &amp; Directional Magnitude Gating (<code>v16.9.271</code>)</strong>:
+<code>ForexDualLoss</code> computes true $p_t = \exp(\log \text{softmax}(\mathbf{z})_{y_i})$
+outside class weights and label smoothing, weights magnitude regression by
+directional conviction with $50:1$ suppression of <code>HOLD</code> (<code>direction == 1</code>)
+bars, pins training softmax temperature at $T = 1.0$, and provides opt-in
+parameter-free causal window normalization (<code>ForexArch.use_revin</code>).</li>
+<li><strong>Selective Confidence Execution, 3-State R-Multiples &amp; 504-Basket Equity</strong>:
+Validation gates simulated trades at <code>evaluation.min_confidence</code> (0.50),
+assigns $-0.25R$ friction to <code>Sideways</code> horizon expiries, aggregates
+high-frequency signals into 504 chronological portfolio baskets in
+<code>portfolio_drawdown_pct()</code> to eliminate M1 compounding underflow, reports
+10-bin Expected Calibration Error (<code>dir_ece</code>), and attenuates promotion
+scores whenever <code>ProfitFactor &lt; 1.0</code>.</li>
+<li><strong>DDP Validation Sharding &amp; Cloud Curriculum Persistence</strong>:
+<code>validate_one_epoch()</code> shards Forex validation across DDP ranks and merges
+scalar sums, 10-bin calibration histograms, and strided return lists via
+<code>merge_ddp_accumulators()</code>, <code>epoch.py</code>/<code>engine.py</code> step <code>ReduceLROnPlateau</code>
+post-validation, and <code>variations.py</code>/<code>train_forex_curriculum.py</code> persist
+<code>checkpoints/curriculum_state.json</code> and auto-reconcile completed folds.</li>
 </ol>
 <h3 id="sec-47-consolidated-sota-benchmarks">4.7 Consolidated SOTA Benchmarks</h3>
 <p>Not yet measured, for every pair and for the universe mean. The per-pair

@@ -2713,7 +2713,7 @@ real-path manifold dedupe (Section 2.47).</li>
 resolution caps in <code>config.yaml</code>.</li>
 <li><strong>Not implemented</strong>: Mini-SWA with its <code>update_bn</code> rollback guard and
 Metric-Specific SWA (MS-SWA) over the per-metric vaults; the absolute
-patience limit; validation sharding.</li>
+patience limit.</li>
 <li><strong>Needs the owner's GPU</strong>: the FID re-measurement of the four models with
 unverified FID history (Section 2.33).</li>
 <li><strong>Causal LLM Cross-Backend &amp; Low-VRAM Governance (2026-12-02)</strong>:
@@ -2735,6 +2735,14 @@ with <code>KAGGLE_DISABLE_CACHE=true</code>). <code>core_loop.py</code> and
 <code>governor_setup.py</code> / <code>epoch_signals.py</code> use scale-aware
 <code>parameter_prediction</code> turbulence thresholds, and <code>target_audit.py</code>
 gates the production-ready verdict on <code>status == "completed"</code>.</li>
+<li><strong>DDP Validation Sharding, Post-Validation LR Scheduling &amp; Forex Hardening
+(2026-12-15)</strong>: <code>validate_one_epoch()</code> and <code>merge_ddp_accumulators()</code> now
+shard validation (including Forex) across DDP ranks and reduce scalar totals,
+10-bin calibration histograms, and strided trade series; <code>epoch.py</code> and
+<code>engine.py</code> defer <code>ReduceLROnPlateau.step()</code> until after validation;
+<code>run_settings/capture.py</code> merges <code>model_info.lr_schedule</code>; and <code>variations.py</code>
+/ <code>train_forex_curriculum.py</code> persist <code>checkpoints/curriculum_state.json</code>
+and auto-reconcile completed walk-forward folds from <code>metrics.csv</code>.</li>
 </ul>
 </section>
 

@@ -59,6 +59,24 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.271] - 2026-12-15
+
+#### Features & Architecture
+
+* **[FEAT] Forex Predictor, Training Suite & Pathology Whitepaper Sync**
+  (`MD-Papers/PAPER_FOREX_PREDICTOR.md`, `papers/forex_predictor.html`,
+  `MD-Papers/PAPER_TRAINING_SUITE.md`, `papers/training-suite-master.html`,
+  `MD-Papers/PAPER_TRAINING_PATHOLOGY.md`, `papers/training-pathology.html`,
+  `manifest/documents.json`, `canonical_capabilities.json`,
+  `canonical_capabilities.yaml`)
+  * **Mechanism**: Documented Fold 1-2 baseline diagnostics and Fold 3 resume
+    architecture, directional `BUY`/`SELL` TP/SL polarity rectification, 20-bar
+    walk-forward boundary purging, decoupled multi-class Focal $p_t$,
+    non-HOLD magnitude gating, selective `min_confidence` validation with
+    504-basket portfolio drawdown and 10-bin ECE, DDP validation accumulator
+    reduction, post-validation `ReduceLROnPlateau` stepping, and cloud
+    `curriculum_state.json` persistence, with 100% MD/HTML LaTeX parity.
+
 ### [v16.9.236] - 2026-12-10
 
 #### Features & Architecture
