@@ -2743,6 +2743,12 @@ shard validation (including Forex) across DDP ranks and reduce scalar totals,
 <code>run_settings/capture.py</code> merges <code>model_info.lr_schedule</code>; and <code>variations.py</code>
 / <code>train_forex_curriculum.py</code> persist <code>checkpoints/curriculum_state.json</code>
 and auto-reconcile completed walk-forward folds from <code>metrics.csv</code>.</li>
+<li><strong>Micro-Batch <code>BatchNorm</code> Stabilization (<code>epoch.py</code>, 2026-12-15)</strong>:
+<code>_sync_batchnorm_momentum()</code> scales <code>BatchNorm1d</code>/<code>BatchNorm2d</code>/<code>BatchNorm3d</code>
+momentum inversely with <code>accumulation_steps</code> and freezes <code>BatchNorm</code> layers
+in <code>.eval()</code> mode whenever physical <code>batch_size &lt; 64</code> (re-synced on
+<code>relieve_oom()</code>), preventing local 4 GB micro-batches from corrupting running
+statistics.</li>
 </ul>
 </section>
 

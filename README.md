@@ -59,6 +59,19 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.272] - 2026-12-15
+
+#### Features & Architecture
+
+* **[FEAT] UPN v2 `BatchNorm` Micro-Batch Hardening & Whitepaper Sync**
+  (`MD-Papers/PAPER_TRAINING_SUITE.md`, `papers/training-suite-master.html`,
+  `MD-Papers/PAPER_TRAINING_PATHOLOGY.md`, `papers/training-pathology.html`,
+  `manifest/documents.json`)
+  * **Mechanism**: Documented `BatchNorm` micro-batch statistics drift under
+    gradient accumulation, `_sync_batchnorm_momentum()` (`batch_size < 64`
+    `.eval()` freeze + accumulation-scaled momentum), and tightened `upn_v2`
+    `sota_targets.mae` (`0.035`) with 100% MD/HTML LaTeX parity.
+
 ### [v16.9.271] - 2026-12-15
 
 #### Features & Architecture

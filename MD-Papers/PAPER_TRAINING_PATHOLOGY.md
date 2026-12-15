@@ -2142,3 +2142,10 @@ Status: SOTA-Autonomous & High-Fidelity Hardened.
   `pytorch/default` uploads omitted `curriculum_state.json`. Mitigated via
   `merge_ddp_accumulators()`, post-validation plateau stepping, and
   `curriculum_state.json` cloud payload persistence + CSV reconciliation.
+- **`BatchNorm` Micro-Batch Statistics Drift Under Gradient Accumulation
+  (`upn_v2`, `epoch.py`)**: Mixing Kaggle large-batch epochs (`256-1024`) with
+  local 4 GB micro-batches (`16-32`, `accumulation_steps` `32-64`) updated
+  `BatchNorm2d` running mean/variance per micro-batch, spiking `MAE` by
+  `35-45%`. Mitigated by `_sync_batchnorm_momentum()` scaling momentum
+  inversely with `accumulation_steps` and freezing `BatchNorm` in `.eval()`
+  when physical `batch_size < 64` (re-synced on `relieve_oom()`).

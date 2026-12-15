@@ -2878,6 +2878,12 @@ performance.
   `run_settings/capture.py` merges `model_info.lr_schedule`; and `variations.py`
   / `train_forex_curriculum.py` persist `checkpoints/curriculum_state.json`
   and auto-reconcile completed walk-forward folds from `metrics.csv`.
+- **Micro-Batch `BatchNorm` Stabilization (`epoch.py`, 2026-12-15)**:
+  `_sync_batchnorm_momentum()` scales `BatchNorm1d`/`BatchNorm2d`/`BatchNorm3d`
+  momentum inversely with `accumulation_steps` and freezes `BatchNorm` layers
+  in `.eval()` mode whenever physical `batch_size < 64` (re-synced on
+  `relieve_oom()`), preventing local 4 GB micro-batches from corrupting running
+  statistics.
 
 ---
 
