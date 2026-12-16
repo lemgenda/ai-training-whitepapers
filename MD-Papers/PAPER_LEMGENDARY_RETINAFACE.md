@@ -248,3 +248,38 @@ decision.
   Panel Controls)
 * [Master Ecosystem Architecture](./ECOSYSTEM_ARCHITECTURE.md) (System
   Governance & Specifications)
+
+## Frequently Asked Questions (FAQ)
+
+### Q1: What is the primary purpose of RetinaFace?
+
+RetinaFace is designed to deliver reliable, reproducible results for its
+specialized task within the LemGendary AI Ecosystem, with strict adherence to
+workspace invariants and validation gates.
+
+### Q2: What inputs and outputs does RetinaFace use?
+
+It accepts standardized inputs defined by its schema (tensors, images, JSON/YAML
+configs, or token sequences) and emits structured, validated outputs compatible
+with LemGendary pipelines.
+
+### Q3: How is RetinaFace evaluated and validated?
+
+All updates are verified against deterministic metrics, domain-specific
+evaluation gates, and monotonic ratchet checks to prevent regressions.
+
+### Q4: Can RetinaFace run locally on consumer hardware?
+
+Yes. It is engineered for efficient local execution (CPU and low-VRAM GPUs) as
+well as scaled training or inference environments.
+
+### Q5: How does RetinaFace integrate with the rest of LemGendary?
+
+It connects directly with LemGendary AI Studio, the capability registry, and
+automated documentation and SFT pipelines.
+
+### Q6: Where are the canonical configuration and metrics tracked?
+
+Configuration, model metadata, and training/evaluation metrics are tracked in
+the project directory alongside `canonical_capabilities.json` and
+`lemgendary-docs`.

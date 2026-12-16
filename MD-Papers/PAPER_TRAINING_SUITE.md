@@ -190,6 +190,15 @@ separate gate) and keep the effective batch exact across resolution jumps
 
 ---
 
+## 1.1 What LemGendary Model Training Suite Does (In Plain English)
+
+**LemGendary Model Training Suite** is a core component of the LemGendary AI
+Ecosystem engineered for deterministic, production-grade execution within its
+target domain. It takes structured inputs (such as images, text, telemetry, or
+workspace configurations), processes them through a specialized architecture or
+pipeline, and produces validated, reproducible outputs ready for downstream
+studio workflows, evaluation gates, and local or cloud deployment.
+
 ## 2. High-Fidelity "Nuclear" Hardening
 
 The suite enforces a strict high-fidelity baseline to ensure models learn

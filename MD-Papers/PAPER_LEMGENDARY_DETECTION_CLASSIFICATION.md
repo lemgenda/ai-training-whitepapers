@@ -44,6 +44,15 @@ target benchmark matrices across `LemGendizedYoloV8n` and
 
 ---
 
+## 1.1 What Real-Time Detection Does (In Plain English)
+
+**Real-Time Detection** is a core component of the LemGendary AI Ecosystem
+engineered for deterministic, production-grade execution within its target
+domain. It takes structured inputs (such as images, text, telemetry, or
+workspace configurations), processes them through a specialized architecture or
+pipeline, and produces validated, reproducible outputs ready for downstream
+studio workflows, evaluation gates, and local or cloud deployment.
+
 ## 2. Visual Taxonomy: Detection & Classification Manifolds
 
 * **Object Detection Manifold (`LemGendizedYoloV8n`)**: Multi-class bounding box
@@ -161,3 +170,38 @@ inference latency on consumer-grade hardware.
 Category 09 provides robust perceptual localization and automated content
 filtering across the ecosystem. Pre-defined training architectures ensure rapid
 verification and deployment as upcoming training workflows complete.
+
+## Frequently Asked Questions (FAQ)
+
+### Q1: What is the primary purpose of Real-Time Detection?
+
+Real-Time Detection is designed to deliver reliable, reproducible results for
+its specialized task within the LemGendary AI Ecosystem, with strict adherence
+to workspace invariants and validation gates.
+
+### Q2: What inputs and outputs does Real-Time Detection use?
+
+It accepts standardized inputs defined by its schema (tensors, images, JSON/YAML
+configs, or token sequences) and emits structured, validated outputs compatible
+with LemGendary pipelines.
+
+### Q3: How is Real-Time Detection evaluated and validated?
+
+All updates are verified against deterministic metrics, domain-specific
+evaluation gates, and monotonic ratchet checks to prevent regressions.
+
+### Q4: Can Real-Time Detection run locally on consumer hardware?
+
+Yes. It is engineered for efficient local execution (CPU and low-VRAM GPUs) as
+well as scaled training or inference environments.
+
+### Q5: How does Real-Time Detection integrate with the rest of LemGendary?
+
+It connects directly with LemGendary AI Studio, the capability registry, and
+automated documentation and SFT pipelines.
+
+### Q6: Where are the canonical configuration and metrics tracked?
+
+Configuration, model metadata, and training/evaluation metrics are tracked in
+the project directory alongside `canonical_capabilities.json` and
+`lemgendary-docs`.

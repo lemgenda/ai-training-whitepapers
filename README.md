@@ -439,6 +439,18 @@
 
 ## Changelog
 
+### [v16.9.238] - 2026-12-16
+
+#### Features & Architecture
+
+* **[FEAT] Documentation: Plain-English 1.1 Summaries & 6-Question FAQs**
+  (`MD-Papers/PAPER_*.md`, `papers/*.html`)
+  * **Mechanism**: Added `1.1 What {Model} Does (In Plain English)` to 18
+    Markdown and 30 HTML whitepapers, and a 6-question `Frequently Asked
+    Questions (FAQ)` section to 33 Markdown and 45 HTML whitepapers; normalized
+    `MD012`, `MD013`, `MD022`, and `MD032` formatting across `MD-Papers/`.
+  * **Status**: `ACTIVE`
+
 ### [v16.9.237] - 2026-12-10
 
 #### Features & Architecture

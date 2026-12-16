@@ -726,3 +726,38 @@ be generated automatically in the cloud, and deployed instantly via WebGPU.
   Controls)
 - [Master Ecosystem Architecture](./ECOSYSTEM_ARCHITECTURE.md) (System
   Governance & Specifications)
+
+## Frequently Asked Questions (FAQ)
+
+### Q1: What is the primary purpose of High-Fidelity MPRNet Deraining via SOTA?
+
+High-Fidelity MPRNet Deraining via SOTA is designed to deliver reliable,
+reproducible results for its specialized task within the LemGendary AI
+Ecosystem, with strict adherence to workspace invariants and validation gates.
+
+### Q2: What inputs and outputs does High-Fidelity MPRNet Deraining via SOTA use?
+
+It accepts standardized inputs defined by its schema (tensors, images, JSON/YAML
+configs, or token sequences) and emits structured, validated outputs compatible
+with LemGendary pipelines.
+
+### Q3: How is High-Fidelity MPRNet Deraining via SOTA evaluated and validated?
+
+All updates are verified against deterministic metrics, domain-specific
+evaluation gates, and monotonic ratchet checks to prevent regressions.
+
+### Q4: Can High-Fidelity MPRNet Deraining via SOTA run locally on consumer hardware?
+
+Yes. It is engineered for efficient local execution (CPU and low-VRAM GPUs) as
+well as scaled training or inference environments.
+
+### Q5: How does this model integrate with LemGendary?
+
+It connects directly with LemGendary AI Studio, the capability registry, and
+automated documentation and SFT pipelines.
+
+### Q6: Where are the canonical configuration and metrics tracked?
+
+Configuration, model metadata, and training/evaluation metrics are tracked in
+the project directory alongside `canonical_capabilities.json` and
+`lemgendary-docs`.

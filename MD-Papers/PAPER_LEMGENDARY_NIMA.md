@@ -158,6 +158,15 @@ standard for real-time edge and browser-based image quality evaluation.
 
 ---
 
+## 1.1 What High-Fidelity NIMA Assessment via Does (In Plain English)
+
+**High-Fidelity NIMA Assessment via** is a core component of the LemGendary AI
+Ecosystem engineered for deterministic, production-grade execution within its
+target domain. It takes structured inputs (such as images, text, telemetry, or
+workspace configurations), processes them through a specialized architecture or
+pipeline, and produces validated, reproducible outputs ready for downstream
+studio workflows, evaluation gates, and local or cloud deployment.
+
 ## 2. Visual Taxonomy: The LemGendary Universal Quality Subset
 
 The primary innovation of this training cycle was the abandonment of raw,
@@ -1512,3 +1521,38 @@ Under the v16.8.0 SSOT container architecture, NIMA manifolds
 - **Multi-Architecture Streaming**: Powers zero-copy streaming across all NIMA
   variants (Swin-v2-T, EfficientNetV2-S, MobileNetV3-Small) with deterministic
   cross-worker shuffling and zero NTFS metadata lookup overhead.
+
+## Frequently Asked Questions (FAQ)
+
+### Q1: What is the primary purpose of High-Fidelity NIMA Assessment via?
+
+High-Fidelity NIMA Assessment via is designed to deliver reliable, reproducible
+results for its specialized task within the LemGendary AI Ecosystem, with strict
+adherence to workspace invariants and validation gates.
+
+### Q2: What inputs and outputs does High-Fidelity NIMA Assessment via use?
+
+It accepts standardized inputs defined by its schema (tensors, images, JSON/YAML
+configs, or token sequences) and emits structured, validated outputs compatible
+with LemGendary pipelines.
+
+### Q3: How is High-Fidelity NIMA Assessment via evaluated and validated?
+
+All updates are verified against deterministic metrics, domain-specific
+evaluation gates, and monotonic ratchet checks to prevent regressions.
+
+### Q4: Can High-Fidelity NIMA Assessment via run locally on consumer hardware?
+
+Yes. It is engineered for efficient local execution (CPU and low-VRAM GPUs) as
+well as scaled training or inference environments.
+
+### Q5: How does this model integrate with LemGendary?
+
+It connects directly with LemGendary AI Studio, the capability registry, and
+automated documentation and SFT pipelines.
+
+### Q6: Where are the canonical configuration and metrics tracked?
+
+Configuration, model metadata, and training/evaluation metrics are tracked in
+the project directory alongside `canonical_capabilities.json` and
+`lemgendary-docs`.

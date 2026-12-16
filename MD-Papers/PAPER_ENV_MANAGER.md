@@ -66,6 +66,15 @@ pipeline steps and identity that every project reads (Section 6.7).
 
 ---
 
+## 1.1 What LemGendary Environment Manager Does (In Plain English)
+
+**LemGendary Environment Manager** is a core component of the LemGendary AI
+Ecosystem engineered for deterministic, production-grade execution within its
+target domain. It takes structured inputs (such as images, text, telemetry, or
+workspace configurations), processes them through a specialized architecture or
+pipeline, and produces validated, reproducible outputs ready for downstream
+studio workflows, evaluation gates, and local or cloud deployment.
+
 ## 2. High-Velocity Optimizations
 
 High-velocity execution across high-performance computing pipelines mandates

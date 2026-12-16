@@ -32,6 +32,15 @@ fidelity, peak signal-to-noise ratio (PSNR), and structural similarity (SSIM).
 
 ---
 
+## 1.1 What Dedicated Image Restoration Suite Does (In Plain English)
+
+**Dedicated Image Restoration Suite** is a core component of the LemGendary AI
+Ecosystem engineered for deterministic, production-grade execution within its
+target domain. It takes structured inputs (such as images, text, telemetry, or
+workspace configurations), processes them through a specialized architecture or
+pipeline, and produces validated, reproducible outputs ready for downstream
+studio workflows, evaluation gates, and local or cloud deployment.
+
 ## 2. Physical Optical Degradation Taxonomy
 
 The suite targets five distinct optical phenomena:
@@ -109,3 +118,38 @@ WebGPU shader pipelines for low-latency inference on consumer hardware.
 
 The Dedicated Image Restoration Suite provides high-fidelity, single-task image
 recovery across classical optical distortions.
+
+## Frequently Asked Questions (FAQ)
+
+### Q1: What is the primary purpose of Dedicated Image Restoration Suite?
+
+Dedicated Image Restoration Suite is designed to deliver reliable, reproducible
+results for its specialized task within the LemGendary AI Ecosystem, with strict
+adherence to workspace invariants and validation gates.
+
+### Q2: What inputs and outputs does Dedicated Image Restoration Suite use?
+
+It accepts standardized inputs defined by its schema (tensors, images, JSON/YAML
+configs, or token sequences) and emits structured, validated outputs compatible
+with LemGendary pipelines.
+
+### Q3: How is Dedicated Image Restoration Suite evaluated and validated?
+
+All updates are verified against deterministic metrics, domain-specific
+evaluation gates, and monotonic ratchet checks to prevent regressions.
+
+### Q4: Can Dedicated Image Restoration Suite run locally on consumer hardware?
+
+Yes. It is engineered for efficient local execution (CPU and low-VRAM GPUs) as
+well as scaled training or inference environments.
+
+### Q5: How does Dedicated Image Restoration Suite integrate with the rest of LemGendary?
+
+It connects directly with LemGendary AI Studio, the capability registry, and
+automated documentation and SFT pipelines.
+
+### Q6: Where are the canonical configuration and metrics tracked?
+
+Configuration, model metadata, and training/evaluation metrics are tracked in
+the project directory alongside `canonical_capabilities.json` and
+`lemgendary-docs`.

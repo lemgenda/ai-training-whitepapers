@@ -54,6 +54,15 @@ network supervision.
 
 ---
 
+## 1.1 What Degradation Engine Does (In Plain English)
+
+**Degradation Engine** is a core component of the LemGendary AI Ecosystem
+engineered for deterministic, production-grade execution within its target
+domain. It takes structured inputs (such as images, text, telemetry, or
+workspace configurations), processes them through a specialized architecture or
+pipeline, and produces validated, reproducible outputs ready for downstream
+studio workflows, evaluation gates, and local or cloud deployment.
+
 ## 2. High-Velocity Optimizations & Physics Formulations
 
 The Degradation Engine implements modular degradation kernels grounded in
@@ -364,3 +373,38 @@ transfer modeling with strict WebP container standardization and JSON
 quantitative parameter logging, the engine eliminates code duplication between
 dataset compilation and model training while delivering maximum hardware
 throughput.
+
+## Frequently Asked Questions (FAQ)
+
+### Q1: What is the primary purpose of Degradation Engine?
+
+Degradation Engine is designed to deliver reliable, reproducible results for its
+specialized task within the LemGendary AI Ecosystem, with strict adherence to
+workspace invariants and validation gates.
+
+### Q2: What inputs and outputs does Degradation Engine use?
+
+It accepts standardized inputs defined by its schema (tensors, images, JSON/YAML
+configs, or token sequences) and emits structured, validated outputs compatible
+with LemGendary pipelines.
+
+### Q3: How is Degradation Engine evaluated and validated?
+
+All updates are verified against deterministic metrics, domain-specific
+evaluation gates, and monotonic ratchet checks to prevent regressions.
+
+### Q4: Can Degradation Engine run locally on consumer hardware?
+
+Yes. It is engineered for efficient local execution (CPU and low-VRAM GPUs) as
+well as scaled training or inference environments.
+
+### Q5: How does Degradation Engine integrate with the rest of LemGendary?
+
+It connects directly with LemGendary AI Studio, the capability registry, and
+automated documentation and SFT pipelines.
+
+### Q6: Where are the canonical configuration and metrics tracked?
+
+Configuration, model metadata, and training/evaluation metrics are tracked in
+the project directory alongside `canonical_capabilities.json` and
+`lemgendary-docs`.

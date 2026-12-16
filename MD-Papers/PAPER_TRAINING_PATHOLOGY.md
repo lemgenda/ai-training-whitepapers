@@ -202,6 +202,15 @@ marked as such.
 
 ---
 
+## 1.1 What Nuclear Stability Does (In Plain English)
+
+**Nuclear Stability** is a core component of the LemGendary AI Ecosystem
+engineered for deterministic, production-grade execution within its target
+domain. It takes structured inputs (such as images, text, telemetry, or
+workspace configurations), processes them through a specialized architecture or
+pipeline, and produces validated, reproducible outputs ready for downstream
+studio workflows, evaluation gates, and local or cloud deployment.
+
 ## 2. The Diagnostic Master Table
 
 A front-line framework for recognizing and remediating training failures in the
@@ -2149,3 +2158,38 @@ Status: SOTA-Autonomous & High-Fidelity Hardened.
   `35-45%`. Mitigated by `_sync_batchnorm_momentum()` scaling momentum
   inversely with `accumulation_steps` and freezing `BatchNorm` in `.eval()`
   when physical `batch_size < 64` (re-synced on `relieve_oom()`).
+
+## Frequently Asked Questions (FAQ)
+
+### Q1: What is the primary purpose of Nuclear Stability?
+
+Nuclear Stability is designed to deliver reliable, reproducible results for its
+specialized task within the LemGendary AI Ecosystem, with strict adherence to
+workspace invariants and validation gates.
+
+### Q2: What inputs and outputs does Nuclear Stability use?
+
+It accepts standardized inputs defined by its schema (tensors, images, JSON/YAML
+configs, or token sequences) and emits structured, validated outputs compatible
+with LemGendary pipelines.
+
+### Q3: How is Nuclear Stability evaluated and validated?
+
+All updates are verified against deterministic metrics, domain-specific
+evaluation gates, and monotonic ratchet checks to prevent regressions.
+
+### Q4: Can Nuclear Stability run locally on consumer hardware?
+
+Yes. It is engineered for efficient local execution (CPU and low-VRAM GPUs) as
+well as scaled training or inference environments.
+
+### Q5: How does Nuclear Stability integrate with the rest of LemGendary?
+
+It connects directly with LemGendary AI Studio, the capability registry, and
+automated documentation and SFT pipelines.
+
+### Q6: Where are the canonical configuration and metrics tracked?
+
+Configuration, model metadata, and training/evaluation metrics are tracked in
+the project directory alongside `canonical_capabilities.json` and
+`lemgendary-docs`.

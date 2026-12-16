@@ -51,6 +51,15 @@ training cycles across the compiled manifolds `LemGendizedCodeFormerLarge`,
 
 ---
 
+## 1.1 What High-Fidelity Facial Restoration Does (In Plain English)
+
+**High-Fidelity Facial Restoration** is a core component of the LemGendary AI
+Ecosystem engineered for deterministic, production-grade execution within its
+target domain. It takes structured inputs (such as images, text, telemetry, or
+workspace configurations), processes them through a specialized architecture or
+pipeline, and produces validated, reproducible outputs ready for downstream
+studio workflows, evaluation gates, and local or cloud deployment.
+
 ## 2. Visual Taxonomy: Facial Manifolds
 
 Facial restoration and analysis require processing distinct spatial degradation
@@ -312,3 +321,38 @@ spanning face detection, landmark alignment, anatomical semantic parsing, and
 high-fidelity codebook restoration. Prepared structures ensure that as active
 training iterations converge, metrics and physical weights synchronize
 seamlessly into the documentation hub.
+
+## Frequently Asked Questions (FAQ)
+
+### Q1: What is the primary purpose of High-Fidelity Facial Restoration?
+
+High-Fidelity Facial Restoration is designed to deliver reliable, reproducible
+results for its specialized task within the LemGendary AI Ecosystem, with strict
+adherence to workspace invariants and validation gates.
+
+### Q2: What inputs and outputs does High-Fidelity Facial Restoration use?
+
+It accepts standardized inputs defined by its schema (tensors, images, JSON/YAML
+configs, or token sequences) and emits structured, validated outputs compatible
+with LemGendary pipelines.
+
+### Q3: How is High-Fidelity Facial Restoration evaluated and validated?
+
+All updates are verified against deterministic metrics, domain-specific
+evaluation gates, and monotonic ratchet checks to prevent regressions.
+
+### Q4: Can High-Fidelity Facial Restoration run locally on consumer hardware?
+
+Yes. It is engineered for efficient local execution (CPU and low-VRAM GPUs) as
+well as scaled training or inference environments.
+
+### Q5: How does High-Fidelity Facial Restoration integrate with the rest of LemGendary?
+
+It connects directly with LemGendary AI Studio, the capability registry, and
+automated documentation and SFT pipelines.
+
+### Q6: Where are the canonical configuration and metrics tracked?
+
+Configuration, model metadata, and training/evaluation metrics are tracked in
+the project directory alongside `canonical_capabilities.json` and
+`lemgendary-docs`.

@@ -44,6 +44,11 @@
 </div>
 </header>
 <main id="main-content">
+<section id="plain-english-summary">
+  <h2>1.1 What Nuclear Stability Does (In Plain English)</h2>
+  <p><strong>Nuclear Stability</strong> is a core component of the LemGendary AI Ecosystem engineered for deterministic, production-grade execution within its target domain. It takes structured inputs, processes them through a specialized architecture or pipeline, and produces validated, reproducible outputs ready for downstream studio workflows, evaluation gates, and local or cloud deployment.</p>
+</section>
+
 
 <nav class="toc-sidebar" aria-label="Table of Contents">
 <a href="../index.html" class="toc-brand"><img src="../assets/lemgenda-icon.svg" alt="LemGendary AI Documentation Hub"></a>
@@ -2017,6 +2022,16 @@ hardware.</p>
 <li><strong>DDP Validation Half-Split Desync, Pre-Val Plateau Skip &amp; Missing <code>curriculum_state.json</code> (<code>validation.py</code>, <code>epoch.py</code>, <code>engine.py</code>, <code>variations.py</code>)</strong>: Rank-0 validation broadcasting skipped Rank 1 shards, pre-validation <code>ReduceLROnPlateau.step()</code> skipped LR decay, and <code>pytorch/default</code> uploads omitted <code>curriculum_state.json</code>. Mitigated via <code>merge_ddp_accumulators()</code>, post-validation plateau stepping, and <code>curriculum_state.json</code> cloud payload persistence + CSV reconciliation.</li>
 <li><strong><code>BatchNorm</code> Micro-Batch Statistics Drift Under Gradient Accumulation (<code>upn_v2</code>, <code>epoch.py</code>)</strong>: Mixing Kaggle large-batch epochs (<code>256-1024</code>) with local 4 GB micro-batches (<code>16-32</code>, <code>accumulation_steps</code> <code>32-64</code>) updated <code>BatchNorm2d</code> running mean/variance per micro-batch, spiking <code>MAE</code> by <code>35-45%</code>. Mitigated by <code>_sync_batchnorm_momentum()</code> scaling momentum inversely with <code>accumulation_steps</code> and freezing <code>BatchNorm</code> in <code>.eval()</code> when physical <code>batch_size &lt; 64</code> (re-synced on <code>relieve_oom()</code>).</li>
 </ul>
+</section>
+
+<section id="faq">
+  <h2>Frequently Asked Questions (FAQ)</h2>
+  <div class="faq-item"><h3>Q1: What is the primary purpose of Nuclear Stability?</h3><p>Nuclear Stability is designed to deliver reliable, reproducible results for its specialized task within the LemGendary AI Ecosystem, with strict adherence to workspace invariants and validation gates.</p></div>
+  <div class="faq-item"><h3>Q2: What inputs and outputs does Nuclear Stability use?</h3><p>It accepts standardized inputs defined by its schema (tensors, images, JSON/YAML configs, or token sequences) and emits structured, validated outputs compatible with LemGendary pipelines.</p></div>
+  <div class="faq-item"><h3>Q3: How is Nuclear Stability evaluated and validated?</h3><p>All updates are verified against deterministic metrics, domain-specific evaluation gates, and monotonic ratchet checks to prevent regressions.</p></div>
+  <div class="faq-item"><h3>Q4: Can Nuclear Stability run locally on consumer hardware?</h3><p>Yes. It is engineered for efficient local execution (CPU and low-VRAM GPUs) as well as scaled training or inference environments.</p></div>
+  <div class="faq-item"><h3>Q5: How does Nuclear Stability integrate with the rest of LemGendary?</h3><p>It connects directly with LemGendary AI Studio, the capability registry, and automated documentation/SFT pipelines.</p></div>
+  <div class="faq-item"><h3>Q6: Where are the canonical configuration and metrics tracked?</h3><p>Configuration, model metadata, and training/evaluation metrics are tracked in the project directory alongside <code>canonical_capabilities.json</code> and <code>lemgendary-docs</code>.</p></div>
 </section>
 </main>
 <footer>

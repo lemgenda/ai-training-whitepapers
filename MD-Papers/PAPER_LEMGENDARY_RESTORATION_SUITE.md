@@ -51,6 +51,15 @@ manifolds `LemGendizedFilmRestorerLarge`, `LemGendizedUltraZoomLarge`,
 
 ---
 
+## 1.1 What Advanced Film Restoration Does (In Plain English)
+
+**Advanced Film Restoration** is a core component of the LemGendary AI Ecosystem
+engineered for deterministic, production-grade execution within its target
+domain. It takes structured inputs (such as images, text, telemetry, or
+workspace configurations), processes them through a specialized architecture or
+pipeline, and produces validated, reproducible outputs ready for downstream
+studio workflows, evaluation gates, and local or cloud deployment.
+
 ## 2. Visual Taxonomy: Restoration Manifolds
 
 Restoration tasks process specialized degradation domains:
@@ -262,3 +271,38 @@ The Advanced Restoration Suite delivers an industrial-grade framework for
 multi-modal image reconstruction. By pre-specifying architectural interfaces and
 target manifolds, ongoing training jobs integrate seamlessly into the production
 registry.
+
+## Frequently Asked Questions (FAQ)
+
+### Q1: What is the primary purpose of Advanced Film Restoration?
+
+Advanced Film Restoration is designed to deliver reliable, reproducible results
+for its specialized task within the LemGendary AI Ecosystem, with strict
+adherence to workspace invariants and validation gates.
+
+### Q2: What inputs and outputs does Advanced Film Restoration use?
+
+It accepts standardized inputs defined by its schema (tensors, images, JSON/YAML
+configs, or token sequences) and emits structured, validated outputs compatible
+with LemGendary pipelines.
+
+### Q3: How is Advanced Film Restoration evaluated and validated?
+
+All updates are verified against deterministic metrics, domain-specific
+evaluation gates, and monotonic ratchet checks to prevent regressions.
+
+### Q4: Can Advanced Film Restoration run locally on consumer hardware?
+
+Yes. It is engineered for efficient local execution (CPU and low-VRAM GPUs) as
+well as scaled training or inference environments.
+
+### Q5: How does Advanced Film Restoration integrate with the rest of LemGendary?
+
+It connects directly with LemGendary AI Studio, the capability registry, and
+automated documentation and SFT pipelines.
+
+### Q6: Where are the canonical configuration and metrics tracked?
+
+Configuration, model metadata, and training/evaluation metrics are tracked in
+the project directory alongside `canonical_capabilities.json` and
+`lemgendary-docs`.

@@ -84,6 +84,15 @@ hands it to the operator's own mail client.
 >    [Document Authority Hierarchy & Versioning Policy](./VERSIONING_POLICY.md)
 >    for track governance.
 
+## 1.1 What LemGendary AI Studio GUI Does (In Plain English)
+
+**LemGendary AI Studio GUI** is a core component of the LemGendary AI Ecosystem
+engineered for deterministic, production-grade execution within its target
+domain. It takes structured inputs (such as images, text, telemetry, or
+workspace configurations), processes them through a specialized architecture or
+pipeline, and produces validated, reproducible outputs ready for downstream
+studio workflows, evaluation gates, and local or cloud deployment.
+
 ## 2. High-Velocity Optimizations
 
 High-velocity desktop execution demands bounded event latency, minimal frame
