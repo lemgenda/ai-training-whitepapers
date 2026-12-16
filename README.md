@@ -59,6 +59,19 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.273] - 2026-12-16
+
+#### Features & Architecture
+
+* **[FEAT] LLM RAG Grounding, Domain Gate & Generic SFT Distillation**
+  (`MD-Papers/PAPER_LEMGENDARY_LLM.md`,
+  `MD-Papers/PAPER_DATASET_COMPILER.md`, `canonical_capabilities.json`,
+  `canonical_capabilities.yaml`, `manifest/documents.json`)
+  * **Mechanism**: Documented `rag_utils.py` indexing of
+    `canonical_capabilities.json` and `LemGendaryModels/*/README.md`,
+    `eval_domain_gate.py` domain-accuracy gating, `distill_sft_dataset.py`
+    teacher distillation, and `BaseLLMCompiler._load_distilled_sft_records()`.
+
 ### [v16.9.272] - 2026-12-15
 
 #### Features & Architecture

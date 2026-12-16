@@ -2000,6 +2000,13 @@ A: Run <code>python scripts/generate_chatml_dataset.py</code> (or compile <code>
 <p><strong>Q: How do I push a compiled dataset to Kaggle Datasets for cloud training?</strong><br>
 A: Click <strong>Push to Kaggle</strong> on the compiled manifold in <strong>Dataset Compiler</strong> (or run <code>lem-data push --dataset &lt;name&gt;</code>). It generates <code>dataset-metadata.json</code> and uploads the sharded archives to your Kaggle Datasets namespace.</p>
 </section>
+<section id="sec-distilled-sft">
+<h2>Generic Distilled SFT Ingestion (v16.9.133)</h2>
+<ul>
+<li><strong><code>BaseLLMCompiler._load_distilled_sft_records()</code></strong>: Extends <code>BaseLLMCompiler._generate_records()</code> in <code>tools/llm_helper/base_compiler.py</code> so any LLM manifold in <code>unified_data.yaml</code> can ingest distilled ChatML JSONL files via <code>llm_pipeline.distilled_sft_paths</code> or <code>llm_pipeline.include_distilled_sft: true</code> (and <code>ai_helper_lemgend</code> automatically ingests <code>lemgendary-ai-helper/distilled_sft.jsonl</code>).</li>
+<li><strong>Deterministic Schema Normalization</strong>: Assigns <code>id</code> and <code>category</code> defaults before <code>_curate_records()</code> and <code>decontaminate_splits()</code>.</li>
+</ul>
+</section>
 </main>
 <footer>
 <p>LemGendary AI Documentation Hub. Source: <code>MD-Papers/PAPER_DATASET_COMPILER.md</code>.</p>

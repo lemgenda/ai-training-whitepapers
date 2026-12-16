@@ -2303,3 +2303,14 @@ MinHash+LSH, and outputs `_train.jsonl`, `_val.jsonl`, and paired DPO splits.
 A: Click **Push to Kaggle** on the compiled manifold in **Dataset Compiler** (or
 run `lem-data push --dataset <name>`). It generates `dataset-metadata.json` and
 uploads the sharded archives to your Kaggle Datasets namespace.
+
+## Generic Distilled SFT Ingestion (v16.9.133)
+
+- **`BaseLLMCompiler._load_distilled_sft_records()`**: Extends
+  `BaseLLMCompiler._generate_records()` in `tools/llm_helper/base_compiler.py`
+  so any LLM manifold in `unified_data.yaml` can ingest distilled ChatML JSONL
+  files via `llm_pipeline.distilled_sft_paths` or
+  `llm_pipeline.include_distilled_sft: true` (and `ai_helper_lemgend`
+  automatically ingests `lemgendary-ai-helper/distilled_sft.jsonl`).
+- **Deterministic Schema Normalization**: Assigns `id` and `category` defaults
+  before `_curate_records()` and `decontaminate_splits()`.

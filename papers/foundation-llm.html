@@ -331,6 +331,15 @@ capabilities while adhering strictly to hardware memory bounds.</p>
 </section>
 
 
+<section id="sec-9-rag-distillation">
+<h2>9. RAG Grounding, Domain Gate &amp; Teacher Distillation (v16.9.273)</h2>
+<ul>
+<li><strong>Workspace RAG Grounding (<code>lemgendary-ai-helper/rag_utils.py</code>)</strong>: <code>load_doc_chunks()</code> indexes <code>lemgendary-docs/canonical_capabilities.json</code> and <code>LemGendaryModels/*/README.md</code> alongside <code>lemgendary-docs/MD-Papers/*.md</code>.</li>
+<li><strong>Domain-Accuracy Evaluation Gate (<code>eval_domain_gate.py</code>)</strong>: Evaluates <code>onnxruntime_genai</code> bundles on representative workspace prompts, checking for 4-gram repetition loops, <code>ast.parse()</code> Python syntax validity, and architectural keyword accuracy.</li>
+<li><strong>Teacher Distillation (<code>distill_sft_dataset.py</code>)</strong>: Generates grounded, syntax-checked ChatML SFT records (<code>distilled_sft.jsonl</code>) from <code>ai_helper_lemgend</code> (1.5B) + workspace RAG for <code>BaseLLMCompiler</code> ingestion.</li>
+</ul>
+</section>
+
 </main>
 <footer>
 <p>LemGendary AI Documentation Hub. Source: <code>MD-Papers/PAPER_LEMGENDARY_LLM.md</code>.</p>

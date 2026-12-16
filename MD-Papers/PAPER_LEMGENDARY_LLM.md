@@ -301,3 +301,16 @@ without maintaining separate model codebases, `GenericCausalLLM` and
 
 Sparse MoE decoders deliver unprecedented reasoning and language generation
 capabilities while adhering strictly to hardware memory bounds.
+
+## RAG Grounding, Domain Gate & Teacher Distillation (v16.9.273)
+
+* **Workspace RAG Grounding (`lemgendary-ai-helper/rag_utils.py`)**:
+  `load_doc_chunks()` indexes `lemgendary-docs/canonical_capabilities.json` and
+  `LemGendaryModels/*/README.md` alongside `lemgendary-docs/MD-Papers/*.md`.
+* **Domain-Accuracy Evaluation Gate (`eval_domain_gate.py`)**: Evaluates
+  `onnxruntime_genai` bundles on representative workspace prompts, checking
+  for 4-gram repetition loops, `ast.parse()` Python syntax validity, and
+  architectural keyword accuracy.
+* **Teacher Distillation (`distill_sft_dataset.py`)**: Generates grounded,
+  syntax-checked ChatML SFT records (`distilled_sft.jsonl`) from
+  `ai_helper_lemgend` (1.5B) + workspace RAG for `BaseLLMCompiler` ingestion.
