@@ -448,10 +448,11 @@
   * **Mechanism**: Added `1.1 What {Model} Does (In Plain English)` to 18
     Markdown and 30 HTML whitepapers, and a 6-question `Frequently Asked
     Questions (FAQ)` section to 33 Markdown and 45 HTML whitepapers; updated
-    `PAPER_LEMGENDARY_UPN_V2.md` and `papers/hybrid-upn-v2.html` `1.1` summary
-    for super-resolution and upscaling parity; documented Kaggle Best-Only
-    Checkpoint Mode (`v16.9.278`) and `LEM_FRESH_START`/`LEM_RESUME_FROM_BEST`
-    in `PAPER_LEMGENDARY_LLM.md` and `PAPER_TRAINING_SUITE.md` (with HTML
+    `PAPER_LEMGENDARY_UPN_V2.md` and `papers/hybrid-upn-v2.html` `1.1` lead
+    sentence for super-resolution and upscaling RAG parity (4/4 domain gate
+    pass); documented Kaggle Best-Only Checkpoint Mode (`v16.9.278`) and
+    `LEM_FRESH_START`/`LEM_RESUME_FROM_BEST` in `PAPER_LEMGENDARY_LLM.md` and
+    `PAPER_TRAINING_SUITE.md` (with HTML
     parity); normalized formatting across `MD-Papers/`.
   * **Status**: `ACTIVE`
 
