@@ -182,6 +182,11 @@ evaluation run sets a new historical best in any SOTA target metric:</p>
 linearly blended via the Pareto Model Soup (<code>create_pareto_model_soup</code> in
 <code>training/export/soup.py</code>) without retraining to generate an ensembled final
 adapter weights binary.</p>
+<p>On Kaggle (<code>on_kaggle()</code>), <code>CheckpointLifecycleManager</code> automatically enables
+<strong>Kaggle Best-Only Mode</strong> (<code>v16.9.278</code>): it skips <code>progress.pth</code>, <code>latest.pth</code>,
+and <code>vault_*.pth</code> writes and persists only <code>best.pth</code>, cutting per-epoch LLM
+checkpoint footprint and upload volume from ~15 GB down to ~3 GB to prevent
+<code>/kaggle/working</code> disk exhaustion.</p>
 
 <h3>6.5 Three-Way Partitioning &amp; Held-Out Test Evaluation</h3>
 <p>To guarantee generalization without data contamination, instruction manifolds

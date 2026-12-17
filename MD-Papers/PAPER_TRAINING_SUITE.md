@@ -432,6 +432,13 @@ executes this contract and emits structured machine-readable reports.
   directories. All models, whether training locally or on Kaggle, directly sync
   `_latest`, `_best`, `_progress`, and `_vault_` checkpoints exclusively to
   their respective `LemGendaryModels/<model_name>/checkpoints` vault.
+- **Kaggle Best-Only Mode & Recovery Guards (v16.9.278)**: On Kaggle
+  (`on_kaggle()`), `CheckpointLifecycleManager` skips `progress.pth`,
+  `latest.pth`, and `vault_*.pth`, persisting only `best.pth` (~3 GB vs ~15 GB
+  per epoch for LLMs). `training/checkpoint/recovery.py` also honors
+  `LEM_FRESH_START=1` (skip all checkpoint discovery) and
+  `LEM_RESUME_FROM_BEST=1` (resume strictly from `best.pth`, ignoring
+  `progress.pth` and `latest.pth`).
 - **Distributed Rank Cadence Synchronization**: Under multi-GPU DDP training,
   all ranks synchronously update their local `last_progress_save_time` inside
   `save_progress_now` before delegating physical atomic disk operations to

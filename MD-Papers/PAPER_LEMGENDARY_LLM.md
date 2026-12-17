@@ -170,6 +170,12 @@ linearly blended via the Pareto Model Soup (`create_pareto_model_soup` in
 `training/export/soup.py`) without retraining to generate an ensembled final
 adapter weights binary.
 
+On Kaggle (`on_kaggle()`), `CheckpointLifecycleManager` automatically enables
+**Kaggle Best-Only Mode** (`v16.9.278`): it skips `progress.pth`, `latest.pth`,
+and `vault_*.pth` writes and persists only `best.pth`, cutting per-epoch LLM
+checkpoint footprint and upload volume from ~15 GB down to ~3 GB to prevent
+`/kaggle/working` disk exhaustion.
+
 ### 6.5 Three-Way Partitioning & Held-Out Test Evaluation
 
 To guarantee generalization without data contamination, instruction manifolds
