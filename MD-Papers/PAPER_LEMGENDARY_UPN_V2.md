@@ -40,8 +40,9 @@ inside edge inference runtimes.
 Imagine having a single universal digital darkroom knob. Traditionally, if an
 image has both motion blur, sensor grain, and low lighting, you have to run
 three separate AI models that slow down your computer and make the photo look
-artificial. **UPN v2 (Universal Parameterized Network) is an all-in-one
-restoration engine**:
+artificial. **UPN v2 (Universal Parameterized Network) is an all-in-one image
+restoration, super-resolution, and upscaling engine** built for fast edge
+inference:
 
 * **Continuous Slider Control:** You can steer the restoration using continuous
   parameters—adjusting noise removal, deblurring intensity, and illumination
