@@ -452,8 +452,11 @@
     sentence for super-resolution and upscaling RAG parity (4/4 domain gate
     pass); documented Kaggle Best-Only Checkpoint Mode (`v16.9.278`) and
     `LEM_FRESH_START`/`LEM_RESUME_FROM_BEST` in `PAPER_LEMGENDARY_LLM.md` and
-    `PAPER_TRAINING_SUITE.md` (with HTML
-    parity); normalized formatting across `MD-Papers/`.
+    `PAPER_TRAINING_SUITE.md` (with HTML parity); documented `StatusBar`
+    `AI Helper (:8300)` and passive GUI navigation telemetry
+    (`POST /api/telemetry/event`) in `PAPER_AI_STUDIO_GUI.md` and
+    `papers/ai-studio-whitepaper.html`; normalized formatting across
+    `MD-Papers/`.
   * **Status**: `ACTIVE`
 
 ### [v16.9.237] - 2026-12-10

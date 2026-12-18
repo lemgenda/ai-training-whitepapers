@@ -210,8 +210,10 @@ The LemGendary AI Studio GUI coordinates four headless sidecars:
    - **LemGendary Model Training Suite (Port 8200)**: Streams training runs, GPU
      utilization, loss convergence and export jobs.
    - **LemGendary lemgendary-ai-helper (Port 8300)**: Serves the local ONNX
-     GenAI INT8 CPU
-     inference engine and RAG-backed `AIHelperLemGend` technical assistant.
+     GenAI INT8 CPU inference engine and RAG-backed `AIHelperLemGend` technical
+     assistant, surfaced in the bottom `StatusBar` (`AI Helper (:8300)`) and
+     grounded with live training/hardware telemetry plus passive GUI navigation
+     events (`POST /api/telemetry/event`).
 3. **Reactive Presentation Layer (React 19, Vite 8 & Vanilla CSS)**: Subscribes
    to the sidecars over WebSockets and REST, with one store for telemetry,
    compilation jobs, training cards and log streams. A 6-tab sidebar navigation

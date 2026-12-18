@@ -258,7 +258,9 @@ modernization jobs.</li>
 <li><strong>LemGendary Model Training Suite (Port 8200)</strong>: Streams training runs, GPU
 utilization, loss convergence and export jobs.</li>
 <li><strong>LemGendary lemgendary-ai-helper (Port 8300)</strong>: Serves the local ONNX GenAI INT8 CPU
-inference engine and RAG-backed <code>AIHelperLemGend</code> technical assistant.</li>
+inference engine and RAG-backed <code>AIHelperLemGend</code> technical assistant, surfaced in the bottom
+<code>StatusBar</code> (<code>AI Helper (:8300)</code>) and grounded with live training/hardware telemetry plus
+passive GUI navigation events (<code>POST /api/telemetry/event</code>).</li>
 </ul>
 </li>
 <li><strong>Reactive Presentation Layer (React 19, Vite 8 &amp; Vanilla CSS)</strong>: Subscribes to the
