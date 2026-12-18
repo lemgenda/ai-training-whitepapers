@@ -2158,6 +2158,14 @@ Status: SOTA-Autonomous & High-Fidelity Hardened.
   `35-45%`. Mitigated by `_sync_batchnorm_momentum()` scaling momentum
   inversely with `accumulation_steps` and freezing `BatchNorm` in `.eval()`
   when physical `batch_size < 64` (re-synced on `relieve_oom()`).
+- **Resolution Jump Cooldown Starvation on Plateaued Full-Data Rungs
+  (`upn_v2`, `epoch_audit.py`)**: Stabilization jolts (`Temp` bumps) reset
+  `cooldown_remaining = 5` whenever a saturated full-data rung oscillated,
+  while the cooldown escape required `2x plateau_patience` and
+  `deepening_ready`. Mitigated in `v16.9.278` by lowering the soak threshold to
+  `max(min_soak, plateau_patience)` and allowing plateaued full-data rungs
+  (`trend.is_plateaued and not verdict.is_expanding`) to advance even when
+  `cooldown_remaining > 0`.
 
 ## Frequently Asked Questions (FAQ)
 

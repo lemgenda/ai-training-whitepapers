@@ -470,6 +470,11 @@ per epoch for LLMs). <code>training/checkpoint/recovery.py</code> also honors
 <code>LEM_FRESH_START=1</code> (skip all checkpoint discovery) and
 <code>LEM_RESUME_FROM_BEST=1</code> (resume strictly from <code>best.pth</code>, ignoring
 <code>progress.pth</code> and <code>latest.pth</code>).</li>
+<li><strong>Resolution Jump Cooldown-Starvation Escape (v16.9.278)</strong>: In
+<code>training/governance/epoch_audit.py</code>, lowered the cooldown-override soak
+threshold to <code>max(min_soak, plateau_patience)</code> and allowed plateaued
+full-data rungs (<code>trend.is_plateaued and not verdict.is_expanding</code>) to
+promote to the next resolution even when <code>cooldown_remaining &gt; 0</code>.</li>
 <li><strong>Distributed Rank Cadence Synchronization</strong>: Under multi-GPU DDP training,
 all ranks synchronously update their local <code>last_progress_save_time</code> inside
 <code>save_progress_now</code> before delegating physical atomic disk operations to

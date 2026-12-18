@@ -439,6 +439,11 @@ executes this contract and emits structured machine-readable reports.
   `LEM_FRESH_START=1` (skip all checkpoint discovery) and
   `LEM_RESUME_FROM_BEST=1` (resume strictly from `best.pth`, ignoring
   `progress.pth` and `latest.pth`).
+- **Resolution Jump Cooldown-Starvation Escape (v16.9.278)**: In
+  `training/governance/epoch_audit.py`, lowered the cooldown-override soak
+  threshold to `max(min_soak, plateau_patience)` and allowed plateaued
+  full-data rungs (`trend.is_plateaued and not verdict.is_expanding`) to
+  promote to the next resolution even when `cooldown_remaining > 0`.
 - **Distributed Rank Cadence Synchronization**: Under multi-GPU DDP training,
   all ranks synchronously update their local `last_progress_save_time` inside
   `save_progress_now` before delegating physical atomic disk operations to
