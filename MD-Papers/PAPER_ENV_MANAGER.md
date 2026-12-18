@@ -453,7 +453,11 @@ connected WebSocket clients through `asyncio.run_coroutine_threadsafe()`, which
 bridges the worker threads to the server event loop without blocking the UI
 during prolonged package compilation and bytecode verification. The FastAPI
 `@asynccontextmanager` lifespan handler starts the ecosystem sidecars in the
-thread pool on startup.
+thread pool on startup. To prevent concurrent GUI start requests from
+double-spawning `uvicorn` and colliding with `[WinError 10048]` during cold
+PyTorch/FastAPI imports, `start_service()` in `env_manager/service_manager.py`
+(`v16.9.103`) serializes preflight and launch per `service_id` via
+`_service_lock()` (`threading.Lock`).
 
 To eliminate unobservable blocking stalls during dependency installation, the
 execution subsystem deploys unbuffered real-time streaming generators

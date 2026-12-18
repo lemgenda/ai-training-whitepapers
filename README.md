@@ -457,8 +457,9 @@
     (`POST /api/telemetry/event`) in `PAPER_AI_STUDIO_GUI.md` and
     `papers/ai-studio-whitepaper.html`; documented Resolution Jump
     Cooldown-Starvation Escape (`v16.9.278`) in `PAPER_TRAINING_SUITE.md`,
-    `PAPER_TRAINING_PATHOLOGY.md`, and their HTML twins; normalized formatting
-    across `MD-Papers/`.
+    `PAPER_TRAINING_PATHOLOGY.md`, and their HTML twins; documented per-service
+    startup lock (`env_manager/service_manager.py`, `v16.9.103`); normalized
+    formatting across `MD-Papers/`.
   * **Status**: `ACTIVE`
 
 ### [v16.9.237] - 2026-12-10
