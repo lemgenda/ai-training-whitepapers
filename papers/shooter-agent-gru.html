@@ -48,7 +48,8 @@
 <li><a href="#sec-2-observation-action">2. Observation &amp; Action Manifold</a></li>
 <li><a href="#sec-3-architecture">3. Neural Architecture &amp; Temporal Memory</a></li>
 <li><a href="#sec-4-training">4. Training Pipeline: BC &amp; Recurrent PPO</a></li>
-<li><a href="#sec-5-sota">5. SOTA Targets &amp; Deployment Matrix</a></li>
+<li><a href="#sec-5-pathologies">5. Recurrent PPO Pathologies &amp; Best Practices</a></li>
+<li><a href="#sec-6-sota">6. SOTA Targets &amp; Deployment Matrix</a></li>
 </ul>
 </nav>
 
@@ -104,8 +105,21 @@ $$\mathcal{L}^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\left(r_t(\theta)\
 <p>Training executes directly against <code>StarEaterRetro</code>'s deterministic Node.js physics bridge (<code>scripts/headless_bridge.mjs</code>), importing <code>shared/ship-flight-physics.js</code> for zero sim-to-real drift. A 4-stage progressive curriculum (<code>--curriculum</code>) advances automatically through <code>stage1_campaign</code> (<code>campaign</code>), <code>stage2_defensive</code> (<code>autopilot</code>, <code>shepherd</code>), <code>stage3_endless</code> (<code>ant</code>, <code>hunter</code>, <code>assassin</code>), and <code>stage4_skynet</code> (<code>admiral</code>).</p>
 </section>
 
-<section id="sec-5-sota">
-<h2>5. SOTA Targets &amp; Deployment Matrix</h2>
+<section id="sec-5-pathologies">
+<h2>5. Recurrent PPO Pathologies &amp; Best Practices</h2>
+<p>Recurrent PPO (GRU + Actor-Critic) is sensitive to code-level implementation details documented in <em>The 37 Implementation Details of PPO</em> and POMDP TBPTT literature. The LemGendary RL pipeline enforces six mandatory safeguards:</p>
+<ol>
+<li><strong>Orthogonal Initialization (<code>gain=0.01</code> on policy heads)</strong>: Prevents early logit saturation and deterministic corner-lock at epoch 1.</li>
+<li><strong>Stored Rollout Hidden States + Contiguous TBPTT ($L = 32$)</strong>: Eliminates hidden-state drift by feeding rollout-captured $h_{\text{start}}$ into contiguous 32-step chunks.</li>
+<li><strong>Value-Function Clipping</strong>: Bounds critic updates around $V_{\text{old}}$ to protect the shared GRU backbone from reward-spike shocks.</li>
+<li><strong>KL-Divergence Early Stopping (<code>target_kl = 0.03</code>)</strong>: Aborts remaining PPO epochs when approximate KL exceeds the trust region.</li>
+<li><strong>Reward-Gated Curriculum &amp; Dense Shaping</strong>: Locks training on <code>stage1_campaign</code> until mastery and pairs wall-hugging penalties (<code>-0.05/tick</code>) with dense star-approach shaping.</li>
+<li><strong>Field Lessons (<code>StarEaterRetro</code>)</strong>: Enforcing strict action-key parity, self-contained ONNX export (<code>external_data=False</code>), and optional human BC warm-start (<code>F8</code>) resolved training stagnation and browser WASM loading.</li>
+</ol>
+</section>
+
+<section id="sec-6-sota">
+<h2>6. SOTA Targets &amp; Deployment Matrix</h2>
 <table>
 <thead>
 <tr>

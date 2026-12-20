@@ -13,10 +13,12 @@
 - [2. Observation & Action Manifold](#2-observation--action-manifold)
 - [3. Neural Architecture & Temporal Memory][s3]
 - [4. Training Pipeline: BC Warm-Start & Recurrent PPO][s4]
-- [5. SOTA Targets & Deployment Matrix](#5-sota-targets--deployment-matrix)
+- [5. Recurrent PPO Pathologies & Best Practices][s5]
+- [6. SOTA Targets & Deployment Matrix](#6-sota-targets--deployment-matrix)
 
 [s3]: #3-neural-architecture--temporal-memory
 [s4]: #4-training-pipeline-bc-warm-start--recurrent-ppo
+[s5]: #5-recurrent-ppo-pathologies--best-practices
 
 ---
 
@@ -66,12 +68,13 @@ critic $V_\phi(s_t, h_t)$:
    (`campaign`, `autopilot`, `shepherd`, `ant`, `hunter`, `assassin`,
    `admiral`, dim 16) concatenated with `ego[16]` into a 2-layer MLP
    (`32 -> 128`, `LayerNorm`, `SiLU`).
-2. **Entity-Set Encoder**: shared per-entity MLP (`8 -> 64 -> 64`) aggregated
-   via masked mean pooling:
+2. **Gated Soft-Attention Entity-Set Encoder**: shared per-entity MLP
+   (`8 -> 128 -> 128`) aggregated via masked soft-attention pooling so
+   imminent projectiles receive exponentially higher weight than distant
+   entities:
    $$
-   z_{\text{ent}} =
-   \frac{\sum_{i=1}^{32} m_{t,i} f_\theta(X_{t,i})}
-   {\max\left(1, \sum_{i=1}^{32} m_{t,i}\right)}
+   \alpha_i = \text{softmax}_i\left(w_a^\top f_\theta(X_{t,i}) + \log m_{t,i}\right),
+   \quad z_{\text{ent}} = \sum_{i=1}^{32} \alpha_i f_\theta(X_{t,i})
    $$
 3. **Temporal Backbone**: 1-layer GRU (`128 -> 128`) tracking off-screen
    threats, projectile trajectories, and weapon cooldowns. Episode-boundary
@@ -113,7 +116,30 @@ progressive curriculum (`--curriculum`) advances automatically through
 `stage3_endless` (`ant`, `hunter`, `assassin`), and `stage4_skynet`
 (`admiral`).
 
-## 5. SOTA Targets & Deployment Matrix
+## 5. Recurrent PPO Pathologies & Best Practices
+
+Recurrent PPO (GRU + Actor-Critic) is sensitive to code-level implementation
+details documented in *The 37 Implementation Details of PPO* and POMDP TBPTT
+literature. The LemGendary RL pipeline enforces six mandatory safeguards:
+
+1. **Orthogonal Initialization (`gain=0.01` on policy heads)**: Prevents early
+   logit saturation and deterministic corner-lock at epoch 1.
+2. **Stored Rollout Hidden States + Contiguous TBPTT ($L = 32$)**: Re-zeroing
+   $h_0 = 0$ mid-episode causes severe hidden-state drift. Rollouts store
+   $h_{\text{start}}$ at every step and optimize contiguous $L = 32$ chunks.
+3. **Value-Function Clipping**: Clips critic predictions around $V_{\text{old}}$
+   to protect the shared GRU backbone from reward-spike shocks.
+4. **KL-Divergence Early Stopping (`target_kl = 0.03`)**: Aborts remaining PPO
+   epochs when approximate KL exceeds the trust region.
+5. **Reward-Gated Curriculum & Dense Shaping**: Locks training on
+   `stage1_campaign` until mastery (`>= 50%` of SOTA) and pairs wall-hugging
+   penalties (`-0.05/tick`) with dense star-approach shaping.
+6. **Field Lessons (`StarEaterRetro`)**: Action-key schema mismatches silently
+   zeroed movement during early runs; strict protocol alignment, self-contained
+   ONNX export (`external_data=False`), and optional human BC warm-start (`F8`)
+   resolved both training stagnation and browser WASM deployment.
+
+## 6. SOTA Targets & Deployment Matrix
 
 | Metric | Target | Enforcement |
 | :--- | :--- | :--- |

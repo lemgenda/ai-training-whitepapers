@@ -59,6 +59,17 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.281] - 2026-12-20
+
+#### Features & Architecture
+
+* **[DOCS] ShooterAgentGRU Recurrent PPO Pathologies & Best Practices**
+  (`MD-Papers/PAPER_SHOOTER_AGENT_GRU.md`, `papers/shooter-agent-gru.html`)
+  * **Mechanism**: Added Section 5 documenting Recurrent PPO safeguards
+    (orthogonal init, gated soft-attention entity pooling, stored-hidden-state
+    TBPTT `L=32`, value clipping, KL early stopping, reward-gated curriculum,
+    and `StarEaterRetro` field lessons).
+
 ### [v16.9.280] - 2026-12-20
 
 #### Features & Architecture
