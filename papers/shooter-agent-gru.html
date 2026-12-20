@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ShooterAgentGRU Recurrent Actor-Critic Architecture Specification - Category 10 REINFORCEMENT LEARNING | LemGendary AI Documentation Hub">
+<link rel="canonical" href="https://docs.lemgenda.hr/papers/shooter-agent-gru.html">
+<meta property="og:title" content="ShooterAgentGRU Recurrent Actor-Critic Architecture Specification">
+<meta property="og:description" content="ShooterAgentGRU Recurrent Actor-Critic Architecture Specification - Category 10 REINFORCEMENT LEARNING | LemGendary AI Documentation Hub">
+<meta property="og:url" content="https://docs.lemgenda.hr/papers/shooter-agent-gru.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ShooterAgentGRU Recurrent Actor-Critic Architecture Specification">
+<meta name="twitter:description" content="ShooterAgentGRU Recurrent Actor-Critic Architecture Specification - Category 10 REINFORCEMENT LEARNING | LemGendary AI Documentation Hub">
+<title>ShooterAgentGRU Recurrent Actor-Critic Architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="container">
+<div class="tabs-nav">
+<a href="../index.html" class="tab-link">Hub Index</a>
+<a href="training-suite-master.html" class="tab-link">Training Suite</a>
+<a href="dataset-compiler.html" class="tab-link">Dataset Compiler</a>
+<a href="shooter-agent-gru.html" class="tab-link active">ShooterAgentGRU</a>
+</div>
+<header>
+<h1>ShooterAgentGRU Recurrent Actor-Critic Architecture</h1>
+<p class="subtitle">Category 10 REINFORCEMENT LEARNING | Architecture of LemGendary AI</p>
+<div class="meta">
+<span><strong>Author</strong>: Lem Treursic</span>
+<span><strong>Version</strong>: <code>v16.9.279-STABLE</code></span>
+<span><strong>Target Hardware</strong>: NVIDIA GeForce GTX 1650 / T4 / Browser WebAssembly (ONNX)</span>
+</div>
+</header>
+<main id="main-content">
+
+<nav class="toc-sidebar" aria-label="Table of Contents">
+<a href="../index.html" class="toc-brand"><img src="../assets/lemgenda-icon.svg" alt="LemGendary AI Documentation Hub"></a>
+<h4>Table of Contents</h4>
+<ul>
+<li><a href="../index.html" class="toc-link-accent">Back to Index</a></li>
+<li><a href="#sec-1-abstract">1. Abstract</a></li>
+<li><a href="#sec-2-observation-action">2. Observation &amp; Action Manifold</a></li>
+<li><a href="#sec-3-architecture">3. Neural Architecture &amp; Temporal Memory</a></li>
+<li><a href="#sec-4-training">4. Training Pipeline: BC &amp; Recurrent PPO</a></li>
+<li><a href="#sec-5-sota">5. SOTA Targets &amp; Deployment Matrix</a></li>
+</ul>
+</nav>
+
+<section id="sec-1-abstract">
+<h2>1. Abstract</h2>
+<p>The <strong>LemGendary ShooterAgentGRU</strong> (<code>shooter_agent_gru</code>) is a lightweight,
+recurrent actor-critic reinforcement learning architecture engineered for real-time top-down arcade
+shooter control in <code>StarEaterRetro</code>. Rather than consuming raw screen pixels, the agent
+ingests a permutation-invariant structured entity set alongside ego-centric ship telemetry,
+compresses temporal context through a single-layer Gated Recurrent Unit (GRU), and outputs
+multi-head discrete and continuous controls at sub-millisecond latency in
+<code>onnxruntime-web</code>.</p>
+</section>
+
+<section id="sec-2-observation-action">
+<h2>2. Observation &amp; Action Manifold</h2>
+<h3>2.1 Ego-Centric &amp; Entity-Set Inputs</h3>
+<ul>
+<li><strong>Ego Vector</strong> $e_t \in \mathbb{R}^{16}$: normalized ship position, velocity,
+heading $(\cos\theta, \sin\theta)$, hull/shield integrity, cooldown timers, invulnerability, wave
+index, and entity counts.</li>
+<li><strong>Entity Matrix</strong> $X_t \in \mathbb{R}^{32 \times 8}$: the 32 nearest entities
+(enemies, enemy projectiles, and collectable stars) encoded in player-relative coordinates.</li>
+<li><strong>Entity Mask</strong> $m_t \in \{0, 1\}^{32}$: binary validity mask preventing padded
+slots from polluting the pooled scene representation.</li>
+</ul>
+<h3>2.2 Multi-Head Action Space</h3>
+<ul>
+<li><strong>Movement (<code>move_logits</code>)</strong>: 9-way categorical distribution (idle + 8 compass directions).</li>
+<li><strong>Aim (<code>aim_xy</code>)</strong>: bounded continuous 2D unit aim vector via $\tanh$.</li>
+<li><strong>Fire (<code>fire_logit</code>)</strong>: Bernoulli trigger for the StarBlaster.</li>
+<li><strong>Dash / Shield (<code>dash_logit</code>)</strong>: Bernoulli trigger for evasive impulse.</li>
+</ul>
+</section>
+
+<section id="sec-3-architecture">
+<h2>3. Neural Architecture &amp; Temporal Memory</h2>
+<ol>
+<li><strong>Ego Encoder</strong>: 2-layer MLP (<code>16 -&gt; 64 -&gt; 64</code>, <code>SiLU</code> activations).</li>
+<li><strong>Entity-Set Encoder</strong>: shared per-entity MLP (<code>8 -&gt; 64 -&gt; 64</code>) aggregated via masked mean pooling:
+$$z_{\text{ent}} = \frac{\sum_{i=1}^{32} m_{t,i} f_\theta(X_{t,i})}{\max\left(1, \sum_{i=1}^{32} m_{t,i}\right)}$$</li>
+<li><strong>Temporal Backbone</strong>: 1-layer GRU (<code>128 -&gt; 128</code>) tracking off-screen threats, projectile trajectories, and weapon cooldowns with episode-boundary <code>done</code> masking.</li>
+<li><strong>Stateless ONNX Wrapper</strong>: <code>ShooterAgentOnnxWrapper</code> exposes explicit <code>(ego, entities, entity_mask, h_in) -&gt; (move_logits, aim_xy, fire_logit, dash_logit, value, h_out)</code> I/O verified to <code>&lt; 1e-4</code> parity against PyTorch in <code>onnxruntime</code>.</li>
+</ol>
+</section>
+
+<section id="sec-4-training">
+<h2>4. Training Pipeline: BC &amp; Recurrent PPO</h2>
+<p>Human gameplay captured in-browser via <code>StarEaterBcRecorder</code> (<code>F8</code> toggle) is validated and split into <code>train.jsonl</code> and <code>val.jsonl</code> by <code>lemgendary-datasets/tools/compile_shooter_trajectories.py</code>.</p>
+<p><code>training/rl/shooter_ppo.py</code> optimizes the clipped surrogate objective with GAE($\gamma = 0.99$, $\lambda = 0.95$), gradient clipping (<code>0.5</code>), and an entropy-collapse guard (<code>min_entropy = 0.15</code>):</p>
+$$\mathcal{L}^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\left(r_t(\theta)\hat{A}_t, \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}_t\right) \right]$$
+<p>Training executes directly against <code>StarEaterRetro</code>'s deterministic Node.js physics bridge (<code>scripts/headless_bridge.mjs</code>), importing <code>shared/ship-flight-physics.js</code> for zero sim-to-real drift.</p>
+</section>
+
+<section id="sec-5-sota">
+<h2>5. SOTA Targets &amp; Deployment Matrix</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Target</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Win Rate</strong></td>
+<td><code>&gt;= 0.75</code></td>
+<td><code>unified_models_v2.yaml</code></td>
+</tr>
+<tr>
+<td><strong>Mean Episode Reward</strong></td>
+<td><code>&gt;= 50.0</code></td>
+<td><code>metrics.csv</code> Monotonic Ratchet</td>
+</tr>
+<tr>
+<td><strong>Policy Entropy</strong></td>
+<td><code>&gt;= 0.15</code></td>
+<td>PPO Entropy-Collapse Guard</td>
+</tr>
+<tr>
+<td><strong>ONNX Parity Error</strong></td>
+<td><code>&lt; 1e-4</code></td>
+<td><code>test_shooter_agent.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>Live browser deployment runs <code>shooter_agent_gru.onnx</code> via <code>StarEaterOnnxBot</code> (<code>F9</code> autopilot toggle in <code>StarEaterRetro</code>), maintaining the 128-dim GRU hidden state across frames.</p>
+</section>
+
+</main>
+</div>
+</body>
+</html>

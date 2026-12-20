@@ -9,7 +9,7 @@
 
 ## Hub Features
 
-* **49 publications** - Markdown sources in `MD-Papers/` paired 1-to-1 with
+* **50 publications** - Markdown sources in `MD-Papers/` paired 1-to-1 with
   HTML pages in `papers/`, catalogued in `manifest/documents.json`.
 * **Capability registry** - `canonical_capabilities.json` and its YAML twin
   (kept identical) list the 23 registered models with registry categories,
@@ -58,6 +58,19 @@
 
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
+
+### [v16.9.279] - 2026-12-20
+
+#### Features & Architecture
+
+* **[FEAT] ShooterAgentGRU Whitepaper & Manifest Registration**
+  (`MD-Papers/PAPER_SHOOTER_AGENT_GRU.md`, `papers/shooter-agent-gru.html`,
+  `manifest/documents.json`)
+  * **Mechanism**: Added the canonical Markdown and HTML technical whitepapers
+    for `shooter_agent_gru` (Recurrent Actor-Critic with Entity-Set Encoder,
+    1-layer GRU temporal memory, BC trajectory compiler, Recurrent PPO, and
+    `onnxruntime-web` deployment in `StarEaterRetro`) and registered the
+    publication in `manifest/documents.json` (`total_publications: 50`).
 
 ### [v16.9.273] - 2026-12-16
 

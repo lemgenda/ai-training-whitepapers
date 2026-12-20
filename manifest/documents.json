@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "document_baseline": "v16.9.273-STABLE",
-  "last_audited": "2026-12-16",
-  "total_publications": 49,
+  "document_baseline": "v16.9.279-STABLE",
+  "last_audited": "2026-12-20",
+  "total_publications": 50,
   "author": "Lem Treursic",
   "documents": [
     {
@@ -493,6 +493,16 @@
       "md_path": "MD-Papers/VERSIONING_POLICY.md",
       "baseline_version": "v16.9.27-STABLE",
       "last_audited": "2026-11-12",
+      "status": "Canonical"
+    },
+    {
+      "id": "shooter-agent-gru",
+      "title": "ShooterAgentGRU: Recurrent Actor-Critic Architecture Specification",
+      "category": "Category 10 REINFORCEMENT LEARNING",
+      "html_path": "papers/shooter-agent-gru.html",
+      "md_path": "MD-Papers/PAPER_SHOOTER_AGENT_GRU.md",
+      "baseline_version": "v16.9.279-STABLE",
+      "last_audited": "2026-12-20",
       "status": "Canonical"
     }
   ]
