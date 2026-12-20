@@ -59,6 +59,17 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.280] - 2026-12-20
+
+#### Features & Architecture
+
+* **[DOCS] ShooterAgentGRU Multi-Role Curriculum & Admiral Head Sync**
+  (`MD-Papers/PAPER_SHOOTER_AGENT_GRU.md`, `papers/shooter-agent-gru.html`)
+  * **Mechanism**: Updated both Markdown and HTML whitepapers with the 7-role
+    learned embedding (`campaign`, `autopilot`, `shepherd`, `ant`, `hunter`,
+    `assassin`, `admiral`), 6-order `admiral_head`, and 4-stage progressive
+    curriculum (`stage1_campaign` through `stage4_skynet`).
+
 ### [v16.9.279] - 2026-12-20
 
 #### Features & Architecture

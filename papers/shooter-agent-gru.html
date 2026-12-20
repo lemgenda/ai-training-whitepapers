@@ -81,13 +81,14 @@ slots from polluting the pooled scene representation.</li>
 <li><strong>Aim (<code>aim_xy</code>)</strong>: bounded continuous 2D unit aim vector via $\tanh$.</li>
 <li><strong>Fire (<code>fire_logit</code>)</strong>: Bernoulli trigger for the StarBlaster.</li>
 <li><strong>Dash / Shield (<code>dash_logit</code>)</strong>: Bernoulli trigger for evasive impulse.</li>
+<li><strong>Admiral Orders (<code>admiral_logits</code>)</strong>: 6-way categorical tactical head for SkyNet enemy-formation control.</li>
 </ul>
 </section>
 
 <section id="sec-3-architecture">
 <h2>3. Neural Architecture &amp; Temporal Memory</h2>
 <ol>
-<li><strong>Ego Encoder</strong>: 2-layer MLP (<code>16 -&gt; 64 -&gt; 64</code>, <code>SiLU</code> activations).</li>
+<li><strong>Role-Conditioned Ego Encoder</strong>: 7-role learned embedding (<code>campaign</code>, <code>autopilot</code>, <code>shepherd</code>, <code>ant</code>, <code>hunter</code>, <code>assassin</code>, <code>admiral</code>; dim 16) concatenated with <code>ego[16]</code> into a <code>LayerNorm + SiLU</code> encoder.</li>
 <li><strong>Entity-Set Encoder</strong>: shared per-entity MLP (<code>8 -&gt; 64 -&gt; 64</code>) aggregated via masked mean pooling:
 $$z_{\text{ent}} = \frac{\sum_{i=1}^{32} m_{t,i} f_\theta(X_{t,i})}{\max\left(1, \sum_{i=1}^{32} m_{t,i}\right)}$$</li>
 <li><strong>Temporal Backbone</strong>: 1-layer GRU (<code>128 -&gt; 128</code>) tracking off-screen threats, projectile trajectories, and weapon cooldowns with episode-boundary <code>done</code> masking.</li>
@@ -100,7 +101,7 @@ $$z_{\text{ent}} = \frac{\sum_{i=1}^{32} m_{t,i} f_\theta(X_{t,i})}{\max\left(1,
 <p>Human gameplay captured in-browser via <code>StarEaterBcRecorder</code> (<code>F8</code> toggle) is validated and split into <code>train.jsonl</code> and <code>val.jsonl</code> by <code>lemgendary-datasets/tools/compile_shooter_trajectories.py</code>.</p>
 <p><code>training/rl/shooter_ppo.py</code> optimizes the clipped surrogate objective with GAE($\gamma = 0.99$, $\lambda = 0.95$), gradient clipping (<code>0.5</code>), and an entropy-collapse guard (<code>min_entropy = 0.15</code>):</p>
 $$\mathcal{L}^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\left(r_t(\theta)\hat{A}_t, \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}_t\right) \right]$$
-<p>Training executes directly against <code>StarEaterRetro</code>'s deterministic Node.js physics bridge (<code>scripts/headless_bridge.mjs</code>), importing <code>shared/ship-flight-physics.js</code> for zero sim-to-real drift.</p>
+<p>Training executes directly against <code>StarEaterRetro</code>'s deterministic Node.js physics bridge (<code>scripts/headless_bridge.mjs</code>), importing <code>shared/ship-flight-physics.js</code> for zero sim-to-real drift. A 4-stage progressive curriculum (<code>--curriculum</code>) advances automatically through <code>stage1_campaign</code> (<code>campaign</code>), <code>stage2_defensive</code> (<code>autopilot</code>, <code>shepherd</code>), <code>stage3_endless</code> (<code>ant</code>, <code>hunter</code>, <code>assassin</code>), and <code>stage4_skynet</code> (<code>admiral</code>).</p>
 </section>
 
 <section id="sec-5-sota">

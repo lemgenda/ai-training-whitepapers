@@ -57,10 +57,15 @@ critic $V_\phi(s_t, h_t)$:
 - **Aim (`aim_xy`)**: bounded continuous 2D unit aim vector via $\tanh$.
 - **Fire (`fire_logit`)**: Bernoulli trigger for the StarBlaster.
 - **Dash / Shield (`dash_logit`)**: Bernoulli trigger for evasive impulse.
+- **Admiral Orders (`admiral_logits`)**: 6-way categorical tactical head for
+  SkyNet enemy-formation control.
 
 ## 3. Neural Architecture & Temporal Memory
 
-1. **Ego Encoder**: 2-layer MLP (`16 -> 64 -> 64`, `SiLU` activations).
+1. **Role-Conditioned Ego Encoder**: 7-role learned embedding
+   (`campaign`, `autopilot`, `shepherd`, `ant`, `hunter`, `assassin`,
+   `admiral`, dim 16) concatenated with `ego[16]` into a 2-layer MLP
+   (`32 -> 128`, `LayerNorm`, `SiLU`).
 2. **Entity-Set Encoder**: shared per-entity MLP (`8 -> 64 -> 64`) aggregated
    via masked mean pooling:
    $$
@@ -102,7 +107,11 @@ $$
 
 Training executes directly against `StarEaterRetro`'s deterministic Node.js
 physics bridge (`scripts/headless_bridge.mjs`), importing the exact
-`shared/ship-flight-physics.js` module for zero sim-to-real drift.
+`shared/ship-flight-physics.js` module for zero sim-to-real drift. A 4-stage
+progressive curriculum (`--curriculum`) advances automatically through
+`stage1_campaign` (`campaign`), `stage2_defensive` (`autopilot`, `shepherd`),
+`stage3_endless` (`ant`, `hunter`, `assassin`), and `stage4_skynet`
+(`admiral`).
 
 ## 5. SOTA Targets & Deployment Matrix
 
