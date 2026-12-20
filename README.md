@@ -456,10 +456,11 @@
     `AI Helper (:8300)` and passive GUI navigation telemetry
     (`POST /api/telemetry/event`) in `PAPER_AI_STUDIO_GUI.md` and
     `papers/ai-studio-whitepaper.html`; documented Resolution Jump
-    Cooldown-Starvation Escape (`v16.9.278`) in `PAPER_TRAINING_SUITE.md`,
-    `PAPER_TRAINING_PATHOLOGY.md`, and their HTML twins; documented per-service
-    startup lock (`env_manager/service_manager.py`, `v16.9.103`); normalized
-    formatting across `MD-Papers/`.
+    Cooldown-Starvation Escape and Proactive Host-RAM DataLoader Worker Guard
+    (`v16.9.278`) in `PAPER_TRAINING_SUITE.md`, `PAPER_TRAINING_PATHOLOGY.md`,
+    and their HTML twins; documented per-service startup lock
+    (`env_manager/service_manager.py`, `v16.9.103`) in `PAPER_ENV_MANAGER.md`
+    and `papers/env_manager.html`; normalized formatting across `MD-Papers/`.
   * **Status**: `ACTIVE`
 
 ### [v16.9.237] - 2026-12-10

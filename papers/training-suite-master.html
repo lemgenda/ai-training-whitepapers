@@ -475,6 +475,12 @@ per epoch for LLMs). <code>training/checkpoint/recovery.py</code> also honors
 threshold to <code>max(min_soak, plateau_patience)</code> and allowed plateaued
 full-data rungs (<code>trend.is_plateaued and not verdict.is_expanding</code>) to
 promote to the next resolution even when <code>cooldown_remaining &gt; 0</code>.</li>
+<li><strong>Proactive Host-RAM DataLoader Worker Guard (v16.9.278)</strong>: In
+<code>training/data/loaders.py</code>, <code>_guard_host_ram_workers()</code> checks
+<code>psutil.virtual_memory().available / WORLD_SIZE</code> before spawning workers and
+clamps <code>num_workers</code> to <code>0</code> (<code>persistent_workers=False</code>) when per-rank host
+RAM is <code>&lt; 16 GB</code> for Forex Parquet manifolds (or <code>&lt; 6 GB</code> generally),
+preventing Kaggle cgroup OOM notebook restarts.</li>
 <li><strong>Distributed Rank Cadence Synchronization</strong>: Under multi-GPU DDP training,
 all ranks synchronously update their local <code>last_progress_save_time</code> inside
 <code>save_progress_now</code> before delegating physical atomic disk operations to

@@ -43,10 +43,10 @@ if [ -f "$WORKSPACE_ROOT/lemgendary-env-manager/tools/check_line_lengths.py" ]; 
 fi
 
 if [ -n "$LEM_ENV" ]; then
-    "$LEM_ENV" validate --project "$PROJECT_NAME"
+    "$LEM_ENV" validate --project "$PROJECT_NAME" --staged
     EXIT_CODE=$?
 elif [ -n "$LEM_ENV_PY" ]; then
-    (cd "$ENV_MANAGER_DIR" && "$LEM_ENV_PY" -m env_manager.cli validate --project "$PROJECT_NAME")
+    (cd "$ENV_MANAGER_DIR" && "$LEM_ENV_PY" -m env_manager.cli validate --project "$PROJECT_NAME" --staged)
     EXIT_CODE=$?
 else
     echo "[ERROR] lem-env not found under $ENV_MANAGER_DIR/.venv. Cannot validate."

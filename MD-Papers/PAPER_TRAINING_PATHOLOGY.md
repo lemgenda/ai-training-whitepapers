@@ -2166,6 +2166,14 @@ Status: SOTA-Autonomous & High-Fidelity Hardened.
   `max(min_soak, plateau_patience)` and allowing plateaued full-data rungs
   (`trend.is_plateaued and not verdict.is_expanding`) to advance even when
   `cooldown_remaining > 0`.
+- **Kaggle DDP Host-RAM cgroup OOM on Multi-Year Forex Parquet Folds
+  (`forex_predictor`, `loaders.py`)**: Under 2-GPU Kaggle DDP (~30 GB host RAM),
+  forked DataLoader workers duplicated multi-year PyArrow/Parquet row-group
+  buffers across ranks on Fold 3+ (~13.8M rows), triggering an uncatchable
+  cgroup `SIGKILL` notebook restart. Mitigated in `v16.9.278` via
+  `_guard_host_ram_workers()` in `training/data/loaders.py`, proactively
+  clamping `num_workers = 0` (`persistent_workers = False`) when
+  `available_ram / WORLD_SIZE < 16 GB` for Forex (or `< 6 GB` generally).
 
 ## Frequently Asked Questions (FAQ)
 

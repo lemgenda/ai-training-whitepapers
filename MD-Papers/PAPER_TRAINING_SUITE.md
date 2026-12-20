@@ -444,6 +444,12 @@ executes this contract and emits structured machine-readable reports.
   threshold to `max(min_soak, plateau_patience)` and allowed plateaued
   full-data rungs (`trend.is_plateaued and not verdict.is_expanding`) to
   promote to the next resolution even when `cooldown_remaining > 0`.
+- **Proactive Host-RAM DataLoader Worker Guard (v16.9.278)**: In
+  `training/data/loaders.py`, `_guard_host_ram_workers()` checks
+  `psutil.virtual_memory().available / WORLD_SIZE` before spawning workers and
+  clamps `num_workers` to `0` (`persistent_workers=False`) when per-rank host
+  RAM is `< 16 GB` for Forex Parquet manifolds (or `< 6 GB` generally),
+  preventing Kaggle cgroup OOM notebook restarts.
 - **Distributed Rank Cadence Synchronization**: Under multi-GPU DDP training,
   all ranks synchronously update their local `last_progress_save_time` inside
   `save_progress_now` before delegating physical atomic disk operations to
