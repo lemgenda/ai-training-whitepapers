@@ -615,9 +615,14 @@ To eliminate dual-storage waste, v16.8.0 established a Single Source of Truth
     (`LemGendizedMultitaskRestorationPro`) and safety classification
     (`LemGendizedClassificationMaster`). The last two used MosaicML Streaming
     (`mds`) until their shards were transcoded to WebDataset.
-  - **Directory (`directory`)**: Optimized WebP `images/` with YOLO `.cache`
-    label arrays for native Ultralytics training (`LemGendizedYoloV8n`),
-    remediated via NTFS LZX transparent compaction.
+  - **Directory (`directory`)**: Optimized WebP `images/` with YOLO `labels/`
+    for native Ultralytics training (`LemGendizedYoloV8n`), remediated via NTFS
+    LZX transparent compaction. For Kaggle upload/download transport,
+    `utils/directory_shards.py` packs `images/` and `labels/` into 1 GiB
+    obfuscated `.data` tar shards (`directory_shards_manifest.json`) to bypass
+    Kaggle auto-extraction and slow GCS FUSE file opens, while
+    `training/data/directory_shards.py` auto-unpacks them onto local NVMe
+    (`/kaggle/temp/`) or local disk.
   - **JSON Lines (`jsonl`)**: Train and validation instruction splits for the
     LLM manifold (`LemGendizedAIHelperLemGend`).
 - **Automated Kaggle Metadata Governance**: `unified_data.yaml` (v4.3.0) and

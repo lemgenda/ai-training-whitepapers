@@ -592,9 +592,14 @@ denoising, <code>UltraZoom</code>), multi-task restoration
 (<code>LemGendizedMultitaskRestorationPro</code>) and safety classification
 (<code>LemGendizedClassificationMaster</code>). The last two used MosaicML Streaming
 (<code>mds</code>) until their shards were transcoded to WebDataset.</li>
-<li><strong>Directory (<code>directory</code>)</strong>: Optimized WebP <code>images/</code> with YOLO <code>.cache</code>
-label arrays for native Ultralytics training (<code>LemGendizedYoloV8n</code>),
-remediated via NTFS LZX transparent compaction.</li>
+<li><strong>Directory (<code>directory</code>)</strong>: Optimized WebP <code>images/</code> with YOLO <code>labels/</code>
+for native Ultralytics training (<code>LemGendizedYoloV8n</code>), remediated via NTFS
+LZX transparent compaction. For Kaggle upload/download transport,
+<code>utils/directory_shards.py</code> packs <code>images/</code> and <code>labels/</code> into 1 GiB
+obfuscated <code>.data</code> tar shards (<code>directory_shards_manifest.json</code>) to bypass
+Kaggle auto-extraction and slow GCS FUSE file opens, while
+<code>training/data/directory_shards.py</code> auto-unpacks them onto local NVMe
+(<code>/kaggle/temp/</code>) or local disk.</li>
 <li><strong>JSON Lines (<code>jsonl</code>)</strong>: Train and validation instruction splits for the
 LLM manifold (<code>LemGendizedAIHelperLemGend</code>).</li>
 </ul>

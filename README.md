@@ -59,6 +59,18 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.286] - 2026-12-22
+
+#### Features & Architecture
+
+* **[DOCS] Directory-over-`.data` Shards for YOLO Kaggle Transport**
+  (`MD-Papers/PAPER_DATASET_COMPILER.md`, `papers/dataset-compiler.html`,
+  `manifest/documents.json`, `canonical_capabilities.json`,
+  `canonical_capabilities.yaml`)
+  * **Mechanism**: Documented `utils/directory_shards.py` (pack/unpack with
+    `directory_shards_manifest.json`) and `training/data/directory_shards.py`
+    (NVMe auto-unpack) to eliminate slow Kaggle GCS FUSE loose-file scans.
+
 ### [v16.9.285] - 2026-12-22
 
 #### Features & Architecture
