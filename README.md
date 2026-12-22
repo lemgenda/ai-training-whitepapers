@@ -59,6 +59,18 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.285] - 2026-12-22
+
+#### Features & Architecture
+
+* **[DOCS] Environment Manager Weekly pip & npm Upgrade Prompt (Section 6.11)**
+  (`MD-Papers/PAPER_ENV_MANAGER.md`, `papers/env_manager.html`,
+  `manifest/documents.json`, `canonical_capabilities.json`,
+  `canonical_capabilities.yaml`)
+  * **Mechanism**: Documented `env_manager/upgrade_checker.py`,
+    `GET /api/upgrades/weekly-check`, `POST /api/upgrades/dismiss`, and
+    `WeeklyUpgradeBanner.tsx` across MD/HTML twins and synced registries.
+
 ### [v16.9.284] - 2026-12-22
 
 #### Features & Architecture

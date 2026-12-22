@@ -700,6 +700,20 @@ central manifest (`check_npm_manifest`, finding `ssot_npm_manifest`; the
   synchronize `GUI_CONTROL_REGISTRY.md` and `MANUAL_AI_STUDIO_GUI.md` with
   the shipped GUI release.
 
+### 6.11 Weekly pip & npm Upgrade Availability Prompt (v16.9.104)
+
+- **Weekly Upgrade Checker (`env_manager/upgrade_checker.py`)**: Persists the
+  last check timestamp in `.lgd_server/upgrade_check_state.json` and runs
+  `uv pip list --outdated --format json` alongside `npm outdated --json` when
+  at least 7 days have elapsed (returning an immediate zero-overhead no-op
+  otherwise).
+- **GUI Startup Prompt (`GET /api/upgrades/weekly-check`,
+  `POST /api/upgrades/dismiss`)**: `WeeklyUpgradeBanner.tsx` in
+  `lemgendary-ai-studio-gui` queries the endpoint on startup via the SSOT
+  `ECOSYSTEM` snapshot and displays a non-blocking banner with **Review &
+  Upgrade** (opening `Health & Version Drift`) and **Remind Me Next Week**
+  (stamping a 7-day deferral).
+
 ---
 
 ## 7. Unified Models Registry

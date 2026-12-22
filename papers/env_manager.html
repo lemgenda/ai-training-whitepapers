@@ -681,6 +681,20 @@ desktop screenshots, recount DOM control IDs from <code>src/**/*.tsx</code>, and
 synchronize <code>GUI_CONTROL_REGISTRY.md</code> and <code>MANUAL_AI_STUDIO_GUI.md</code> with
 the shipped GUI release.</li>
 </ul>
+<h3 id="sec-611-weekly-pip--npm-upgrade-availability-prompt-v169104">6.11 Weekly pip &amp; npm Upgrade Availability Prompt (v16.9.104)</h3>
+<ul>
+<li><strong>Weekly Upgrade Checker (<code>env_manager/upgrade_checker.py</code>)</strong>: Persists the
+last check timestamp in <code>.lgd_server/upgrade_check_state.json</code> and runs
+<code>uv pip list --outdated --format json</code> alongside <code>npm outdated --json</code> when
+at least 7 days have elapsed (returning an immediate zero-overhead no-op
+otherwise).</li>
+<li><strong>GUI Startup Prompt (<code>GET /api/upgrades/weekly-check</code>,
+<code>POST /api/upgrades/dismiss</code>)</strong>: <code>WeeklyUpgradeBanner.tsx</code> in
+<code>lemgendary-ai-studio-gui</code> queries the endpoint on startup via the SSOT
+<code>ECOSYSTEM</code> snapshot and displays a non-blocking banner with <strong>Review &amp;
+Upgrade</strong> (opening <code>Health &amp; Version Drift</code>) and <strong>Remind Me Next Week</strong>
+(stamping a 7-day deferral).</li>
+</ul>
 </section>
 
 <section id="sec-7-unified-models-registry">
