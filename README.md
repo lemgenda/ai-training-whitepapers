@@ -59,6 +59,17 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.282] - 2026-12-22
+
+#### Features & Architecture
+
+* **[DOCS] ShooterAgentGRU Calibrated SOTA Target & RL Governor Sync**
+  (`MD-Papers/PAPER_SHOOTER_AGENT_GRU.md`, `papers/shooter-agent-gru.html`)
+  * **Mechanism**: Updated Section 6 SOTA matrix (`mean_episode_reward >= 18.0`
+    for 512-step 8.5s rollouts), documented `ShooterRLGovernor` LR/entropy
+    annealing and SOTA-gated unlimited auto-extend, and added per-role
+    `vault_*.pth` checkpoints.
+
 ### [v16.9.281] - 2026-12-20
 
 #### Features & Architecture

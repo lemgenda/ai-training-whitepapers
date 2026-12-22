@@ -136,13 +136,13 @@ $$\mathcal{L}^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\left(r_t(\theta)\
 </tr>
 <tr>
 <td><strong>Mean Episode Reward</strong></td>
-<td><code>&gt;= 50.0</code></td>
-<td><code>metrics.csv</code> Monotonic Ratchet</td>
+<td><code>&gt;= 18.0</code></td>
+<td><code>metrics.csv</code> Monotonic Ratchet (512-step rollout)</td>
 </tr>
 <tr>
 <td><strong>Policy Entropy</strong></td>
 <td><code>&gt;= 0.15</code></td>
-<td>PPO Entropy-Collapse Guard</td>
+<td><code>ShooterRLGovernor</code> + PPO Entropy Shield</td>
 </tr>
 <tr>
 <td><strong>ONNX Parity Error</strong></td>
@@ -151,7 +151,7 @@ $$\mathcal{L}^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\left(r_t(\theta)\
 </tr>
 </tbody>
 </table>
-<p>Live browser deployment runs <code>shooter_agent_gru.onnx</code> via <code>StarEaterOnnxBot</code> (<code>F9</code> autopilot toggle in <code>StarEaterRetro</code>), maintaining the 128-dim GRU hidden state across frames.</p>
+<p><code>ShooterRLGovernor</code> (<code>training/rl/shooter_governor.py</code>) manages progress-based LR/entropy annealing (<code>3e-4 -&gt; 5e-5</code>, <code>0.01 -&gt; 0.001</code>), stagnation exploration nudges, a progressive rollout horizon ladder (<code>512 -&gt; 1024 -&gt; 2048</code> steps with per-512-step reward normalization), and SOTA-gated unlimited auto-extend, persisting <code>metrics.csv</code>, <code>history.csv</code>, and SOTA/per-role <code>vault_*.pth</code> checkpoints. Live browser deployment runs <code>shooter_agent_gru.onnx</code> via <code>StarEaterOnnxBot</code> (<code>F9</code> autopilot toggle in <code>StarEaterRetro</code>), maintaining the 256-dim GRU hidden state across frames.</p>
 </section>
 
 </main>

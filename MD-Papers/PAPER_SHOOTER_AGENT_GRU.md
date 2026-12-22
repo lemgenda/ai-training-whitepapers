@@ -144,10 +144,15 @@ literature. The LemGendary RL pipeline enforces six mandatory safeguards:
 | Metric | Target | Enforcement |
 | :--- | :--- | :--- |
 | **Win Rate** | `>= 0.75` | `unified_models_v2.yaml` |
-| **Mean Episode Reward** | `>= 50.0` | `metrics.csv` Monotonic Ratchet |
-| **Policy Entropy** | `>= 0.15` | PPO Entropy-Collapse Guard |
+| **Mean Episode Reward** | `>= 18.0` | `metrics.csv` Monotonic Ratchet (512-step rollout) |
+| **Policy Entropy** | `>= 0.15` | `ShooterRLGovernor` + PPO Entropy Shield |
 | **ONNX Parity Error** | `< 1e-4` | `test_shooter_agent.py` |
 
-Live browser deployment runs `shooter_agent_gru.onnx` via `StarEaterOnnxBot`
-(`F9` autopilot toggle in `StarEaterRetro`), maintaining the 128-dim GRU hidden
-state across frames.
+`ShooterRLGovernor` (`training/rl/shooter_governor.py`) manages progress-based
+LR/entropy annealing (`3e-4 -> 5e-5`, `0.01 -> 0.001`), stagnation exploration
+nudges, a progressive rollout horizon ladder (`512 -> 1024 -> 2048` steps with
+per-512-step reward normalization), and SOTA-gated unlimited auto-extend,
+persisting `metrics.csv`, `history.csv`, and SOTA/per-role `vault_*.pth`
+checkpoints. Live browser deployment runs `shooter_agent_gru.onnx` via
+`StarEaterOnnxBot` (`F9` autopilot toggle in `StarEaterRetro`), maintaining the
+256-dim GRU hidden state across frames.
