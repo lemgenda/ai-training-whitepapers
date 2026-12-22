@@ -150,9 +150,10 @@ literature. The LemGendary RL pipeline enforces six mandatory safeguards:
 
 `ShooterRLGovernor` (`training/rl/shooter_governor.py`) manages progress-based
 LR/entropy annealing (`3e-4 -> 5e-5`, `0.01 -> 0.001`), stagnation exploration
-nudges, a progressive rollout horizon ladder (`512 -> 1024 -> 2048` steps with
-per-512-step reward normalization), and SOTA-gated unlimited auto-extend,
-persisting `metrics.csv`, `history.csv`, and SOTA/per-role `vault_*.pth`
-checkpoints. Live browser deployment runs `shooter_agent_gru.onnx` via
-`StarEaterOnnxBot` (`F9` autopilot toggle in `StarEaterRetro`), maintaining the
-256-dim GRU hidden state across frames.
+nudges, a progressive rollout horizon ladder (`512 -> 1024 -> 2048` steps read
+dynamically from `unified_models_v2.yaml` with per-512-step reward
+normalization), and SOTA-gated unlimited auto-extend, persisting `metrics.csv`,
+`history.csv`, and SOTA/per-role `vault_*.pth` checkpoints. Live browser
+deployment runs `shooter_agent_gru.onnx` via `StarEaterOnnxBot` (`F9` autopilot
+toggle in `StarEaterRetro`), maintaining the 256-dim GRU hidden state across
+frames.

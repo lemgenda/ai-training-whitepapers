@@ -59,6 +59,16 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.283] - 2026-12-22
+
+#### Features & Architecture
+
+* **[DOCS] ShooterAgentGRU SSOT Horizon Ladder & `history.csv` Sync**
+  (`MD-Papers/PAPER_SHOOTER_AGENT_GRU.md`, `papers/shooter-agent-gru.html`)
+  * **Mechanism**: Documented dynamic `unified_models_v2.yaml`
+    `optimization.horizon_ladder` (`512 -> 1024 -> 2048` steps with
+    per-512-step reward normalization) and `history.csv` logging.
+
 ### [v16.9.282] - 2026-12-22
 
 #### Features & Architecture
