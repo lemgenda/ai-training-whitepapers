@@ -926,6 +926,40 @@ legacy <code>mds/</code> files.</li>
 <li><strong><code>symptoms</code></strong>: <code>409 Conflict</code> on dataset/model/preset delete; <code>auth_missing</code> or <code>forbidden</code> on <strong>Check All Source Links</strong>; model-dataset task compatibility error on <strong>Dry-Run &amp; Validate Compatibility</strong>; or <code>404 Not Found</code> requesting <code>requirements-*.txt</code> / <code>runtime_env.yaml</code> from <code>/api/manifests/*</code>.</li>
 <li><strong><code>remediation</code></strong>: Remove dependent model references or switch <code>default_preset</code> before deleting; configure credentials in <strong>Config &amp; Secrets</strong>; pair architectures only with task-compatible datasets; and manage <code>requirements*</code> / <code>runtime_env.yaml</code> strictly via <code>lem-env</code> CLI.</li>
 </ul>
+
+<h3 id="scenario-25-recurrent-ppo-negative-loss-entropy-floor--horizon-scaling-confirmed">Scenario 25: Recurrent PPO Negative Loss, Entropy Floor &amp; Horizon Scaling <code>[CONFIRMED]</code></h3>
+<ul>
+<li><strong><code>symptom</code></strong>: Operator observes negative <code>Loss</code> (<code>-1.1</code> to <code>+1.9</code>), negative <code>MeanReward</code> on <code>stage4_skynet:admiral</code>, or asks why <code>PolicyEntropy</code> is <code>&gt;= 0.15</code> while untrained entropy starts at <code>2.885</code> and <code>MeanEpisodeReward</code> target is calibrated to <code>18.0</code> per 512 steps.</li>
+<li><strong><code>context</code></strong>: <code>lemgendary-training-suite</code> <code>training/rl/shooter_ppo.py</code>, <code>training/rl/shooter_governor.py</code>, <code>training/rl/train_shooter.py</code>.</li>
+<li><strong><code>remediation</code></strong>:
+<ol>
+<li><strong>Negative PPO Loss is normal</strong>: PPO minimizes <code>-policy_surrogate + value_loss - entropy_bonus</code>, so negative values occur whenever the policy improves or entropy bonus exceeds value loss.</li>
+<li><strong>Policy Entropy is a collapse floor</strong>: <code>2.89</code> (<code>ln(9)+ln(2)</code>) is maximum random entropy; entropy naturally decreases toward <code>0.5-1.5</code> as the agent learns, and <code>&gt;= 0.15</code> guards against deterministic corner-lock collapse.</li>
+<li><strong>Horizon Normalization</strong>: <code>ShooterRLGovernor</code> scales rollouts across <code>optimization.horizon_ladder</code> (<code>512 -&gt; 1024 -&gt; 2048</code> steps) and normalizes <code>MeanEpisodeReward</code> to reward per 512 steps so the <code>18.0</code> SOTA bar stays comparable across horizons.</li>
+<li><strong>Per-Stage Mastery</strong>: <code>stage_bests</code> ensures <code>stage2_defensive</code> and <code>stage3_endless</code> reach mastery before unlocking <code>stage4_skynet:admiral</code> (whose inverted rewards naturally start negative and climb as it adapts).</li>
+</ol>
+</li>
+</ul>
+
+<h3 id="scenario-26-forex-expanding-walk-forward-fold-skipping--fold-5-oom-confirmed">Scenario 26: Forex Expanding Walk-Forward Fold Skipping &amp; Fold 5 OOM <code>[CONFIRMED]</code></h3>
+<ul>
+<li><strong><code>symptom</code></strong>: Kaggle <code>forex_predictor</code> jumps through Folds 1-4 after 1-2 epochs each or hits SIGKILL host RAM OOM on Fold 5 (<code>20.7M</code> samples).</li>
+<li><strong><code>context</code></strong>: <code>lemgendary-training-suite</code> <code>training/train_forex_curriculum.py</code>, <code>training/data/loaders.py</code>, <code>training/data/forex_cv.py</code>.</li>
+<li><strong><code>remediation</code></strong>:
+<ol>
+<li>Expanding walk-forward Fold 5 already includes 100% of Folds 1-4 data (2019-2023), so training on Fold 5 does not lose prior years.</li>
+<li><code>_reset_cross_fold_plateau()</code> resets carried-over <code>best_val_loss</code> and plateau counters on fold transitions, and <code>_execute_fold()</code> enforces a 5-epoch minimum floor before marking a fold <code>completed: true</code>.</li>
+<li><code>_guard_host_ram_workers()</code> clamps Forex <code>DataLoader</code> workers to <code>0</code> when <code>per_rank_gb &lt; 32.0</code>, and <code>PurgedWalkForwardCV</code> uses zero-copy <code>range()</code>.</li>
+</ol>
+</li>
+</ul>
+
+<h3 id="scenario-27-yolov8n-multi-gpu-ddp-nccl-deadlock-on-kaggle-confirmed">Scenario 27: YOLOv8n Multi-GPU DDP NCCL Deadlock on Kaggle <code>[CONFIRMED]</code></h3>
+<ul>
+<li><strong><code>symptom</code></strong>: Kaggle 2x T4 <code>yolov8n</code> run finishes scanning 135k labels after ~1h45m, then hangs with <code>CPU: 2%</code>, <code>GPU 0: 0%</code>, <code>GPU 1: 100% (245 MiB)</code>.</li>
+<li><strong><code>context</code></strong>: <code>lemgendary-training-suite</code> <code>training/governance/yolo_run.py</code>.</li>
+<li><strong><code>remediation</code></strong>: Set <code>TORCH_NCCL_HEARTBEAT_TIMEOUT_SEC=10800</code>, <code>NCCL_TIMEOUT=10800</code>, <code>TORCH_NCCL_ASYNC_ERROR_HANDLING=1</code>, and <code>TORCH_NCCL_ENABLE_MONITORING=0</code> before multi-GPU <code>model.train()</code> so Rank 1 never times out or spin-locks during Rank 0's read-only label scan.</li>
+</ul>
 </section>
 
 

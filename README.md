@@ -59,6 +59,19 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.284] - 2026-12-22
+
+#### Features & Architecture
+
+* **[DOCS] AI Helper Operator Q&A Scenarios 25-27 (RL, Forex, YOLOv8n DDP)**
+  (`MD-Papers/AI_HELPER_TROUBLESHOOTING_KNOWLEDGE.md`,
+  `papers/ai-helper-troubleshooting-knowledge.html`, `manifest/documents.json`,
+  `canonical_capabilities.json`, `canonical_capabilities.yaml`)
+  * **Mechanism**: Captured real operator troubleshooting Q&A (Recurrent PPO
+    negative loss / entropy floor / horizon normalization, Forex expanding
+    walk-forward folds & Fold 5 RAM-guard, and YOLOv8n DDP NCCL deadlock
+    hardening) for AI Helper RAG and SFT ingestion.
+
 ### [v16.9.283] - 2026-12-22
 
 #### Features & Architecture

@@ -720,3 +720,52 @@ single authoritative resolution for this state."` and prescribe running
      `timeframe_rungs` to be subsets of the dataset).
   4. For `requirements*` / `runtime_env.yaml` `404`: Manage dependency and
      runtime manifests via `lem-env sync` / `lem-env update` in the CLI.
+
+### Scenario 25: Recurrent PPO Negative Loss, Entropy Floor & Horizon Scaling `[CONFIRMED]`
+
+- **`symptom`**: Operator observes negative `Loss` (`-1.1` to `+1.9`),
+  negative `MeanReward` on `stage4_skynet:admiral`, or asks why `PolicyEntropy`
+  is `>= 0.15` while untrained entropy starts at `2.885` and `MeanEpisodeReward`
+  target is calibrated to `18.0` per 512 steps.
+- **`context`**: `lemgendary-training-suite` `training/rl/shooter_ppo.py`,
+  `training/rl/shooter_governor.py`, `training/rl/train_shooter.py`.
+- **`remediation`**:
+  1. **Negative PPO Loss is normal**: PPO minimizes
+     `-policy_surrogate + value_loss - entropy_bonus`, so negative values occur
+     whenever the policy improves or entropy bonus exceeds value loss.
+  2. **Policy Entropy is a collapse floor**: `2.89` (`ln(9)+ln(2)`) is maximum
+     random entropy; entropy naturally decreases toward `0.5-1.5` as the agent
+     learns, and `>= 0.15` guards against deterministic corner-lock collapse.
+  3. **Horizon Normalization**: `ShooterRLGovernor` scales rollouts across
+     `optimization.horizon_ladder` (`512 -> 1024 -> 2048` steps) and normalizes
+     `MeanEpisodeReward` to reward per 512 steps so the `18.0` SOTA bar stays
+     comparable across horizons.
+  4. **Per-Stage Mastery**: `stage_bests` ensures `stage2_defensive` and
+     `stage3_endless` reach mastery before unlocking `stage4_skynet:admiral`
+     (whose inverted rewards naturally start negative and climb as it adapts).
+
+### Scenario 26: Forex Expanding Walk-Forward Fold Skipping & Fold 5 OOM `[CONFIRMED]`
+
+- **`symptom`**: Kaggle `forex_predictor` jumps through Folds 1-4 after 1-2
+  epochs each or hits SIGKILL host RAM OOM on Fold 5 (`20.7M` samples).
+- **`context`**: `lemgendary-training-suite`
+  `training/train_forex_curriculum.py`, `training/data/loaders.py`,
+  `training/data/forex_cv.py`.
+- **`remediation`**:
+  1. Expanding walk-forward Fold 5 already includes 100% of Folds 1-4 data
+     (2019-2023), so training on Fold 5 does not lose prior years.
+  2. `_reset_cross_fold_plateau()` resets carried-over `best_val_loss` and
+     plateau counters on fold transitions, and `_execute_fold()` enforces a
+     5-epoch minimum floor before marking a fold `completed: true`.
+  3. `_guard_host_ram_workers()` clamps Forex `DataLoader` workers to `0` when
+     `per_rank_gb < 32.0`, and `PurgedWalkForwardCV` uses zero-copy `range()`.
+
+### Scenario 27: YOLOv8n Multi-GPU DDP NCCL Deadlock on Kaggle `[CONFIRMED]`
+
+- **`symptom`**: Kaggle 2x T4 `yolov8n` run finishes scanning 135k labels after
+  ~1h45m, then hangs with `CPU: 2%`, `GPU 0: 0%`, `GPU 1: 100% (245 MiB)`.
+- **`context`**: `lemgendary-training-suite` `training/governance/yolo_run.py`.
+- **`remediation`**: Set `TORCH_NCCL_HEARTBEAT_TIMEOUT_SEC=10800`,
+  `NCCL_TIMEOUT=10800`, `TORCH_NCCL_ASYNC_ERROR_HANDLING=1`, and
+  `TORCH_NCCL_ENABLE_MONITORING=0` before multi-GPU `model.train()` so Rank 1
+  never times out or spin-locks during Rank 0's read-only label scan.
