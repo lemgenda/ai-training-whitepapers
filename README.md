@@ -74,8 +74,11 @@
     WOFF2 fonts, and `CREATE_NO_WINDOW` shutdown hardening in AI Studio GUI
     MD/HTML twins.
   * Documented parallel `.data` shard extraction, YOLO `progress.pth` safety,
-    fail-fast Kaggle 404 pulls, and `forex_predictor` `min_confidence: 0.35` in
-    Training Suite MD/HTML twins; bumped `document_baseline` to
+    fail-fast Kaggle 404 pulls, `forex_predictor` `min_confidence: 0.35`, and
+    `ShooterAgentGRU` shuffled TBPTT, Smooth-L1 critic, 20% replay mixing,
+    batched multi-env rollouts, `OpponentLeaguePool` self-play, and domain
+    randomization + PBRS (`PAPER_SHOOTER_AGENT_GRU.md` /
+    `papers/shooter-agent-gru.html`); bumped `document_baseline` to
     `v16.9.287-STABLE` across `documents.json` and `canonical_capabilities`.
 
 ### [v16.9.286] - 2026-12-22

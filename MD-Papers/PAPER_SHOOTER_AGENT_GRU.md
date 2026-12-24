@@ -144,16 +144,39 @@ literature. The LemGendary RL pipeline enforces six mandatory safeguards:
 | Metric | Target | Enforcement |
 | :--- | :--- | :--- |
 | **Win Rate** | `>= 0.75` | `unified_models_v2.yaml` |
-| **Mean Episode Reward** | `>= 18.0` | `metrics.csv` Monotonic Ratchet (512-step rollout) |
+| **Mean Episode Reward** | `>= 18.0` | Monotonic Ratchet (512-step rollout) |
 | **Policy Entropy** | `>= 0.15` | `ShooterRLGovernor` + PPO Entropy Shield |
 | **ONNX Parity Error** | `< 1e-4` | `test_shooter_agent.py` |
 
 `ShooterRLGovernor` (`training/rl/shooter_governor.py`) manages progress-based
 LR/entropy annealing (`3e-4 -> 5e-5`, `0.01 -> 0.001`), stagnation exploration
-nudges, a progressive rollout horizon ladder (`512 -> 1024 -> 2048` steps read
-dynamically from `unified_models_v2.yaml` with per-512-step reward
-normalization), and SOTA-gated unlimited auto-extend, persisting `metrics.csv`,
-`history.csv`, and SOTA/per-role `vault_*.pth` checkpoints. Live browser
-deployment runs `shooter_agent_gru.onnx` via `StarEaterOnnxBot` (`F9` autopilot
-toggle in `StarEaterRetro`), maintaining the 256-dim GRU hidden state across
-frames.
+nudges, 20% anti-forgetting curriculum replay (every 5th epoch on stages 2-4
+revisits an earlier mastered stage), a progressive rollout horizon ladder
+(`512 -> 1024 -> 2048` steps read dynamically from `unified_models_v2.yaml`
+with per-512-step reward normalization), and SOTA-gated unlimited auto-extend.
+In `training/rl/shooter_ppo.py`, `ppo_update()` trains all 4 policy heads
+(`move_logits`, `fire_logit`, `dash_logit`, `aim_xy`) with full 5-component
+actions (`move_dir`, `aim_x`, `aim_y`, `fire`, `dash`), shuffles TBPTT chunk
+order per PPO epoch, and uses Smooth-L1 (`F.smooth_l1_loss`) for the clipped
+critic objective. `collect_batched_rollout()` steps `n_envs` (default 4)
+parallel environments — auto-discovering
+`StarEaterRetro/scripts/headless_bridge.mjs` when `node` is available — with a
+single batched GRU forward pass. `OpponentLeaguePool`
+(`training/rl/opponent_pool.py`) provides active self-play opponent steering
+on `stage4_skynet` (50% latest self, 30% historical, 20% scripted bot),
+`ShooterGymEnv` enforces 1:1 observation feature-index parity with
+`headless_bridge.mjs` (which spawns `rusher`, `sniper`, `standard`, and
+every-5th-wave `boss` archetypes, typed priority collectables — `powerup`
+`2.0`, `bonus_star` `1.5`, `star` `1.0` in `entities[:, 6]` — and
+speed-weighted `shipTier` 1-5 upgrade bonuses that reward rushing ship
+upgrades early) plus domain randomization and PBRS. `RunningMeanStd`
+normalizes ego observations live in `collect_batched_rollout()`, persists to
+`checkpoints/obs_rms.pt` on resume, and is baked directly into the exported
+FP32/FP16 ONNX graphs via `_NormalizedShooterOnnxWrapper` so `StarEaterOnnxBot`
+receives identical
+normalization in the browser. `train_shooter.py` wires parallel bridges,
+periodic league snapshots, and `stage_bests.json` resume persistence (with
+`0.50 * sota_target` mastery scaling for adversarial `stage4_skynet`). Live
+browser deployment runs `shooter_agent_gru.onnx` via `StarEaterOnnxBot` (`F9`
+autopilot toggle in `StarEaterRetro`), maintaining the 256-dim GRU hidden state
+across frames.
