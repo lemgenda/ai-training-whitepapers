@@ -359,7 +359,10 @@ Governance &amp; Specifications)</li>
   <div class="faq-item"><h3>Q3: How is YOLOv8n Multi evaluated and validated?</h3><p>All updates are verified against deterministic metrics, domain-specific evaluation gates, and monotonic ratchet checks to prevent regressions.</p></div>
   <div class="faq-item"><h3>Q4: Can YOLOv8n Multi run locally on consumer hardware?</h3><p>Yes. It is engineered for efficient local execution (CPU and low-VRAM GPUs) as well as scaled training or inference environments.</p></div>
   <div class="faq-item"><h3>Q5: How does YOLOv8n Multi integrate with the rest of LemGendary?</h3><p>It connects directly with LemGendary AI Studio, the capability registry, and automated documentation/SFT pipelines.</p></div>
-  <div class="faq-item"><h3>Q6: Where are the canonical configuration and metrics tracked?</h3><p>Configuration, model metadata, and training/evaluation metrics are tracked in the project directory alongside <code>canonical_capabilities.json</code> and <code>lemgendary-docs</code>.</p></div>
+  <div class="faq-item"><h3>Q6: Where are the canonical configuration and metrics tracked?</h3><p>Configuration, model metadata, and training/evaluation metrics are tracked in the project directory alongside <code>canonical_capabilities.json</code> and <code>lemgendary-docs</code>.</p>
+<h3>Q7: How does the YOLO governor boost <code>mAP50</code> near SOTA convergence?</h3>
+<p>In <code>training/governance/yolo_run.py</code>, <code>_train_kwargs()</code> detects when the top-resolution 100% data rung is within 15% of target <code>mAP50</code> (or in a SOTA extension cycle) and automatically enables <code>cos_lr=True</code> (cosine annealing), <code>multi_scale=True</code>, <code>close_mosaic &gt;= 10</code>, and a low-LR fine-tune (<code>lr0=0.002</code>) on extension cycles. Parallel native <code>tar -xf</code> <code>.data</code> shard extraction and epoch-1 <code>None</code>-metrics-safe intra-epoch <code>progress.pth</code> checkpointing keep long Kaggle T4x2 runs fast and resumable.</p>
+</div>
 </section>
 </main>
 <footer>

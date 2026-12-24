@@ -390,3 +390,15 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+### Q7: How does the YOLO governor boost `mAP50` near SOTA convergence?
+
+In `training/governance/yolo_run.py`, `_train_kwargs()` detects when the
+top-resolution 100% data rung is within 15% of target `mAP50` (or in a SOTA
+extension cycle) and automatically enables `cos_lr=True` (cosine annealing),
+`multi_scale=True`, `close_mosaic >= 10`, and a low-LR fine-tune (`lr0=0.002`)
+on extension cycles. Parallel native `tar -xf` `.data` shard extraction
+(`training/data/directory_shards.py`) and epoch-1 `None`-metrics-safe
+intra-epoch `progress.pth` checkpointing
+(`training/governance/yolo_callbacks.py`)
+keep long Kaggle T4x2 runs fast and resumable.
