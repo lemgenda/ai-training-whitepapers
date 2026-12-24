@@ -59,6 +59,25 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.287] - 2026-12-24
+
+* **[DOCS] Sync Whitepapers, HTML Twins & Canonical Registries**
+  (`MD-Papers/PAPER_ENV_MANAGER.md`, `MD-Papers/PAPER_AI_STUDIO_GUI.md`,
+  `MD-Papers/PAPER_TRAINING_SUITE.md`, `papers/env_manager.html`,
+  `papers/ai-studio-whitepaper.html`, `papers/training-suite-master.html`,
+  `manifest/documents.json`, `canonical_capabilities.json`,
+  `canonical_capabilities.yaml`)
+  * Documented live `pip` upgrade streaming, 3-pass unlock re-planning,
+    immediate manifest sync, and `"html/md"` docs kind in Environment Manager
+    MD/HTML twins.
+  * Documented the native two-window `600x450` Tauri splash screen, self-hosted
+    WOFF2 fonts, and `CREATE_NO_WINDOW` shutdown hardening in AI Studio GUI
+    MD/HTML twins.
+  * Documented parallel `.data` shard extraction, YOLO `progress.pth` safety,
+    fail-fast Kaggle 404 pulls, and `forex_predictor` `min_confidence: 0.35` in
+    Training Suite MD/HTML twins; bumped `document_baseline` to
+    `v16.9.287-STABLE` across `documents.json` and `canonical_capabilities`.
+
 ### [v16.9.286] - 2026-12-22
 
 #### Features & Architecture

@@ -813,4 +813,16 @@ lemgendary-env-manager/tools/line_length_guard.py fix`) to auto-wrap Markdown
 **Q: How do I check if all sidecars and virtual environments are healthy?**
 A: Open **LemGendary AI Studio GUI -> Environment Manager** (or run `lem-env
 health`). It verifies Python 3.14, Git, Node/NPM, CUDA GPU detection, `.venv`
-integrity, and zero missing dependencies across all four ecosystem projects.
+integrity, and zero missing dependencies across all managed ecosystem projects.
+
+**Q: How does Step 5 stream live upgrade progress and handle unlocked
+packages?**
+A: `stream_pip_install()` in `env_manager/upgrade/pip_stream.py` streams `pip
+install` stdout line-by-line with `CREATE_NO_WINDOW` on Windows, emitting
+`XX.X% (N/Total)` progress events while preserving atomic `pip freeze` rollback.
+`_upgrade_python_dependencies()` runs up to 3 unlock re-plan passes so packages
+unblocked by parent upgrades (such as `optype`, `python-dateutil`, or `torch`)
+upgrade in the same run, syncs each project's `requirements.txt`,
+`package.json`, and central SSOT manifest immediately, and marks
+`lemgendary-docs` as a managed `"html/md"` project with no venv or package
+upgrades.

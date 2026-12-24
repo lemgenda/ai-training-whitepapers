@@ -1,11 +1,11 @@
 ---
 schema_version: 1.0.0
-document_baseline: v16.9.286-STABLE
+document_baseline: v16.9.287-STABLE
 runtime_engine_baseline: v16.9.272-STABLE
 desktop_client_baseline: v2.10.95
 dataset_compiler_baseline: v16.9.133-STABLE
 environment_manager_baseline: v16.9.99-STABLE
-last_audited: '2026-12-16'
+last_audited: "2026-12-24"
 control_planes:
   gui:
     framework: Tauri v2 + React 19 + Vite 8

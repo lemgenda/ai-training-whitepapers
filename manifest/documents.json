@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "document_baseline": "v16.9.286-STABLE",
-  "last_audited": "2026-12-22",
+  "document_baseline": "v16.9.287-STABLE",
+  "last_audited": "2026-12-24",
   "total_publications": 50,
   "author": "Lem Treursic",
   "documents": [
@@ -32,7 +32,7 @@
       "html_path": "papers/ai-studio-whitepaper.html",
       "md_path": "MD-Papers/PAPER_AI_STUDIO_GUI.md",
       "baseline_version": "v2.10.95",
-      "last_audited": "2026-12-10",
+      "last_audited": "2026-12-24",
       "status": "Canonical"
     },
     {
@@ -152,7 +152,7 @@
       "html_path": "papers/env_manager.html",
       "md_path": "MD-Papers/PAPER_ENV_MANAGER.md",
       "baseline_version": "v16.9.91-STABLE",
-      "last_audited": "2026-12-10",
+      "last_audited": "2026-12-24",
       "status": "Canonical"
     },
     {
@@ -462,7 +462,7 @@
       "html_path": "papers/training-suite-master.html",
       "md_path": "MD-Papers/PAPER_TRAINING_SUITE.md",
       "baseline_version": "v16.9.271-STABLE",
-      "last_audited": "2026-12-15",
+      "last_audited": "2026-12-24",
       "status": "Canonical"
     },
     {

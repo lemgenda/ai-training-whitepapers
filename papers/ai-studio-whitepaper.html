@@ -797,6 +797,9 @@ A: It loads the model's <code>best.pth</code> checkpoint, runs a standalone eval
 A: It opens the Pareto Model Soup dialog where you can select multiple vault donor checkpoints and weights (uniform by default) to average their parameters into a single higher-generalization soup checkpoint.</p>
 <p><strong>Q: How do I pull a model trained on Kaggle back to my local machine?</strong><br>
 A: Click <strong>Pull Model</strong> on the model card in <strong>Model Training</strong>. It downloads all registered variations (<code>pytorch/default</code>, <code>pytorch/fp32</code>, <code>onnx/fp16</code>, <code>onnx/fp32</code>, plus <code>onnx/int8</code> for LLM models) from Kaggle Models Hub into <code>LemGendaryModels/&lt;model&gt;/</code>.</p>
+<p><strong>Q: How does the desktop startup splash screen and clean shutdown work?</strong><br>
+A: Tauri v2 launches a fixed <code>600x450</code> frameless <code>#161f33</code> <code>splash</code> window (<code>public/splash.html</code>) with self-hosted WOFF2 fonts (<code>public/fonts/fonts.css</code>) while the <code>main</code> window loads hidden in the background. Once all 4 sidecars (<code>8000</code>, <code>8150</code>, <code>8200</code>, <code>8300</code>) are online and initial <code>health</code> + <code>hardware</code> payloads finish loading, <code>main</code> maximizes and closes <code>splash</code>. Closing <code>main</code> runs <code>stop_all_services_native()</code> with <code>CREATE_NO_WINDOW</code> (<code>0x08000000</code>) across every registered port without short-circuiting on single-service errors.</p>
+
 </section>
 </main>
 <footer>

@@ -2972,3 +2972,15 @@ tensors above `256px` to `256x256` before VGG16 LPIPS (cutting LPIPS FLOPs by
 `losses.py` and `val_metrics.py` serialize VGG16 downloads with a DDP rank-0
 `torch.distributed.barrier()`, and `context_resume.py` allows `mirnet_exposure`
 to scale a clamped checkpoint batch up to `min(batch_size, hw_safe_batch)`.
+
+**Q: How are `.data` directory shards, YOLO progress checkpoints, and Kaggle
+Hub 404 pulls hardened?**
+A: `ensure_unpacked_directory_dataset()` in `training/data/directory_shards.py`
+unpacks `.data` shards in parallel using native `tar -xf` on Linux/Kaggle (with
+a single-pass streaming `tarfile` fallback and cached `mkdir`). In
+`training/governance/yolo_callbacks.py`, `make_progress_checkpoint_hook()`
+guards `trainer.metrics is None` during epoch 1 and advances the interval timer
+before `save_model()` so failures back off cleanly. `kaggle_model_sync.py` and
+`job_kaggle_sync.py` fail fast on HTTP 404 unpublished variations instead of
+retrying 3x, and `forex_predictor.evaluation.min_confidence` is set to `0.35`
+in `unified_models_v2.yaml` so Fold 5 directional logits emit trade metrics.

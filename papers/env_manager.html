@@ -761,6 +761,9 @@ A: Step 5 (<code>DEPENDENCY AUDIT &amp; UPGRADES</code>) checks every candidate 
 A: Run <code>lem-env fix-lines --staged</code> (or <code>python lemgendary-env-manager/tools/line_length_guard.py fix</code>) to auto-wrap Markdown (80 chars) and Python (100 chars) lines, then re-stage and commit.</p>
 <p><strong>Q: How do I check if all sidecars and virtual environments are healthy?</strong><br>
 A: Open <strong>LemGendary AI Studio GUI -&gt; Environment Manager</strong> (or run <code>lem-env health</code>). It verifies Python 3.14, Git, Node/NPM, CUDA GPU detection, <code>.venv</code> integrity, and zero missing dependencies across all four ecosystem projects.</p>
+<p><strong>Q: How does Step 5 stream live upgrade progress and handle unlocked packages?</strong><br>
+A: <code>stream_pip_install()</code> in <code>env_manager/upgrade/pip_stream.py</code> streams <code>pip install</code> stdout line-by-line with <code>CREATE_NO_WINDOW</code> on Windows, emitting <code>XX.X% (N/Total)</code> progress events while preserving atomic <code>pip freeze</code> rollback. <code>_upgrade_python_dependencies()</code> runs up to 3 unlock re-plan passes so packages unblocked by parent upgrades upgrade in the same run, syncs each project manifest immediately, and marks <code>lemgendary-docs</code> as a managed <code>&quot;html/md&quot;</code> project with no venv or package upgrades.</p>
+
 </section>
 </main>
 <footer>

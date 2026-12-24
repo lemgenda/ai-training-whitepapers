@@ -822,3 +822,12 @@ A: Click **Pull Model** on the model card in **Model Training**. It downloads
 all registered variations (`pytorch/default`, `pytorch/fp32`, `onnx/fp16`,
 `onnx/fp32`, plus `onnx/int8` for LLM models) from Kaggle Models Hub into
 `LemGendaryModels/<model>/`.
+
+**Q: How does the desktop startup splash screen and clean shutdown work?**
+A: Tauri v2 launches a fixed `600x450` frameless `#161f33` `splash` window
+(`public/splash.html`) with self-hosted WOFF2 fonts (`public/fonts/fonts.css`)
+while the `main` window loads hidden in the background. Once all 4 sidecars
+(`8000`, `8150`, `8200`, `8300`) are online and initial `health` + `hardware`
+payloads finish loading, `main` maximizes and closes `splash`. Closing `main`
+runs `stop_all_services_native()` with `CREATE_NO_WINDOW` (`0x08000000`) across
+every registered port without short-circuiting on single-service errors.
