@@ -393,12 +393,14 @@ the project directory alongside `canonical_capabilities.json` and
 
 ### Q7: How does the YOLO governor boost `mAP50` near SOTA convergence?
 
-In `training/governance/yolo_run.py`, `_train_kwargs()` detects when the
+In `training/governance/yolo_run.py`, `_apply_map50_boost()` detects when the
 top-resolution 100% data rung is within 15% of target `mAP50` (or in a SOTA
-extension cycle) and automatically enables `cos_lr=True` (cosine annealing),
-`multi_scale=True`, `close_mosaic >= 10`, and a low-LR fine-tune (`lr0=0.002`)
-on extension cycles. Parallel native `tar -xf` `.data` shard extraction
-(`training/data/directory_shards.py`) and epoch-1 `None`-metrics-safe
-intra-epoch `progress.pth` checkpointing
-(`training/governance/yolo_callbacks.py`)
-keep long Kaggle T4x2 runs fast and resumable.
+extension cycle) and dynamically enables `cos_lr=True` (cosine annealing),
+`multi_scale=True`, `close_mosaic >= 10`, `mixup=0.1`, `copy_paste=0.1`,
+`lrf=0.01`, `warmup_epochs=1.0`, and a low-LR polish (`lr0=0.0015`) to
+eliminate cold-restart `mAP50` shocks. It also adapts to `Precision`, `Recall`,
+`F1`, and `Tightness` (`mAP50-95 / mAP50`) targets (`0.78 / 0.66 / 0.78 / 0.72
+/ 0.75 / 0.84`) by boosting `copy_paste` when recall lags, `cls` gain when
+precision lags, and `box` gain + `close_mosaic >= 12` when tightness lags.
+`yolo_callbacks.py` and `training/telemetry/{engine,schemas}.py` stream all six
+metrics plus worst-3 class APs into `metrics.csv` and `history.csv`.

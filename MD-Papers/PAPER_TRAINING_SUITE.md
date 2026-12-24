@@ -2481,7 +2481,8 @@ values.
   dataset `LemGendizedNafNetDenoising`). Targets: PSNR ≥ 40.2, SSIM ≥ 0.965,
   LPIPS ≤ 0.02, FID ≤ 4.0.
 - `yolov8n`: LemGendary YOLOv8n Multi-Task Model (category `yolo`, dataset
-  `LemGendizedYoloV8n`). Targets: mAP50 ≥ 0.74, mAP50-95 ≥ 0.55.
+  `LemGendizedYoloV8n`). Targets: mAP50 >= 0.78, mAP50-95 >= 0.66, Precision
+  >= 0.78, Recall >= 0.72, F1 >= 0.75, Tightness >= 0.84.
 - `professional_multitask_restoration`: LemGendary Professional Multi-Task
   Restoration Model (category `restoration`, dataset
   `LemGendizedMultitaskRestorationPro`). Targets: PSNR ≥ 32.0, SSIM ≥ 0.93,

@@ -149,7 +149,8 @@ literature. The LemGendary RL pipeline enforces six mandatory safeguards:
 | **ONNX Parity Error** | `< 1e-4` | `test_shooter_agent.py` |
 
 `ShooterRLGovernor` (`training/rl/shooter_governor.py`) manages progress-based
-LR/entropy annealing (`3e-4 -> 5e-5`, `0.01 -> 0.001`), stagnation exploration
+LR/entropy/aim-noise annealing (`3e-4 -> 5e-5`, `0.01 -> 0.001`,
+`aim_std: 0.25 -> 0.08`), stagnation exploration
 nudges, 20% anti-forgetting curriculum replay (every 5th epoch on stages 2-4
 revisits an earlier mastered stage), a progressive rollout horizon ladder
 (`512 -> 1024 -> 2048` steps read dynamically from `unified_models_v2.yaml`

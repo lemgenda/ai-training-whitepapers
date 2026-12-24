@@ -59,6 +59,17 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.288] - 2026-12-24
+
+* **[DOCS] Sync YOLOv8n & Training Suite Whitepapers for Full SOTA Metrics**
+  (`MD-Papers/PAPER_LEMGENDARY_YOLOV8N.md`, `papers/detection-yolov8n.html`,
+  `MD-Papers/PAPER_TRAINING_SUITE.md`): Documented the expanded `yolov8n`
+  SOTA targets (`mAP50 >= 0.78`, `mAP50-95 >= 0.66`, `Precision >= 0.78`,
+  `Recall >= 0.72`, `F1 >= 0.75`, `Tightness >= 0.84`), worst-3 class AP
+  telemetry in `metrics.csv` / `history.csv`, metric-aware governor tuning in
+  `_apply_map50_boost()`, and universal `LEM_RESUME_FROM_BEST=1` /
+  `LEM_FRESH_START=1` notebook environment flags across all models.
+
 ### [v16.9.287] - 2026-12-24
 
 * **[DOCS] Sync Whitepapers, HTML Twins & Canonical Registries**
