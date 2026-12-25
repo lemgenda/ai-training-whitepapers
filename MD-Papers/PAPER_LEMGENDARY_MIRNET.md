@@ -352,3 +352,18 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+### Q7: How does `mirnet_exposure` scale multi-scale capacity for SOTA?
+
+In `models/core_restoration.py`, `MIRNetProxy` supports stacked MIRNet-v2
+Multi-Scale Residual Blocks (`width=64`, `num_mrb=3`, `0.6848M` parameters)
+with parallel `1x / 0.5x / 0.25x` streams, Residual Contextual Blocks (RCB),
+and Selective Kernel Feature Fusion (SKFF), while keeping `num_mrb=0`
+(`0.0387M` parameters) backward-compatible for `mirnet_lowlight`. In
+`unified_models_v2.yaml`, `mirnet_exposure` trains with `learning_rate: 2e-4`,
+`batch_min: 16`, and SOTA targets `PSNR >= 25.5`, `SSIM >= 0.95`,
+`LPIPS <= 0.05`, and `FID <= 4.0`. In
+`training/governance/epoch_signals.py`, `METRIC_FOCUS_WEIGHTS["psnr"]`
+dynamically relaxes `current_lpips_weight` (`0.005`) and `current_ssim_weight`
+(`0.05`) whenever `PSNR` lags SOTA, complementing the existing `ssim`, `lpips`,
+and `fid` focus windows.

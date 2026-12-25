@@ -59,6 +59,15 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.289] - 2026-12-25
+
+* **[DOCS] Sync MIRNet v2 Whitepaper for `mirnet_exposure` Multi-Scale Upgrade**
+  (`MD-Papers/PAPER_LEMGENDARY_MIRNET.md`, `papers/mirnet.html`): Documented
+  the `width=64, num_mrb=3` (`0.6848M` params) MIRNet-v2 Multi-Scale Residual
+  Block upgrade (`1x / 0.5x / 0.25x` streams + RCB + SKFF), `learning_rate:
+  2e-4`, `batch_min: 16`, and raised SOTA targets (`PSNR >= 25.5`,
+  `SSIM >= 0.95`, `LPIPS <= 0.05`, `FID <= 4.0`).
+
 ### [v16.9.288] - 2026-12-24
 
 * **[DOCS] Sync YOLOv8n & Training Suite Whitepapers for Full SOTA Metrics**
