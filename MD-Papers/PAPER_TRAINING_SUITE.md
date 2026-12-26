@@ -2985,3 +2985,15 @@ before `save_model()` so failures back off cleanly. `kaggle_model_sync.py` and
 `job_kaggle_sync.py` fail fast on HTTP 404 unpublished variations instead of
 retrying 3x, and `forex_predictor.evaluation.min_confidence` is set to `0.35`
 in `unified_models_v2.yaml` so Fold 5 directional logits emit trade metrics.
+
+**Q: How do universal resume flags, per-head `head_metrics.csv` diagnostics,
+and superset CSV merges work?**
+A: `training/checkpoint/recovery.py` exposes `is_resume_from_best()`
+(`LEM_RESUME_FROM_BEST=1`) and `is_fresh_start()` (`LEM_FRESH_START=1`) across
+every model family (Vision, Restoration, Forex, LLM, YOLOv8n, and
+ShooterAgentGRU). Multi-headed models log per-head diagnostics to
+`head_metrics.csv` and auto-nudge lagging heads (`ShooterRLGovernor` adjusts
+`move_ent_scale`/`move_lr_mult`/`fire_ent_scale`/`dash_ent_scale`/`aim_norm_reg`
+and `MultiTaskRestorer` raises `router_balance_temp = 2.0` when
+`ActiveHeads < 6` or `RouterEntropy < 1.2`). `csv_merge._resolve_headers()`
+adopts superset donor headers so `kaggle_pull` preserves newly added columns.

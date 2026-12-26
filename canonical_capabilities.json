@@ -823,7 +823,7 @@
       },
       "hardware_constraints": {
         "min_vram_gb": 8.0,
-        "recommended_batch_size": 2,
+        "recommended_batch_size": 16,
         "supports_amp": true
       },
       "evidence": {

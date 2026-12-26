@@ -231,3 +231,13 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+### Q7: How does the governor prevent MoE head starvation?
+
+In `models/multitask_restorer.py`, `MultiTaskRestorer` accumulates validation
+router softmax weights and entropy via `_record_router_weights()` and exposes
+`pop_head_metrics()`, which `training/training/engine.py` logs per epoch to
+`head_metrics.csv` (`RouterEntropy`, `ActiveHeads`, and all 11 head weights).
+Whenever `ActiveHeads < 6` or `RouterEntropy < 1.2`, the governor raises
+`router_balance_temp = 2.0` during training to soften MoE routing and push
+gradients into starved heads, relaxing back to `1.0` once balanced.

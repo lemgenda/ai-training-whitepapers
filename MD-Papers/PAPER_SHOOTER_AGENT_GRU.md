@@ -180,8 +180,10 @@ periodic league snapshots, `stage_bests.json` resume persistence (with
 `0.50 * sota_target` mastery scaling and `5e-5` LR cap for adversarial
 `stage4_skynet`, freezing ship-pilot heads on `admiral` epochs to prevent
 catastrophic forgetting), universal `LEM_RESUME_FROM_BEST=1` /
-`LEM_FRESH_START=1` flags, and per-head epoch diagnostics (`MoveEntropy`,
+`LEM_FRESH_START=1` flags, per-head epoch diagnostics (`MoveEntropy`,
 `MoveTop1`, `AimNorm`, `FireRate`, `DashRate`, `ValueLoss`) in
-`head_metrics.csv`. Live browser deployment runs `shooter_agent_gru.onnx` via
+`head_metrics.csv`, and automatic per-head governor nudging (`move_ent_scale`,
+`move_lr_mult`, `fire_ent_scale`, `dash_ent_scale`, `aim_norm_reg`). Live
+browser deployment runs `shooter_agent_gru.onnx` via `StarEaterOnnxBot` (`F9`
 `StarEaterOnnxBot` (`F9` autopilot toggle in `StarEaterRetro`), maintaining
 the 256-dim GRU hidden state across frames.

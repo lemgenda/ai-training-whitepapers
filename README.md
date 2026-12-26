@@ -59,6 +59,15 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.291] - 2026-12-26
+
+* **[DOCS] Sync Per-Head Governor Nudging & Whitepaper Chart Generator**
+  (`MD-Papers/PAPER_SHOOTER_AGENT_GRU.md`, `papers/shooter-agent-gru.html`):
+  Documented per-head governor nudging for `ShooterAgentGRU` (`move_ent_scale`,
+  `move_lr_mult`, `fire_ent_scale`, `dash_ent_scale`, `aim_norm_reg`),
+  `MultiTaskRestorer` MoE `router_balance_temp` load-balancing, and
+  `lemgendary-env-manager/tools/generate_whitepaper_charts.py`.
+
 ### [v16.9.290] - 2026-12-26
 
 * **[DOCS] Sync Multi-Head Diagnostics, Glossary & Current State**
