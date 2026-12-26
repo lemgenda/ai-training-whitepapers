@@ -769,3 +769,23 @@ single authoritative resolution for this state."` and prescribe running
   `NCCL_TIMEOUT=10800`, `TORCH_NCCL_ASYNC_ERROR_HANDLING=1`, and
   `TORCH_NCCL_ENABLE_MONITORING=0` before multi-GPU `model.train()` so Rank 1
   never times out or spin-locks during Rank 0's read-only label scan.
+
+### Scenario 28: YOLOv8n FP32 `multi_scale` OOM & Ignored `lr0` `[CONFIRMED]`
+
+- **`symptom`**: Kaggle 2x T4 FP32 `yolov8n` run OOMs at `Size 1120` with
+  `batch=32`, and Ultralytics logs `optimizer=auto found, ignoring lr0=0.0015`.
+- **`context`**: `lemgendary-training-suite` `training/governance/yolo_run.py`.
+- **`remediation`**: Guard `multi_scale=True` behind `amp=True` or
+  `vram_gb >= 24.0`, and explicitly set `optimizer="SGD"` whenever
+  `[MAP50 BOOST]` sets `lr0=0.0015`.
+
+### Scenario 29: `kaggle_pull` CSV Columns & `ema` Epoch `[CONFIRMED]`
+
+- **`symptom`**: `kaggle_pull` logs `Cannot read the epoch of best.pth` on
+  Ultralytics checkpoints, or drops newly added `metrics.csv` columns
+  (`Precision`, `Recall`, `F1`, `Tightness`) during merge.
+- **`context`**: `training/utils/model_payload.py`,
+  `training/telemetry/csv_merge.py`.
+- **`remediation`**: Check both `"model"` and `"ema"` (preserving `raw=obj`)
+  in `model_payload_of()`, and adopt superset donor headers in
+  `csv_merge._resolve_headers()`.

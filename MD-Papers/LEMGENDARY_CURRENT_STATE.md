@@ -445,3 +445,19 @@ orphaned child processes and CPU/VRAM resource leaks:
   `LemGendaryDatasets/` or `LemGendaryModels/` on disk) with `409 Conflict`
   reference guards; `requirements-*.txt`, `package.json`, and `runtime_env.yaml`
   are excluded from all GUI manifest endpoints.
+
+### 10.2 Late-2026 Model & Governor Upgrades
+
+- **YOLOv8n (`v16.9.314`-`v16.9.322`)**: Full 6-metric SOTA telemetry
+  (`mAP50 >= 0.78`, `mAP50-95 >= 0.66`, `Precision >= 0.78`, `Recall >= 0.72`,
+  `F1 >= 0.75`, `Tightness >= 0.84`), metric-aware `[MAP50 BOOST]` with
+  VRAM-safe `multi_scale` and `optimizer=SGD`, superset `csv_merge` header
+  preservation, and Ultralytics `ema` epoch reading.
+- **MIRNet Exposure (`v16.9.317`-`v16.9.318`)**: Upgraded to `0.6848M`
+  MIRNet-v2 Multi-Scale Residual Blocks (`width=64, num_mrb=3`), `lr=2e-4`,
+  `batch_min=16`, and dynamic `PSNR` metric-focus window in `epoch_signals.py`.
+- **Multi-Head Diagnostics (`v16.9.321`-`v16.9.324`)**: Per-head
+  `head_metrics.csv` logging for `ShooterAgentGRU` and `MultiTaskRestorer`,
+  `stage4_skynet` `5e-5` LR cap with pilot-head freezing on `admiral` epochs,
+  and universal `LEM_RESUME_FROM_BEST=1` / `LEM_FRESH_START=1` flags across
+  all models.

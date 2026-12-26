@@ -479,6 +479,12 @@ the physical disk and training state.</li>
 <li><strong>OpenAPI Operation Counts</strong>: Environment Manager <code>33</code>, Dataset Compiler <code>48</code>, Model Training Suite <code>54</code>.</li>
 <li><strong>Governance Boundaries</strong>: Deletion is strictly registry-only (never touches <code>LemGendaryDatasets/</code> or <code>LemGendaryModels/</code> on disk) with <code>409 Conflict</code> reference guards; <code>requirements-*.txt</code>, <code>package.json</code>, and <code>runtime_env.yaml</code> are excluded from all GUI manifest endpoints.</li>
 </ul>
+<h3>10.2 Late-2026 Model &amp; Governor Upgrades</h3>
+<ul>
+<li><strong>YOLOv8n (<code>v16.9.314</code>-<code>v16.9.322</code>)</strong>: Full 6-metric SOTA telemetry (<code>mAP50 &gt;= 0.78</code>, <code>mAP50-95 &gt;= 0.66</code>, <code>Precision &gt;= 0.78</code>, <code>Recall &gt;= 0.72</code>, <code>F1 &gt;= 0.75</code>, <code>Tightness &gt;= 0.84</code>), metric-aware <code>[MAP50 BOOST]</code> with VRAM-safe <code>multi_scale</code> and <code>optimizer=SGD</code>, superset <code>csv_merge</code> header preservation, and Ultralytics <code>ema</code> epoch reading.</li>
+<li><strong>MIRNet Exposure (<code>v16.9.317</code>-<code>v16.9.318</code>)</strong>: Upgraded to <code>0.6848M</code> MIRNet-v2 Multi-Scale Residual Blocks (<code>width=64, num_mrb=3</code>), <code>lr=2e-4</code>, <code>batch_min=16</code>, and dynamic <code>PSNR</code> metric-focus window in <code>epoch_signals.py</code>.</li>
+<li><strong>Multi-Head Diagnostics (<code>v16.9.321</code>-<code>v16.9.324</code>)</strong>: Per-head <code>head_metrics.csv</code> logging for <code>ShooterAgentGRU</code> and <code>MultiTaskRestorer</code>, <code>stage4_skynet</code> <code>5e-5</code> LR cap with pilot-head freezing on <code>admiral</code> epochs, and universal <code>LEM_RESUME_FROM_BEST=1</code> / <code>LEM_FRESH_START=1</code> flags across all models.</li>
+</ul>
 </section>
 
 

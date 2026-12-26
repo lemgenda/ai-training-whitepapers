@@ -431,6 +431,12 @@ normal end of training with a recorded reason.</li>
 <p>Zero-VRAM PyTorch model instantiation under <code>with torch.device("meta"):</code> used by <code>POST /api/gui/registry/models/validate</code> to verify architecture <code>kwargs</code> and compute exact <code>parameters_m</code> and FP32 weight sizes without allocating GPU memory or downloading pretrained ImageNet weights.</p>
 <h3 id="sec-109-registry-only-deletion">10.9 Registry-Only Deletion</h3>
 <p>The safety invariant governing all GUI delete operations: removing a dataset, model, or preset edits only its YAML registry entry (after writing a <code>.bak</code> backup) and never deletes compiled shards in <code>LemGendaryDatasets/</code> or model checkpoints in <code>LemGendaryModels/</code>.</p>
+<h3 id="sec-1010-head-metrics-csv">10.10 Head Metrics CSV (<code>head_metrics.csv</code>)</h3>
+<p>Per-epoch multi-head diagnostic log written alongside <code>metrics.csv</code> for multi-headed architectures (<code>ShooterAgentGRU</code> logs <code>MoveEntropy</code>, <code>MoveTop1</code>, <code>AimNorm</code>, <code>FireRate</code>, <code>DashRate</code>, <code>ValueLoss</code>; <code>MultiTaskRestorer</code> logs <code>RouterEntropy</code>, <code>ActiveHeads</code>, and all 11 MoE head routing weights).</p>
+<h3 id="sec-1011-localization-tightness">10.11 Localization Tightness</h3>
+<p>The bounding-box precision ratio <code>mAP50-95 / mAP50</code> tracked for object detectors (<code>yolov8n</code> target <code>&gt;= 0.84</code>). Values below target trigger the YOLO governor to raise <code>box</code> loss gain and extend <code>close_mosaic</code>.</p>
+<h3 id="sec-1012-universal-resume-flags">10.12 Universal Resume Flags (<code>LEM_RESUME_FROM_BEST</code> / <code>LEM_FRESH_START</code>)</h3>
+<p>Environment variables (<code>=1</code>) honored across every model family in the suite (Vision, Restoration, Forex, LLM, YOLOv8n, and ShooterAgentGRU) to resume strictly from <code>best.pth</code>/<code>best.pt</code> or start fresh from Epoch 1.</p>
 </section>
 
 

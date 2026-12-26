@@ -515,3 +515,22 @@ The safety invariant governing all GUI delete operations: removing a dataset,
 model, or preset edits only its YAML registry entry (after writing a `.bak`
 backup) and never deletes compiled shards in `LemGendaryDatasets/` or model
 checkpoints in `LemGendaryModels/`.
+
+### 10.10 Head Metrics CSV (`head_metrics.csv`)
+
+Per-epoch multi-head diagnostic log written alongside `metrics.csv` for
+multi-headed architectures (`ShooterAgentGRU` logs `MoveEntropy`, `MoveTop1`,
+`AimNorm`, `FireRate`, `DashRate`, `ValueLoss`; `MultiTaskRestorer` logs
+`RouterEntropy`, `ActiveHeads`, and all 11 MoE head routing weights).
+
+### 10.11 Localization Tightness
+
+The bounding-box precision ratio `mAP50-95 / mAP50` tracked for object
+detectors (`yolov8n` target `>= 0.84`). Values below target trigger the YOLO
+governor to raise `box` loss gain and extend `close_mosaic`.
+
+### 10.12 Universal Resume Flags (`LEM_RESUME_FROM_BEST` / `LEM_FRESH_START`)
+
+Environment variables (`=1`) honored across every model family in the suite
+(Vision, Restoration, Forex, LLM, YOLOv8n, and ShooterAgentGRU) to resume
+strictly from `best.pth`/`best.pt` or start fresh from Epoch 1.

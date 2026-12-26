@@ -960,6 +960,20 @@ legacy <code>mds/</code> files.</li>
 <li><strong><code>context</code></strong>: <code>lemgendary-training-suite</code> <code>training/governance/yolo_run.py</code>.</li>
 <li><strong><code>remediation</code></strong>: Set <code>TORCH_NCCL_HEARTBEAT_TIMEOUT_SEC=10800</code>, <code>NCCL_TIMEOUT=10800</code>, <code>TORCH_NCCL_ASYNC_ERROR_HANDLING=1</code>, and <code>TORCH_NCCL_ENABLE_MONITORING=0</code> before multi-GPU <code>model.train()</code> so Rank 1 never times out or spin-locks during Rank 0's read-only label scan.</li>
 </ul>
+
+<h3 id="scenario-28-yolov8n-fp32-multi-scale-oom-ignored-lr0-confirmed">Scenario 28: YOLOv8n FP32 <code>multi_scale</code> OOM &amp; Ignored <code>lr0</code> <code>[CONFIRMED]</code></h3>
+<ul>
+<li><strong><code>symptom</code></strong>: Kaggle 2x T4 FP32 <code>yolov8n</code> run OOMs at <code>Size 1120</code> with <code>batch=32</code>, and Ultralytics logs <code>optimizer=auto found, ignoring lr0=0.0015</code>.</li>
+<li><strong><code>context</code></strong>: <code>lemgendary-training-suite</code> <code>training/governance/yolo_run.py</code>.</li>
+<li><strong><code>remediation</code></strong>: Guard <code>multi_scale=True</code> behind <code>amp=True</code> or <code>vram_gb &gt;= 24.0</code>, and explicitly set <code>optimizer="SGD"</code> whenever <code>[MAP50 BOOST]</code> sets <code>lr0=0.0015</code>.</li>
+</ul>
+
+<h3 id="scenario-29-kaggle-pull-csv-columns-ema-epoch-confirmed">Scenario 29: <code>kaggle_pull</code> CSV Columns &amp; <code>ema</code> Epoch <code>[CONFIRMED]</code></h3>
+<ul>
+<li><strong><code>symptom</code></strong>: <code>kaggle_pull</code> logs <code>Cannot read the epoch of best.pth</code> on Ultralytics checkpoints, or drops newly added <code>metrics.csv</code> columns (<code>Precision</code>, <code>Recall</code>, <code>F1</code>, <code>Tightness</code>) during merge.</li>
+<li><strong><code>context</code></strong>: <code>training/utils/model_payload.py</code>, <code>training/telemetry/csv_merge.py</code>.</li>
+<li><strong><code>remediation</code></strong>: Check both <code>"model"</code> and <code>"ema"</code> (preserving <code>raw=obj</code>) in <code>model_payload_of()</code>, and adopt superset donor headers in <code>csv_merge._resolve_headers()</code>.</li>
+</ul>
 </section>
 
 

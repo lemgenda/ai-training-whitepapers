@@ -59,6 +59,16 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.290] - 2026-12-26
+
+* **[DOCS] Sync Multi-Head Diagnostics, Glossary & Current State**
+  (`MD-Papers/PAPER_SHOOTER_AGENT_GRU.md`, `papers/shooter-agent-gru.html`,
+  `MD-Papers/AI_HELPER_TROUBLESHOOTING_KNOWLEDGE.md`, `MD-Papers/GLOSSARY.md`,
+  `MD-Papers/LEMGENDARY_CURRENT_STATE.md`): Documented `head_metrics.csv`
+  per-head diagnostics for `ShooterAgentGRU` and `MultiTaskRestorer`,
+  `stage4_skynet` anti-forgetting guards, universal `LEM_RESUME_FROM_BEST=1` /
+  `LEM_FRESH_START=1` flags, and YOLOv8n/MIRNet late-2026 upgrades.
+
 ### [v16.9.289] - 2026-12-25
 
 * **[DOCS] Sync MIRNet v2 Whitepaper for `mirnet_exposure` Multi-Scale Upgrade**

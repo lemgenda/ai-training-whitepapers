@@ -176,8 +176,12 @@ normalizes ego observations live in `collect_batched_rollout()`, persists to
 FP32/FP16 ONNX graphs via `_NormalizedShooterOnnxWrapper` so `StarEaterOnnxBot`
 receives identical
 normalization in the browser. `train_shooter.py` wires parallel bridges,
-periodic league snapshots, and `stage_bests.json` resume persistence (with
-`0.50 * sota_target` mastery scaling for adversarial `stage4_skynet`). Live
-browser deployment runs `shooter_agent_gru.onnx` via `StarEaterOnnxBot` (`F9`
-autopilot toggle in `StarEaterRetro`), maintaining the 256-dim GRU hidden state
-across frames.
+periodic league snapshots, `stage_bests.json` resume persistence (with
+`0.50 * sota_target` mastery scaling and `5e-5` LR cap for adversarial
+`stage4_skynet`, freezing ship-pilot heads on `admiral` epochs to prevent
+catastrophic forgetting), universal `LEM_RESUME_FROM_BEST=1` /
+`LEM_FRESH_START=1` flags, and per-head epoch diagnostics (`MoveEntropy`,
+`MoveTop1`, `AimNorm`, `FireRate`, `DashRate`, `ValueLoss`) in
+`head_metrics.csv`. Live browser deployment runs `shooter_agent_gru.onnx` via
+`StarEaterOnnxBot` (`F9` autopilot toggle in `StarEaterRetro`), maintaining
+the 256-dim GRU hidden state across frames.
