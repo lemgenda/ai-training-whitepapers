@@ -59,6 +59,19 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.292] - 2026-12-26
+
+* **[DOCS] `ShooterAgentGRU` 5-Role Definition of Done & DoD-Driven Governor**
+  * **What:** Added Section 6.1 to `MD-Papers/PAPER_SHOOTER_AGENT_GRU.md` and
+    its HTML twin `papers/shooter-agent-gru.html`, documenting the 5-role
+    6-gate Head Readiness matrix (`0.25 <= MoveEntropy <= 1.20`), rolling
+    3-epoch pilot/admiral reward and win-rate gates, `_weakest_role()` 60/40
+    scheduling, next-role head targeting, movement-collapse guard, adaptive
+    `stage4_skynet` LR ceiling, Epoch 6026 milestone, and the GUI
+    `Head Readiness` popover.
+  * **Why:** Keeps the `ShooterAgentGRU` scientific whitepaper and HTML twin
+    synchronized with `lemgendary-training-suite` `v16.9.333`–`v16.9.335`.
+
 ### [v16.9.291] - 2026-12-26
 
 * **[DOCS] Sync Per-Head Governor Nudging & Whitepaper Chart Generator**

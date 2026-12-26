@@ -183,7 +183,36 @@ catastrophic forgetting), universal `LEM_RESUME_FROM_BEST=1` /
 `LEM_FRESH_START=1` flags, per-head epoch diagnostics (`MoveEntropy`,
 `MoveTop1`, `AimNorm`, `FireRate`, `DashRate`, `ValueLoss`) in
 `head_metrics.csv`, and automatic per-head governor nudging (`move_ent_scale`,
-`move_lr_mult`, `fire_ent_scale`, `dash_ent_scale`, `aim_norm_reg`). Live
-browser deployment runs `shooter_agent_gru.onnx` via `StarEaterOnnxBot` (`F9`
+`move_lr_mult`, `fire_ent_scale`, `dash_ent_scale`, `aim_norm_reg`).
+
+### 6.1 Per-Role Definition of Done & DoD-Driven Governor
+
+To prevent single-epoch or single-role flukes from declaring SOTA complete,
+`ShooterRLGovernor` enforces a strict 5-role Definition of Done across
+`campaign`, `shepherd`, `autopilot`, `assassin`, and `admiral`:
+
+| Gate | Target | Scope |
+| :--- | :--- | :--- |
+| **Move Entropy** | `0.25 - 1.20` | All 5 roles (`_heads_pass`) |
+| **Move Top-1** | `>= 0.55` | All 5 roles (`_heads_pass`) |
+| **Aim Norm** | `0.75 - 1.38` | All 5 roles (`_heads_pass`) |
+| **Fire Rate** | `0.15 - 0.80` | All 5 roles (`_heads_pass`) |
+| **Dash Rate** | `0.08 - 0.70` | All 5 roles (`_heads_pass`) |
+| **Value Loss** | `<= 0.35` | All 5 roles (`_heads_pass`) |
+| **Pilot Rew/WR** | `>= 18.0` / `>= 0.75` | Rolling 3-ep mean (pilots) |
+| **Admiral Rew/WR** | `>= 10.0` / `>= 0.55` | Rolling 3-ep (`skynet`) |
+
+Once all 4 curriculum stages are unlocked, `select_stage()` applies
+`_weakest_role()` priority scheduling (60% of epochs target the role furthest
+from DoD, prioritizing roles failing `heads_ready()`; 40% rotate all 5 roles
+for anti-forgetting). All per-head nudges (`move_ent_scale` down to `0.0` with
+anti-collapse boost `1.5` below `MoveEntropy < 0.35`, and `move_lr_mult` up to
+`2.5x`) are computed from `self.role_heads[next_role]` to eliminate cross-role
+bleed, while `stage4_skynet` uses a `1.5e-4` LR ceiling while `admiral` reward
+is negative (tightening to `5e-5` once positive). By Epoch `6026`, `assassin`
+(`MoveTop1 0.84`, `MoveEntropy 0.63`), `admiral` (`0.71`, `0.97`), and
+`shepherd` (`0.67`, `1.07`) all achieved `6 / 6` Head Readiness, with live
+readiness surfaced on Desktop GUI model cards via the pinnable `Head Readiness`
+popover. Live browser deployment runs `shooter_agent_gru.onnx` via
 `StarEaterOnnxBot` (`F9` autopilot toggle in `StarEaterRetro`), maintaining
 the 256-dim GRU hidden state across frames.
