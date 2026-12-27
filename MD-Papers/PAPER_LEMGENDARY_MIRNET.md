@@ -366,4 +366,9 @@ and Selective Kernel Feature Fusion (SKFF), while keeping `num_mrb=0`
 `training/governance/epoch_signals.py`, `METRIC_FOCUS_WEIGHTS["psnr"]`
 dynamically relaxes `current_lpips_weight` (`0.005`) and `current_ssim_weight`
 (`0.05`) whenever `PSNR` lags SOTA, complementing the existing `ssim`, `lpips`,
-and `fid` focus windows.
+and `fid` focus windows. Under the universal Two-Phase Delayed Perceptual Gate
+(`_update_perceptual_gate()` in `training/training/engine.py`), training skips
+the `138M`-param VGG16/LPIPS backward pass during early/mid curriculum rungs
+(`~2.0x-2.5x` faster epochs while validation still measures LPIPS/FID) and
+automatically activates Phase 2 LPIPS fine-tuning once the top resolution rung
+(`>= 75%` data) or `>= 90%` of the PSNR SOTA target is reached.

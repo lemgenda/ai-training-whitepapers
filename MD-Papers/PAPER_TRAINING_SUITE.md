@@ -36,8 +36,8 @@ Guide](./PAPER_TRAINING_PATHOLOGY.md)
     Sentinels](#28-smart-governor-plateau-breaking-engine--nuclear-safety-sentinels)
   - [2.9. Differentiable Soft-Spearman Loss & Cross-Microbatch Rank Memory
     Bank](#29-differentiable-soft-spearman-loss--cross-microbatch-rank-memory-bank)
-  - [2.10. Spatial Statistical Pooling Upgrade (Mean and Std) & Universal Safety
-    Filter](#210-spatial-statistical-pooling-upgrade-mean-and-std--universal-safety-filter)
+  - [2.10. Spatial Statistical Pooling (Mean/Std) & Universal Safety
+    Filter](#210-spatial-statistical-pooling-meanstd--universal-safety-filter)
   - [2.11. Headless Kaggle Cloud Engine & Dataset
     Bypass](#211-headless-kaggle-cloud-engine--dataset-bypass)
   - [2.12. Universal Post-Training Target Audit & Interactive
@@ -109,9 +109,8 @@ Guide](./PAPER_TRAINING_PATHOLOGY.md)
     v16.9.214)](#245-kaggle-cloud-pipeline--hub-root-v169169-to-v169214)
   - [2.46. Shard Offset Index & Fast WebDataset Open (v16.9.215 to
     v16.9.218)](#246-shard-offset-index--fast-webdataset-open-v169215-to-v169218)
-  - [2.47. Kaggle Run Fixes: Manifold Dedupe, Log Lines, Decode Warnings &
-    Export Probe (v16.9.216 to
-    v16.9.223)](#247-kaggle-run-fixes-manifold-dedupe-log-lines-decode-warnings--export-probe-v169216-to-v169223)
+  - [2.47. Kaggle Run Fixes: Dedupe, Logs & Export Probe
+    (v16.9.216–223)](#247-kaggle-run-fixes-dedupe-logs--export-probe-v169216223)
   - [2.48. Visual Manifold Training & WebDataset Enhancements (v16.9.232)](#248-visual-manifold-training--webdataset-enhancements-v169232)
   - [2.49. Financial Forecasting Validation & Calibration Enhancements
     (v16.9.233)](#249-financial-forecasting-validation--calibration-enhancements-v169233)
@@ -809,7 +808,7 @@ executes this contract and emits structured machine-readable reports.
   $\binom{32}{2} = 496$ pairs per backward pass ($41.3\times$ rank gradient
   density) without increasing VRAM allocations.
 
-### 2.10. Spatial Statistical Pooling Upgrade (Mean and Std) & Universal Safety Filter
+### 2.10. Spatial Statistical Pooling (Mean/Std) & Universal Safety Filter
 
 - **Variance-Aware Feature Aggregation**: Augments standard Global Average
   Pooling ($\text{GAP}$) with spatial standard deviation channels:
@@ -2088,7 +2087,7 @@ shard modification times changed on upload.
   indexed the `upn_v2` train split in 440.3 s on 16 threads.
 - **Dependency**: `filelock` is declared (already installed with torch).
 
-### 2.47. Kaggle Run Fixes: Manifold Dedupe, Log Lines, Decode Warnings & Export Probe (v16.9.216 to v16.9.223)
+### 2.47. Kaggle Run Fixes: Dedupe, Logs & Export Probe (v16.9.216–223)
 
 Fixes from Kaggle runs 4, 5 and 6 of `upn_v2`, and the measured registry
 parameter counts.
@@ -2997,3 +2996,12 @@ ShooterAgentGRU). Multi-headed models log per-head diagnostics to
 and `MultiTaskRestorer` raises `router_balance_temp = 2.0` when
 `ActiveHeads < 6` or `RouterEntropy < 1.2`). `csv_merge._resolve_headers()`
 adopts superset donor headers so `kaggle_pull` preserves newly added columns.
+
+**Q: How does the Two-Phase Delayed Perceptual (LPIPS) Training Gate work?**
+A: `CombinedLoss.perceptual_active` (`training/losses.py`) and
+`_update_perceptual_gate()` (`training/training/engine.py`) govern all models
+with LPIPS and FID targets. During Phase 1 (early/mid curriculum rungs), the
+`138M`-param VGG16/LPIPS training backward pass is deferred (`~2.0x-2.5x`
+faster epochs while validation still measures LPIPS and FID every epoch).
+Phase 2 automatically enables training LPIPS once the model reaches the top
+resolution rung (`>= 75%` data) or `>= 90%` of its PSNR SOTA target.

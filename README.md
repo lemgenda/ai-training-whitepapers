@@ -59,6 +59,19 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.294] - 2026-12-27
+
+* **[DOCS] Two-Phase Delayed Perceptual (LPIPS) Gate in Whitepapers**
+  * **What:** Documented `CombinedLoss.perceptual_active` and
+    `_update_perceptual_gate()` (Phase 1 L1/fidelity warmup skipping VGG16
+    training backward pass for `~2.0x-2.5x` speedup; Phase 2 LPIPS activation
+    at top resolution `>= 75%` data or `>= 90%` PSNR SOTA) in
+    `MD-Papers/PAPER_LEMGENDARY_MIRNET.md`,
+    `MD-Papers/PAPER_TRAINING_SUITE.md`, and their HTML twins
+    `papers/mirnet.html` and `papers/training-suite-master.html`.
+  * **Why:** Keeps the training suite and restoration whitepapers synchronized
+    with `lemgendary-training-suite` `v16.9.338`.
+
 ### [v16.9.293] - 2026-12-27
 
 * **[DOCS] `ShooterAgentGRU` Epoch 8297 Milestone & `v16.9.337` Governor**
