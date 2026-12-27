@@ -59,6 +59,17 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.293] - 2026-12-27
+
+* **[DOCS] `ShooterAgentGRU` Epoch 8297 Milestone & `v16.9.337` Governor**
+  * **What:** Updated Section 6.1 of `MD-Papers/PAPER_SHOOTER_AGENT_GRU.md`
+    and `papers/shooter-agent-gru.html` with the Epoch `8297` positive-reward
+    breakthrough across all 4 pilot roles (`autopilot` `37.8%` WR, `shepherd`
+    `31.3%` WR, `campaign` `6.3%` WR, `assassin` `+1.46` avg5) and the
+    `v16.9.337` `aim_norm_reg = 0.03` / 1-in-20 `admiral` check-in updates.
+  * **Why:** Keeps the whitepaper and HTML twin current with
+    `lemgendary-training-suite` `v16.9.337` and live training results.
+
 ### [v16.9.292] - 2026-12-26
 
 * **[DOCS] `ShooterAgentGRU` 5-Role Definition of Done & DoD-Driven Governor**

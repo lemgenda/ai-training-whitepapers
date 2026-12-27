@@ -209,10 +209,15 @@ for anti-forgetting). All per-head nudges (`move_ent_scale` down to `0.0` with
 anti-collapse boost `1.5` below `MoveEntropy < 0.35`, and `move_lr_mult` up to
 `2.5x`) are computed from `self.role_heads[next_role]` to eliminate cross-role
 bleed, while `stage4_skynet` uses a `1.5e-4` LR ceiling while `admiral` reward
-is negative (tightening to `5e-5` once positive). By Epoch `6026`, `assassin`
-(`MoveTop1 0.84`, `MoveEntropy 0.63`), `admiral` (`0.71`, `0.97`), and
-`shepherd` (`0.67`, `1.07`) all achieved `6 / 6` Head Readiness, with live
-readiness surfaced on Desktop GUI model cards via the pinnable `Head Readiness`
-popover. Live browser deployment runs `shooter_agent_gru.onnx` via
-`StarEaterOnnxBot` (`F9` autopilot toggle in `StarEaterRetro`), maintaining
-the 256-dim GRU hidden state across frames.
+is negative (tightening to `5e-5` once positive), receives a 1-in-20 epoch
+anti-forgetting check-in during pilot stages, and applies `aim_norm_reg = 0.03`
+whenever `AimNorm > 1.35`. By Epoch `6026`, `assassin` (`MoveTop1 0.84`,
+`MoveEntropy 0.63`), `admiral` (`0.71`, `0.97`), and `shepherd` (`0.67`,
+`1.07`) all achieved `6 / 6` Head Readiness; by Epoch `8297`, all four pilot
+roles crossed into positive reward and active wins (`autopilot` `+6.66` /
+`37.8%` WR, `shepherd` `+5.31` / `31.3%` WR, `assassin` `+1.46` avg5,
+`campaign` `+1.14` / `6.3%` WR, `ValueLoss 0.025-0.128`), with live readiness
+surfaced on Desktop GUI model cards via the pinnable `Head Readiness` popover.
+Live browser deployment runs `shooter_agent_gru.onnx` via `StarEaterOnnxBot`
+(`F9` autopilot toggle in `StarEaterRetro`), maintaining the 256-dim GRU
+hidden state across frames.
