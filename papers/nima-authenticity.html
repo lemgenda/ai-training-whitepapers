@@ -216,6 +216,16 @@ Governance &amp; Specifications)</li>
   <div class="faq-item"><h3>Q5: How does NIMA Authenticity &amp; DeepFake Sentinel integrate with the rest of LemGendary?</h3><p>It connects directly with LemGendary AI Studio, the capability registry, and automated documentation/SFT pipelines.</p></div>
   <div class="faq-item"><h3>Q6: Where are the canonical configuration and metrics tracked?</h3><p>Configuration, model metadata, and training/evaluation metrics are tracked in the project directory alongside <code>canonical_capabilities.json</code> and <code>lemgendary-docs</code>.</p></div>
 </section>
+
+<!-- AUTO-CHARTS-START -->
+<section id="sec-telemetry-charts">
+<h2>Training Curves &amp; Model RL Performance</h2>
+<h3>Telemetry Charts &amp; Analysis (<code>nima_authenticity</code>)</h3>
+<h4>Metrics Curve</h4><figure><img src="../assets/charts/nima_authenticity/metrics_curves.png" alt="nima_authenticity metrics curves" loading="lazy"></figure><p>Across 31 recorded rows (up to Epoch 31), the latest telemetry reports Train_Loss=0.0685, Val_Loss=0.0910, LR=0.0001, Accuracy=0.9887, Quality_Score=98.8740, Data=1.0000 against SOTA targets (accuracy: 0.96). Dashed horizontal lines mark each target with [PASS] or [PENDING] status in the legend.</p>
+<h4>History Curve</h4><figure><img src="../assets/charts/nima_authenticity/history_curves.png" alt="nima_authenticity history curves" loading="lazy"></figure><p>The epoch-level history log (31 rows) tracks checkpoint progression, learning-rate annealing, and loss stability across the full run, confirming whether improvements are sustained rather than single-epoch variance.</p>
+<h4>Model RL Performance</h4><p>In real-life deployment (up to Epoch 31), nima_authenticity provides stable, deterministic inference aligned with its recorded validation curves; remaining SOTA gaps reflect ongoing curriculum progression.</p>
+</section>
+<!-- AUTO-CHARTS-END -->
 </main>
 <footer>
 <p>LemGendary AI Documentation Hub. Source: <code>MD-Papers/PAPER_NIMA_AUTHENTICITY.md</code>.</p>

@@ -210,3 +210,33 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`nima_aesthetic_mobile`)
+
+#### Metrics Curve
+
+![nima_aesthetic_mobile metrics](../assets/charts/nima_aesthetic_mobile/metrics_curves.png)
+
+Across 50 recorded rows (up to Epoch 50), the latest telemetry reports
+`Train_Loss=0.5150`, `Val_Loss=0.5341`, `LR=0.0000`, `PLCC=0.5104`,
+`SRCC=0.4938`, `Quality_Score=50.2096` against SOTA targets (`plcc: 0.65`,
+`srcc: 0.65`). Dashed horizontal lines mark each target with [PASS] or
+[PENDING] status in the legend.
+
+#### History Curve
+
+![nima_aesthetic_mobile history](../assets/charts/nima_aesthetic_mobile/history_curves.png)
+
+The epoch-level history log (50 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance
+
+In real-life deployment (up to Epoch 50), `nima_aesthetic_mobile` provides
+stable, deterministic inference aligned with its recorded validation curves;
+remaining SOTA gaps reflect ongoing curriculum progression.
+<!-- AUTO-CHARTS-END -->

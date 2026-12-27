@@ -695,6 +695,11 @@ otherwise).</li>
 Upgrade</strong> (opening <code>Health &amp; Version Drift</code>) and <strong>Remind Me Next Week</strong>
 (stamping a 7-day deferral).</li>
 </ul>
+<h3 id="sec-612-automated-whitepaper-chart-generator-v169108">6.12 Automated Whitepaper Chart Generator (v16.9.108)</h3>
+<ul>
+<li><strong>Multi-Source Chart Engine (<code>tools/generate_whitepaper_charts.py</code>)</strong>: Generates dark-themed, 100%-epoch, <code>_vN</code>-versioned PNG charts into <code>LemGendaryModels/&lt;model&gt;/visualizations/</code> from every available telemetry source (<code>metrics.csv</code>, <code>history.csv</code>, and <code>head_metrics.csv</code> for multi-headed models).</li>
+<li><strong>Adaptive Smoothing &amp; SOTA Target Lines</strong>: Automatically renders per-role rolling-mean curves for multi-role RL models (<code>&gt; 100</code> epochs), overlays moving-average trends on high-epoch single-role runs (<code>&gt; 300</code> epochs), draws dashed SSOT SOTA target lines from <code>unified_models_v2.yaml</code> plus canonical Head Readiness gates, and marks every target in the legend as <code>[PASS]</code> or <code>[PENDING]</code>.</li>
+</ul>
 </section>
 
 <section id="sec-7-unified-models-registry">

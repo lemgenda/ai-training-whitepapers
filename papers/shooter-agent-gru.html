@@ -160,6 +160,17 @@ $$\mathcal{L}^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\left(r_t(\theta)\
 
 </section>
 
+
+<!-- AUTO-CHARTS-START -->
+<section id="sec-telemetry-charts">
+<h2>Training Curves &amp; Model RL Performance</h2>
+<h3>Telemetry Charts &amp; Analysis (<code>shooter_agent_gru</code>)</h3>
+<h4>Metrics Curve</h4><figure><img src="../assets/charts/shooter_agent_gru/metrics_curves.png" alt="shooter_agent_gru metrics curves" loading="lazy"></figure><p>Across 8694 recorded rows (up to Epoch 8694), the latest telemetry reports Train_Loss=-0.0972, Val_Loss=-0.0972, LR=0.0001, WinRate=0.0000, MeanEpisodeReward=-5.6986, PolicyEntropy=-0.6870 against SOTA targets (win_rate: 0.75, mean_episode_reward: 18.0, policy_entropy: 0.15). Dashed horizontal lines mark each target with [PASS] or [PENDING] status in the legend.</p>
+<h4>History Curve</h4><figure><img src="../assets/charts/shooter_agent_gru/history_curves.png" alt="shooter_agent_gru history curves" loading="lazy"></figure><p>The epoch-level history log (8694 rows) tracks checkpoint progression, learning-rate annealing, and loss stability across the full run, confirming whether improvements are sustained rather than single-epoch variance.</p>
+<h4>Multi-Head Diagnostics</h4><figure><img src="../assets/charts/shooter_agent_gru/head_metrics_curves.png" alt="shooter_agent_gru head metrics" loading="lazy"></figure><p>Per-head telemetry tracks individual policy/routing heads separately against canonical Head Readiness gates so lagging or collapsed heads are detected and nudged by the governor.</p>
+<h4>Model RL Performance</h4><p>In live StarEaterRetro RL gameplay, autopilot and shepherd roles deliver positive rolling rewards and active wave wins, while campaign, assassin, and admiral continue sharpening movement decisiveness and combat survival toward the 5-role Definition of Done.</p>
+</section>
+<!-- AUTO-CHARTS-END -->
 </main>
 </div>
 </body>

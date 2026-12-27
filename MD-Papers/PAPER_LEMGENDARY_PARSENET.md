@@ -227,3 +227,33 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`parsenet`)
+
+#### Metrics Curve
+
+![parsenet metrics](../assets/charts/parsenet/metrics_curves.png)
+
+Across 10 recorded rows (up to Epoch 10), the latest telemetry reports
+`LR=0.0009`, `mIoU=0.5077`, `Quality_Score=50.7736`, `Data=0.3500` against SOTA
+targets (`miou: 0.86`). Dashed horizontal lines mark each target with [PASS] or
+[PENDING] status in the legend.
+
+#### History Curve
+
+![parsenet history](../assets/charts/parsenet/history_curves.png)
+
+The epoch-level history log (10 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance
+
+In real-life image restoration (up to Epoch 10), `parsenet` preserves
+structural fidelity and tone balance while progressive curriculum rungs and
+Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA
+LPIPS/FID.
+<!-- AUTO-CHARTS-END -->

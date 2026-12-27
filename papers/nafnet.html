@@ -793,6 +793,20 @@ Governance &amp; Specifications)</li>
   <div class="faq-item"><h3>Q5: How does High integrate with the rest of LemGendary?</h3><p>It connects directly with LemGendary AI Studio, the capability registry, and automated documentation/SFT pipelines.</p></div>
   <div class="faq-item"><h3>Q6: Where are the canonical configuration and metrics tracked?</h3><p>Configuration, model metadata, and training/evaluation metrics are tracked in the project directory alongside <code>canonical_capabilities.json</code> and <code>lemgendary-docs</code>.</p></div>
 </section>
+
+<!-- AUTO-CHARTS-START -->
+<section id="sec-telemetry-charts">
+<h2>Training Curves &amp; Model RL Performance</h2>
+<h3>Telemetry Charts &amp; Analysis (<code>nafnet_debluring</code>)</h3>
+<h4>Metrics Curve (nafnet_debluring)</h4><figure><img src="../assets/charts/nafnet_debluring/metrics_curves.png" alt="nafnet_debluring metrics curves" loading="lazy"></figure><p>Across 79 recorded rows (up to Epoch 79), the latest telemetry reports Train_Loss=0.0036, Val_Loss=0.0038, LR=0.0000, PSNR=33.9111, SSIM=0.9753, LPIPS=0.0382 against SOTA targets (psnr: 33.9, ssim: 0.97, lpips: 0.04, fid: 6.0). Dashed horizontal lines mark each target with [PASS] or [PENDING] status in the legend.</p>
+<h4>History Curve (nafnet_debluring)</h4><figure><img src="../assets/charts/nafnet_debluring/history_curves.png" alt="nafnet_debluring history curves" loading="lazy"></figure><p>The epoch-level history log (79 rows) tracks checkpoint progression, learning-rate annealing, and loss stability across the full run, confirming whether improvements are sustained rather than single-epoch variance.</p>
+<h4>Model RL Performance (nafnet_debluring)</h4><p>In real-life image restoration (up to Epoch 79), nafnet_debluring preserves structural fidelity and tone balance while progressive curriculum rungs and Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA LPIPS/FID.</p>
+<h3>Telemetry Charts &amp; Analysis (<code>nafnet_denoising</code>)</h3>
+<h4>Metrics Curve (nafnet_denoising)</h4><figure><img src="../assets/charts/nafnet_denoising/metrics_curves.png" alt="nafnet_denoising metrics curves" loading="lazy"></figure><p>Across 24 recorded rows (up to Epoch 24), the latest telemetry reports Train_Loss=0.0014, Val_Loss=0.0014, LR=0.0001, PSNR=48.2926, SSIM=0.9976, LPIPS=0.0040 against SOTA targets (psnr: 40.2, ssim: 0.965, lpips: 0.02, fid: 4.0). Dashed horizontal lines mark each target with [PASS] or [PENDING] status in the legend.</p>
+<h4>History Curve (nafnet_denoising)</h4><figure><img src="../assets/charts/nafnet_denoising/history_curves.png" alt="nafnet_denoising history curves" loading="lazy"></figure><p>The epoch-level history log (24 rows) tracks checkpoint progression, learning-rate annealing, and loss stability across the full run, confirming whether improvements are sustained rather than single-epoch variance.</p>
+<h4>Model RL Performance (nafnet_denoising)</h4><p>In real-life image restoration (up to Epoch 24), nafnet_denoising preserves structural fidelity and tone balance while progressive curriculum rungs and Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA LPIPS/FID.</p>
+</section>
+<!-- AUTO-CHARTS-END -->
 </main>
 <footer>
 <p>LemGendary AI Documentation Hub. Source: <code>MD-Papers/PAPER_LEMGENDARY_NAFNET.md</code>.</p>

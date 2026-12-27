@@ -1008,3 +1008,34 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`forex_predictor`)
+
+#### Metrics Curve
+
+![forex_predictor metrics](../assets/charts/forex_predictor/metrics_curves.png)
+
+Across 13 recorded rows (up to Epoch 13), the latest telemetry reports
+`Phase=1.0000`, `Fold=5.0000`, `Train_Loss=2.1905`, `Val_Loss=2.3654`,
+`LR=0.0001`, `DirAcc=36.8768` against SOTA targets (`dir_acc: 58.5`, `win_rate:
+56.0`, `profit_factor: 1.65`, `sharpe_ratio: 1.85`, `sortino_ratio: 2.1`).
+Dashed horizontal lines mark each target with [PASS] or [PENDING] status in the
+legend.
+
+#### History Curve
+
+![forex_predictor history](../assets/charts/forex_predictor/history_curves.png)
+
+The epoch-level history log (12 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance
+
+In real-life deployment (up to Epoch 13), `forex_predictor` provides stable,
+deterministic inference aligned with its recorded validation curves; remaining
+SOTA gaps reflect ongoing curriculum progression.
+<!-- AUTO-CHARTS-END -->

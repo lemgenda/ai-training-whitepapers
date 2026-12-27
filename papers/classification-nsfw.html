@@ -224,6 +224,16 @@ Governance &amp; Specifications)</li>
   <div class="faq-item"><h3>Q5: How does Universal NSFW Safety Classifier integrate with the rest of LemGendary?</h3><p>It connects directly with LemGendary AI Studio, the capability registry, and automated documentation/SFT pipelines.</p></div>
   <div class="faq-item"><h3>Q6: Where are the canonical configuration and metrics tracked?</h3><p>Configuration, model metadata, and training/evaluation metrics are tracked in the project directory alongside <code>canonical_capabilities.json</code> and <code>lemgendary-docs</code>.</p></div>
 </section>
+
+<!-- AUTO-CHARTS-START -->
+<section id="sec-telemetry-charts">
+<h2>Training Curves &amp; Model RL Performance</h2>
+<h3>Telemetry Charts &amp; Analysis (<code>universal_nsfw_classification</code>)</h3>
+<h4>Metrics Curve</h4><figure><img src="../assets/charts/universal_nsfw_classification/metrics_curves.png" alt="universal_nsfw_classification metrics curves" loading="lazy"></figure><p>Across 14 recorded rows (up to Epoch 14), the latest telemetry reports Train_Loss=0.0278, Val_Loss=0.7873, LR=0.0000, Accuracy=0.7365, Quality_Score=73.6518, Data=1.0000 against SOTA targets (accuracy: 0.98). Dashed horizontal lines mark each target with [PASS] or [PENDING] status in the legend.</p>
+<h4>History Curve</h4><figure><img src="../assets/charts/universal_nsfw_classification/history_curves.png" alt="universal_nsfw_classification history curves" loading="lazy"></figure><p>The epoch-level history log (14 rows) tracks checkpoint progression, learning-rate annealing, and loss stability across the full run, confirming whether improvements are sustained rather than single-epoch variance.</p>
+<h4>Model RL Performance</h4><p>In real-life deployment (up to Epoch 14), universal_nsfw_classification provides stable, deterministic inference aligned with its recorded validation curves; remaining SOTA gaps reflect ongoing curriculum progression.</p>
+</section>
+<!-- AUTO-CHARTS-END -->
 </main>
 <footer>
 <p>LemGendary AI Documentation Hub. Source: <code>MD-Papers/PAPER_LEMGENDARY_NSFW_CLASSIFIER.md</code>.</p>

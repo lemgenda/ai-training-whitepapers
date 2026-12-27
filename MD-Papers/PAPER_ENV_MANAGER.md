@@ -714,6 +714,20 @@ central manifest (`check_npm_manifest`, finding `ssot_npm_manifest`; the
   Upgrade** (opening `Health & Version Drift`) and **Remind Me Next Week**
   (stamping a 7-day deferral).
 
+### 6.12 Automated Whitepaper Chart Generator (v16.9.108)
+
+- **Multi-Source Chart Engine (`tools/generate_whitepaper_charts.py`)**:
+  Generates dark-themed, 100%-epoch, `_vN`-versioned PNG charts into
+  `LemGendaryModels/<model>/visualizations/` from every available telemetry
+  source (`metrics.csv`, `history.csv`, and `head_metrics.csv` for
+  multi-headed models).
+- **Adaptive Smoothing & SOTA Target Lines**: Automatically renders per-role
+  rolling-mean curves for multi-role RL models (`> 100` epochs), overlays
+  moving-average trends on high-epoch single-role runs (`> 300` epochs), draws
+  dashed SSOT SOTA target lines from `unified_models_v2.yaml` plus canonical
+  Head Readiness gates, and marks every target in the legend as `[PASS]` or
+  `[PENDING]`.
+
 ---
 
 ## 7. Unified Models Registry

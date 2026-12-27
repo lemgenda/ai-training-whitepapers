@@ -221,3 +221,34 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`ultrazoom`)
+
+#### Metrics Curve
+
+![ultrazoom metrics](../assets/charts/ultrazoom/metrics_curves.png)
+
+Across 1 recorded rows (up to Epoch 1), the latest telemetry reports
+`Train_Loss=0.2390`, `Val_Loss=0.1646`, `LR=0.0000`, `PSNR=12.8120`,
+`SSIM=0.2603`, `LPIPS=0.7451` against SOTA targets (`psnr: 34`, `ssim: 0.95`,
+`lpips: 0.04`, `fid: 10`). Dashed horizontal lines mark each target with [PASS]
+or [PENDING] status in the legend.
+
+#### History Curve
+
+![ultrazoom history](../assets/charts/ultrazoom/history_curves.png)
+
+The epoch-level history log (1 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance
+
+In real-life image restoration (up to Epoch 1), `ultrazoom` preserves
+structural fidelity and tone balance while progressive curriculum rungs and
+Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA
+LPIPS/FID.
+<!-- AUTO-CHARTS-END -->

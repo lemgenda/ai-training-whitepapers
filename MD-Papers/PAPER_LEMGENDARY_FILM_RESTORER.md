@@ -222,3 +222,34 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`film_restorer`)
+
+#### Metrics Curve
+
+![film_restorer metrics](../assets/charts/film_restorer/metrics_curves.png)
+
+Across 4 recorded rows (up to Epoch 4), the latest telemetry reports
+`Train_Loss=0.0019`, `Val_Loss=0.0020`, `LR=0.0010`, `PSNR=49.1049`,
+`SSIM=0.9947`, `LPIPS=0.0000` against SOTA targets (`psnr: 24`, `ssim: 0.8`,
+`lpips: 0.25`, `fid: 12`). Dashed horizontal lines mark each target with [PASS]
+or [PENDING] status in the legend.
+
+#### History Curve
+
+![film_restorer history](../assets/charts/film_restorer/history_curves.png)
+
+The epoch-level history log (4 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance
+
+In real-life image restoration (up to Epoch 4), `film_restorer` preserves
+structural fidelity and tone balance while progressive curriculum rungs and
+Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA
+LPIPS/FID.
+<!-- AUTO-CHARTS-END -->

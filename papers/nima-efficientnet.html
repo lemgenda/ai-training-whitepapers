@@ -215,6 +215,16 @@ Governance &amp; Specifications)</li>
   <div class="faq-item"><h3>Q5: How does NIMA Aesthetic EfficientNetV2 integrate with the rest of LemGendary?</h3><p>It connects directly with LemGendary AI Studio, the capability registry, and automated documentation/SFT pipelines.</p></div>
   <div class="faq-item"><h3>Q6: Where are the canonical configuration and metrics tracked?</h3><p>Configuration, model metadata, and training/evaluation metrics are tracked in the project directory alongside <code>canonical_capabilities.json</code> and <code>lemgendary-docs</code>.</p></div>
 </section>
+
+<!-- AUTO-CHARTS-START -->
+<section id="sec-telemetry-charts">
+<h2>Training Curves &amp; Model RL Performance</h2>
+<h3>Telemetry Charts &amp; Analysis (<code>nima_aesthetic_efficientnet</code>)</h3>
+<h4>Metrics Curve</h4><figure><img src="../assets/charts/nima_aesthetic_efficientnet/metrics_curves.png" alt="nima_aesthetic_efficientnet metrics curves" loading="lazy"></figure><p>Across 49 recorded rows (up to Epoch 49), the latest telemetry reports Train_Loss=0.1276, Val_Loss=0.2104, LR=0.0001, PLCC=0.4384, SRCC=0.4891, Quality_Score=46.3763 against SOTA targets (plcc: 0.7, srcc: 0.7). Dashed horizontal lines mark each target with [PASS] or [PENDING] status in the legend.</p>
+<h4>History Curve</h4><figure><img src="../assets/charts/nima_aesthetic_efficientnet/history_curves.png" alt="nima_aesthetic_efficientnet history curves" loading="lazy"></figure><p>The epoch-level history log (49 rows) tracks checkpoint progression, learning-rate annealing, and loss stability across the full run, confirming whether improvements are sustained rather than single-epoch variance.</p>
+<h4>Model RL Performance</h4><p>In real-life deployment (up to Epoch 49), nima_aesthetic_efficientnet provides stable, deterministic inference aligned with its recorded validation curves; remaining SOTA gaps reflect ongoing curriculum progression.</p>
+</section>
+<!-- AUTO-CHARTS-END -->
 </main>
 <footer>
 <p>LemGendary AI Documentation Hub. Source: <code>MD-Papers/PAPER_NIMA_EFFICIENTNET.md</code>.</p>

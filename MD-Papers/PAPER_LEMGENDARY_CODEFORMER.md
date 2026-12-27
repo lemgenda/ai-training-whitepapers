@@ -257,3 +257,34 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`codeformer`)
+
+#### Metrics Curve
+
+![codeformer metrics](../assets/charts/codeformer/metrics_curves.png)
+
+Across 33 recorded rows (up to Epoch 33), the latest telemetry reports
+`Train_Loss=0.0001`, `Val_Loss=0.0002`, `LR=0.0006`, `FID=4.3673`,
+`PSNR=37.7921`, `SSIM=0.9447` against SOTA targets (`fid: 5.2`, `psnr: 30.5`,
+`ssim: 0.93`, `lpips: 0.08`). Dashed horizontal lines mark each target with
+[PASS] or [PENDING] status in the legend.
+
+#### History Curve
+
+![codeformer history](../assets/charts/codeformer/history_curves.png)
+
+The epoch-level history log (33 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance
+
+In real-life image restoration (up to Epoch 33), `codeformer` preserves
+structural fidelity and tone balance while progressive curriculum rungs and
+Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA
+LPIPS/FID.
+<!-- AUTO-CHARTS-END -->

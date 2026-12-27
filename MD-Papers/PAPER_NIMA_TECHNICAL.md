@@ -210,3 +210,33 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`nima_technical`)
+
+#### Metrics Curve
+
+![nima_technical metrics](../assets/charts/nima_technical/metrics_curves.png)
+
+Across 465 recorded rows (up to Epoch 465), the latest telemetry reports
+`Train_Loss=0.3194`, `Val_Loss=0.5790`, `LR=0.0000`, `PLCC=0.8085`,
+`SRCC=0.8044`, `Rank_Margin=0.2626` against SOTA targets (`plcc: 0.91`, `srcc:
+0.91`, `rank_margin: 0.05`). Dashed horizontal lines mark each target with
+[PASS] or [PENDING] status in the legend.
+
+#### History Curve
+
+![nima_technical history](../assets/charts/nima_technical/history_curves.png)
+
+The epoch-level history log (465 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance
+
+In real-life deployment (up to Epoch 465), `nima_technical` provides stable,
+deterministic inference aligned with its recorded validation curves; remaining
+SOTA gaps reflect ongoing curriculum progression.
+<!-- AUTO-CHARTS-END -->

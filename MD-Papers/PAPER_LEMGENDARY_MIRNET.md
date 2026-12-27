@@ -372,3 +372,61 @@ the `138M`-param VGG16/LPIPS backward pass during early/mid curriculum rungs
 (`~2.0x-2.5x` faster epochs while validation still measures LPIPS/FID) and
 automatically activates Phase 2 LPIPS fine-tuning once the top resolution rung
 (`>= 75%` data) or `>= 90%` of the PSNR SOTA target is reached.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`mirnet_exposure`)
+
+#### Metrics Curve (mirnet_exposure)
+
+![mirnet_exposure metrics](../assets/charts/mirnet_exposure/metrics_curves.png)
+
+Across 6 recorded rows (up to Epoch 6), the latest telemetry reports
+`Train_Loss=0.0315`, `Val_Loss=0.0312`, `LR=0.0001`, `PSNR=22.7900`,
+`SSIM=0.9515`, `LPIPS=0.1220` against SOTA targets (`psnr: 25.5`, `ssim: 0.95`,
+`lpips: 0.05`, `fid: 4.0`). Dashed horizontal lines mark each target with
+[PASS] or [PENDING] status in the legend.
+
+#### History Curve (mirnet_exposure)
+
+![mirnet_exposure history](../assets/charts/mirnet_exposure/history_curves.png)
+
+The epoch-level history log (5 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance (mirnet_exposure)
+
+In real-life image restoration (up to Epoch 6), `mirnet_exposure` preserves
+structural fidelity and tone balance while progressive curriculum rungs and
+Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA
+LPIPS/FID.
+
+### Telemetry Charts & Analysis (`mirnet_lowlight`)
+
+#### Metrics Curve (mirnet_lowlight)
+
+![mirnet_lowlight metrics](../assets/charts/mirnet_lowlight/metrics_curves.png)
+
+Across 372 recorded rows (up to Epoch 372), the latest telemetry reports
+`Train_Loss=0.0045`, `Val_Loss=0.0037`, `LR=0.0000`, `PSNR=45.9777`,
+`SSIM=0.9884`, `LPIPS=0.0333` against SOTA targets (`psnr: 25.5`, `ssim: 0.95`,
+`lpips: 0.05`, `fid: 4.0`). Dashed horizontal lines mark each target with
+[PASS] or [PENDING] status in the legend.
+
+#### History Curve (mirnet_lowlight)
+
+![mirnet_lowlight history](../assets/charts/mirnet_lowlight/history_curves.png)
+
+The epoch-level history log (372 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance (mirnet_lowlight)
+
+In real-life image restoration (up to Epoch 372), `mirnet_lowlight` preserves
+structural fidelity and tone balance while progressive curriculum rungs and
+Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA
+LPIPS/FID.
+<!-- AUTO-CHARTS-END -->

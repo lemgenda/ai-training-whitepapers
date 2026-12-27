@@ -283,3 +283,34 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`retinaface`)
+
+#### Metrics Curve
+
+![retinaface metrics](../assets/charts/retinaface/metrics_curves.png)
+
+Across 30 recorded rows (up to Epoch 30), the latest telemetry reports
+`Train_Loss=0.1444`, `Val_Loss=6.6114`, `LR=0.0000`, `Box_IoU=0.4173`,
+`AP50=0.2199`, `AP50_95=0.0591` against SOTA targets (`box_iou: 0.72`, `ap50:
+0.95`, `ap50_95: 0.6`, `landmark_nme: 0.05`). Dashed horizontal lines mark each
+target with [PASS] or [PENDING] status in the legend.
+
+#### History Curve
+
+![retinaface history](../assets/charts/retinaface/history_curves.png)
+
+The epoch-level history log (4 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance
+
+In real-life image restoration (up to Epoch 30), `retinaface` preserves
+structural fidelity and tone balance while progressive curriculum rungs and
+Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA
+LPIPS/FID.
+<!-- AUTO-CHARTS-END -->

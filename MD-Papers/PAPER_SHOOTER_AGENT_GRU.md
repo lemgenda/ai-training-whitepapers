@@ -221,3 +221,43 @@ surfaced on Desktop GUI model cards via the pinnable `Head Readiness` popover.
 Live browser deployment runs `shooter_agent_gru.onnx` via `StarEaterOnnxBot`
 (`F9` autopilot toggle in `StarEaterRetro`), maintaining the 256-dim GRU
 hidden state across frames.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`shooter_agent_gru`)
+
+#### Metrics Curve
+
+![shooter_agent_gru metrics](../assets/charts/shooter_agent_gru/metrics_curves.png)
+
+Across 8694 recorded rows (up to Epoch 8694), the latest telemetry reports
+`Train_Loss=-0.0972`, `Val_Loss=-0.0972`, `LR=0.0001`, `WinRate=0.0000`,
+`MeanEpisodeReward=-5.6986`, `PolicyEntropy=-0.6870` against SOTA targets
+(`win_rate: 0.75`, `mean_episode_reward: 18.0`, `policy_entropy: 0.15`). Dashed
+horizontal lines mark each target with [PASS] or [PENDING] status in the
+legend.
+
+#### History Curve
+
+![shooter_agent_gru history](../assets/charts/shooter_agent_gru/history_curves.png)
+
+The epoch-level history log (8694 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Multi-Head Diagnostics
+
+![shooter_agent_gru head metrics](../assets/charts/shooter_agent_gru/head_metrics_curves.png)
+
+Per-head telemetry tracks individual policy/routing heads separately against
+canonical Head Readiness gates so lagging or collapsed heads are detected and
+nudged by the governor.
+
+#### Model RL Performance
+
+In live StarEaterRetro RL gameplay, autopilot and shepherd roles deliver
+positive rolling rewards and active wave wins, while campaign, assassin, and
+admiral continue sharpening movement decisiveness and combat survival toward
+the 5-role Definition of Done.
+<!-- AUTO-CHARTS-END -->

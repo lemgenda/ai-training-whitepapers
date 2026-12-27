@@ -59,6 +59,18 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.295] - 2026-12-27
+
+* **[DOCS] Env Manager Chart Engine & Fleet Whitepaper Charts + RL Analysis**
+  * **What:** Added Section 6.12 to `MD-Papers/PAPER_ENV_MANAGER.md` and
+    `papers/env_manager.html` for `generate_whitepaper_charts.py` (`v16.9.108`),
+    copied the latest SOTA-annotated `metrics_curves`, `history_curves`, and
+    `head_metrics_curves` PNGs into `assets/charts/<model>/`, and added
+    per-chart training analysis plus `Model RL Performance` sections across 20
+    model whitepapers and their HTML twins.
+  * **Why:** Enforces the updated `.agents/rules/whitepaper-standards.md`
+    standard across the entire model fleet.
+
 ### [v16.9.294] - 2026-12-27
 
 * **[DOCS] Two-Phase Delayed Perceptual (LPIPS) Gate in Whitepapers**

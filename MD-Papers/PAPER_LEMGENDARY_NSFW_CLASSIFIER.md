@@ -222,3 +222,33 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`universal_nsfw_classification`)
+
+#### Metrics Curve
+
+![universal_nsfw_classification metrics](../assets/charts/universal_nsfw_classification/metrics_curves.png)
+
+Across 14 recorded rows (up to Epoch 14), the latest telemetry reports
+`Train_Loss=0.0278`, `Val_Loss=0.7873`, `LR=0.0000`, `Accuracy=0.7365`,
+`Quality_Score=73.6518`, `Data=1.0000` against SOTA targets (`accuracy: 0.98`).
+Dashed horizontal lines mark each target with [PASS] or [PENDING] status in the
+legend.
+
+#### History Curve
+
+![universal_nsfw_classification history](../assets/charts/universal_nsfw_classification/history_curves.png)
+
+The epoch-level history log (14 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance
+
+In real-life deployment (up to Epoch 14), `universal_nsfw_classification`
+provides stable, deterministic inference aligned with its recorded validation
+curves; remaining SOTA gaps reflect ongoing curriculum progression.
+<!-- AUTO-CHARTS-END -->

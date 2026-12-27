@@ -227,6 +227,16 @@ Governance &amp; Specifications)</li>
   <div class="faq-item"><h3>Q6: Where are the canonical configuration and metrics tracked?</h3><p>Configuration, model metadata, and training/evaluation metrics are tracked in the project directory alongside <code>canonical_capabilities.json</code> and <code>lemgendary-docs</code>.</p></div>
   <div class="faq-item"><h3>Q7: How does the governor prevent MoE head starvation?</h3><p>In <code>models/multitask_restorer.py</code>, <code>MultiTaskRestorer</code> accumulates validation router softmax weights and entropy via <code>_record_router_weights()</code> and exposes <code>pop_head_metrics()</code>, which <code>training/training/engine.py</code> logs per epoch to <code>head_metrics.csv</code> (<code>RouterEntropy</code>, <code>ActiveHeads</code>, and all 11 head weights). Whenever <code>ActiveHeads &lt; 6</code> or <code>RouterEntropy &lt; 1.2</code>, the governor raises <code>router_balance_temp = 2.0</code> during training to soften MoE routing and push gradients into starved heads, relaxing back to <code>1.0</code> once balanced.</p></div>
 </section>
+
+<!-- AUTO-CHARTS-START -->
+<section id="sec-telemetry-charts">
+<h2>Training Curves &amp; Model RL Performance</h2>
+<h3>Telemetry Charts &amp; Analysis (<code>professional_multitask_restoration</code>)</h3>
+<h4>Metrics Curve</h4><figure><img src="../assets/charts/professional_multitask_restoration/metrics_curves.png" alt="professional_multitask_restoration metrics curves" loading="lazy"></figure><p>Across 6 recorded rows (up to Epoch 6), the latest telemetry reports Train_Loss=0.0419, Val_Loss=0.1171, LR=0.0001, PSNR=29.7719, SSIM=0.9457, LPIPS=0.1349 against SOTA targets (psnr: 32, ssim: 0.93, lpips: 0.07, fid: 12). Dashed horizontal lines mark each target with [PASS] or [PENDING] status in the legend.</p>
+<h4>History Curve</h4><figure><img src="../assets/charts/professional_multitask_restoration/history_curves.png" alt="professional_multitask_restoration history curves" loading="lazy"></figure><p>The epoch-level history log (6 rows) tracks checkpoint progression, learning-rate annealing, and loss stability across the full run, confirming whether improvements are sustained rather than single-epoch variance.</p>
+<h4>Model RL Performance</h4><p>In real-life image restoration (up to Epoch 6), professional_multitask_restoration preserves structural fidelity and tone balance while progressive curriculum rungs and Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA LPIPS/FID.</p>
+</section>
+<!-- AUTO-CHARTS-END -->
 </main>
 <footer>
 <p>LemGendary AI Documentation Hub. Source: <code>MD-Papers/PAPER_LEMGENDARY_MULTITASK.md</code>.</p>

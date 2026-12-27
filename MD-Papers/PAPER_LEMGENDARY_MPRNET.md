@@ -761,3 +761,34 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`mprnet_deraining`)
+
+#### Metrics Curve
+
+![mprnet_deraining metrics](../assets/charts/mprnet_deraining/metrics_curves.png)
+
+Across 22 recorded rows (up to Epoch 22), the latest telemetry reports
+`Train_Loss=0.0008`, `Val_Loss=0.0008`, `LR=0.0000`, `PSNR=53.9506`,
+`SSIM=0.9996`, `LPIPS=0.0013` against SOTA targets (`psnr: 30.6`, `ssim: 0.9`,
+`lpips: 0.07`, `fid: 12.0`). Dashed horizontal lines mark each target with
+[PASS] or [PENDING] status in the legend.
+
+#### History Curve
+
+![mprnet_deraining history](../assets/charts/mprnet_deraining/history_curves.png)
+
+The epoch-level history log (22 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance
+
+In real-life image restoration (up to Epoch 22), `mprnet_deraining` preserves
+structural fidelity and tone balance while progressive curriculum rungs and
+Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA
+LPIPS/FID.
+<!-- AUTO-CHARTS-END -->

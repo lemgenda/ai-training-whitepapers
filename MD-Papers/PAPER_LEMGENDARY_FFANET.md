@@ -329,3 +329,61 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`ffanet_indoor`)
+
+#### Metrics Curve (ffanet_indoor)
+
+![ffanet_indoor metrics](../assets/charts/ffanet_indoor/metrics_curves.png)
+
+Across 5 recorded rows (up to Epoch 5), the latest telemetry reports
+`Train_Loss=0.0039`, `Val_Loss=0.0040`, `LR=0.0010`, `PSNR=45.1204`,
+`SSIM=0.9907`, `LPIPS=0.0282` against SOTA targets (`psnr: 36.5`, `ssim: 0.99`,
+`lpips: 0.08`, `fid: 12`). Dashed horizontal lines mark each target with [PASS]
+or [PENDING] status in the legend.
+
+#### History Curve (ffanet_indoor)
+
+![ffanet_indoor history](../assets/charts/ffanet_indoor/history_curves.png)
+
+The epoch-level history log (5 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance (ffanet_indoor)
+
+In real-life image restoration (up to Epoch 5), `ffanet_indoor` preserves
+structural fidelity and tone balance while progressive curriculum rungs and
+Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA
+LPIPS/FID.
+
+### Telemetry Charts & Analysis (`ffanet_outdoor`)
+
+#### Metrics Curve (ffanet_outdoor)
+
+![ffanet_outdoor metrics](../assets/charts/ffanet_outdoor/metrics_curves.png)
+
+Across 6 recorded rows (up to Epoch 6), the latest telemetry reports
+`Train_Loss=0.0050`, `Val_Loss=0.0050`, `LR=0.0010`, `PSNR=42.8544`,
+`SSIM=0.9871`, `LPIPS=0.0335` against SOTA targets (`psnr: 33.7`, `ssim:
+0.986`, `lpips: 0.08`, `fid: 12`). Dashed horizontal lines mark each target
+with [PASS] or [PENDING] status in the legend.
+
+#### History Curve (ffanet_outdoor)
+
+![ffanet_outdoor history](../assets/charts/ffanet_outdoor/history_curves.png)
+
+The epoch-level history log (6 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance (ffanet_outdoor)
+
+In real-life image restoration (up to Epoch 6), `ffanet_outdoor` preserves
+structural fidelity and tone balance while progressive curriculum rungs and
+Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA
+LPIPS/FID.
+<!-- AUTO-CHARTS-END -->

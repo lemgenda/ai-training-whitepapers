@@ -241,3 +241,34 @@ router softmax weights and entropy via `_record_router_weights()` and exposes
 Whenever `ActiveHeads < 6` or `RouterEntropy < 1.2`, the governor raises
 `router_balance_temp = 2.0` during training to soften MoE routing and push
 gradients into starved heads, relaxing back to `1.0` once balanced.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`professional_multitask_restoration`)
+
+#### Metrics Curve
+
+![professional_multitask_restoration metrics](../assets/charts/professional_multitask_restoration/metrics_curves.png)
+
+Across 6 recorded rows (up to Epoch 6), the latest telemetry reports
+`Train_Loss=0.0419`, `Val_Loss=0.1171`, `LR=0.0001`, `PSNR=29.7719`,
+`SSIM=0.9457`, `LPIPS=0.1349` against SOTA targets (`psnr: 32`, `ssim: 0.93`,
+`lpips: 0.07`, `fid: 12`). Dashed horizontal lines mark each target with [PASS]
+or [PENDING] status in the legend.
+
+#### History Curve
+
+![professional_multitask_restoration history](../assets/charts/professional_multitask_restoration/history_curves.png)
+
+The epoch-level history log (6 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance
+
+In real-life image restoration (up to Epoch 6),
+`professional_multitask_restoration` preserves structural fidelity and tone
+balance while progressive curriculum rungs and Phase 2 perceptual fine-tuning
+drive fine-texture sharpness toward SOTA LPIPS/FID.
+<!-- AUTO-CHARTS-END -->

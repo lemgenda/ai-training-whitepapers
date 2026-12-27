@@ -364,3 +364,33 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`ai_helper_lemgend`)
+
+#### Metrics Curve
+
+![ai_helper_lemgend metrics](../assets/charts/ai_helper_lemgend/metrics_curves.png)
+
+Across 9 recorded rows (up to Epoch 9), the latest telemetry reports
+`Train_Loss=0.5777`, `Val_Loss=0.5586`, `LR=0.0000`, `Eval_Loss=0.5586`,
+`Perplexity=1.7482`, `Token_Accuracy=89.7606` against SOTA targets (`eval_loss:
+1.15`, `perplexity: 3.15`, `token_accuracy: 72.5`). Dashed horizontal lines
+mark each target with [PASS] or [PENDING] status in the legend.
+
+#### History Curve
+
+![ai_helper_lemgend history](../assets/charts/ai_helper_lemgend/history_curves.png)
+
+The epoch-level history log (9 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance
+
+In real-life deployment (up to Epoch 9), `ai_helper_lemgend` provides stable,
+deterministic inference aligned with its recorded validation curves; remaining
+SOTA gaps reflect ongoing curriculum progression.
+<!-- AUTO-CHARTS-END -->

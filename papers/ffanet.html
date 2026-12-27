@@ -335,6 +335,20 @@ Governance &amp; Specifications)</li>
   <div class="faq-item"><h3>Q5: How does High integrate with the rest of LemGendary?</h3><p>It connects directly with LemGendary AI Studio, the capability registry, and automated documentation/SFT pipelines.</p></div>
   <div class="faq-item"><h3>Q6: Where are the canonical configuration and metrics tracked?</h3><p>Configuration, model metadata, and training/evaluation metrics are tracked in the project directory alongside <code>canonical_capabilities.json</code> and <code>lemgendary-docs</code>.</p></div>
 </section>
+
+<!-- AUTO-CHARTS-START -->
+<section id="sec-telemetry-charts">
+<h2>Training Curves &amp; Model RL Performance</h2>
+<h3>Telemetry Charts &amp; Analysis (<code>ffanet_indoor</code>)</h3>
+<h4>Metrics Curve (ffanet_indoor)</h4><figure><img src="../assets/charts/ffanet_indoor/metrics_curves.png" alt="ffanet_indoor metrics curves" loading="lazy"></figure><p>Across 5 recorded rows (up to Epoch 5), the latest telemetry reports Train_Loss=0.0039, Val_Loss=0.0040, LR=0.0010, PSNR=45.1204, SSIM=0.9907, LPIPS=0.0282 against SOTA targets (psnr: 36.5, ssim: 0.99, lpips: 0.08, fid: 12). Dashed horizontal lines mark each target with [PASS] or [PENDING] status in the legend.</p>
+<h4>History Curve (ffanet_indoor)</h4><figure><img src="../assets/charts/ffanet_indoor/history_curves.png" alt="ffanet_indoor history curves" loading="lazy"></figure><p>The epoch-level history log (5 rows) tracks checkpoint progression, learning-rate annealing, and loss stability across the full run, confirming whether improvements are sustained rather than single-epoch variance.</p>
+<h4>Model RL Performance (ffanet_indoor)</h4><p>In real-life image restoration (up to Epoch 5), ffanet_indoor preserves structural fidelity and tone balance while progressive curriculum rungs and Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA LPIPS/FID.</p>
+<h3>Telemetry Charts &amp; Analysis (<code>ffanet_outdoor</code>)</h3>
+<h4>Metrics Curve (ffanet_outdoor)</h4><figure><img src="../assets/charts/ffanet_outdoor/metrics_curves.png" alt="ffanet_outdoor metrics curves" loading="lazy"></figure><p>Across 6 recorded rows (up to Epoch 6), the latest telemetry reports Train_Loss=0.0050, Val_Loss=0.0050, LR=0.0010, PSNR=42.8544, SSIM=0.9871, LPIPS=0.0335 against SOTA targets (psnr: 33.7, ssim: 0.986, lpips: 0.08, fid: 12). Dashed horizontal lines mark each target with [PASS] or [PENDING] status in the legend.</p>
+<h4>History Curve (ffanet_outdoor)</h4><figure><img src="../assets/charts/ffanet_outdoor/history_curves.png" alt="ffanet_outdoor history curves" loading="lazy"></figure><p>The epoch-level history log (6 rows) tracks checkpoint progression, learning-rate annealing, and loss stability across the full run, confirming whether improvements are sustained rather than single-epoch variance.</p>
+<h4>Model RL Performance (ffanet_outdoor)</h4><p>In real-life image restoration (up to Epoch 6), ffanet_outdoor preserves structural fidelity and tone balance while progressive curriculum rungs and Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA LPIPS/FID.</p>
+</section>
+<!-- AUTO-CHARTS-END -->
 </main>
 <footer>
 <p>LemGendary AI Documentation Hub. Source: <code>MD-Papers/PAPER_LEMGENDARY_FFANET.md</code>.</p>

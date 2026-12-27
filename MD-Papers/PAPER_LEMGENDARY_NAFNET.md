@@ -847,3 +847,61 @@ automated documentation and SFT pipelines.
 Configuration, model metadata, and training/evaluation metrics are tracked in
 the project directory alongside `canonical_capabilities.json` and
 `lemgendary-docs`.
+
+<!-- AUTO-CHARTS-START -->
+## Training Curves & Model RL Performance
+
+### Telemetry Charts & Analysis (`nafnet_debluring`)
+
+#### Metrics Curve (nafnet_debluring)
+
+![nafnet_debluring metrics](../assets/charts/nafnet_debluring/metrics_curves.png)
+
+Across 79 recorded rows (up to Epoch 79), the latest telemetry reports
+`Train_Loss=0.0036`, `Val_Loss=0.0038`, `LR=0.0000`, `PSNR=33.9111`,
+`SSIM=0.9753`, `LPIPS=0.0382` against SOTA targets (`psnr: 33.9`, `ssim: 0.97`,
+`lpips: 0.04`, `fid: 6.0`). Dashed horizontal lines mark each target with
+[PASS] or [PENDING] status in the legend.
+
+#### History Curve (nafnet_debluring)
+
+![nafnet_debluring history](../assets/charts/nafnet_debluring/history_curves.png)
+
+The epoch-level history log (79 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance (nafnet_debluring)
+
+In real-life image restoration (up to Epoch 79), `nafnet_debluring` preserves
+structural fidelity and tone balance while progressive curriculum rungs and
+Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA
+LPIPS/FID.
+
+### Telemetry Charts & Analysis (`nafnet_denoising`)
+
+#### Metrics Curve (nafnet_denoising)
+
+![nafnet_denoising metrics](../assets/charts/nafnet_denoising/metrics_curves.png)
+
+Across 24 recorded rows (up to Epoch 24), the latest telemetry reports
+`Train_Loss=0.0014`, `Val_Loss=0.0014`, `LR=0.0001`, `PSNR=48.2926`,
+`SSIM=0.9976`, `LPIPS=0.0040` against SOTA targets (`psnr: 40.2`, `ssim:
+0.965`, `lpips: 0.02`, `fid: 4.0`). Dashed horizontal lines mark each target
+with [PASS] or [PENDING] status in the legend.
+
+#### History Curve (nafnet_denoising)
+
+![nafnet_denoising history](../assets/charts/nafnet_denoising/history_curves.png)
+
+The epoch-level history log (24 rows) tracks checkpoint progression,
+learning-rate annealing, and loss stability across the full run, confirming
+whether improvements are sustained rather than single-epoch variance.
+
+#### Model RL Performance (nafnet_denoising)
+
+In real-life image restoration (up to Epoch 24), `nafnet_denoising` preserves
+structural fidelity and tone balance while progressive curriculum rungs and
+Phase 2 perceptual fine-tuning drive fine-texture sharpness toward SOTA
+LPIPS/FID.
+<!-- AUTO-CHARTS-END -->
