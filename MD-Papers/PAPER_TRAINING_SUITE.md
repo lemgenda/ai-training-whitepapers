@@ -2999,9 +2999,19 @@ adopts superset donor headers so `kaggle_pull` preserves newly added columns.
 
 **Q: How does the Two-Phase Delayed Perceptual (LPIPS) Training Gate work?**
 A: `CombinedLoss.perceptual_active` (`training/losses.py`) and
-`_update_perceptual_gate()` (`training/training/engine.py`) govern all models
-with LPIPS and FID targets. During Phase 1 (early/mid curriculum rungs), the
-`138M`-param VGG16/LPIPS training backward pass is deferred (`~2.0x-2.5x`
-faster epochs while validation still measures LPIPS and FID every epoch).
-Phase 2 automatically enables training LPIPS once the model reaches the top
+`update_perceptual_gate()` govern all models with LPIPS and FID targets.
+During Phase 1 (early/mid curriculum rungs), `CombinedLoss` skips instantiating
+the `138M`-param VGG16/LPIPS engine altogether (saving boot download time,
+VRAM, and `~2.0x-2.5x` epoch wall-time while validation still measures LPIPS
+and FID every epoch). Phase 2 lazily loads VGG16 via
+`ensure_perceptual_engine()` once `gov.curriculum.res_ladder` reaches the top
 resolution rung (`>= 75%` data) or `>= 90%` of its PSNR SOTA target.
+
+**Q: How does the YOLO Governor guard against forgetting and overfitting?**
+A: `RungAdvanceMonitor._check_forgetting()`
+(`training/governance/yolo_callbacks.py`) tracks per-class best `AP50` and
+dampens optimizer LR by `0.7x` (3-epoch cooldown) if any strong class
+(`>= 0.50`) drops `>= 0.06`. On the final 100% data stage,
+`_check_overfitting()` dampens LR by `0.5x` instead of aborting, and
+`_apply_map50_boost()` (`yolo_run.py`) raises `cls=0.85` and
+`weight_decay=0.00075` when Precision lags SOTA by `>= 0.04`.

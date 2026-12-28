@@ -59,6 +59,20 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.296] - 2026-12-28
+
+* **[DOCS] YOLOv8n Epoch 488 Telemetry & Governor + Lazy LPIPS Whitepaper Sync**
+  * **What:** Regenerated `yolov8n` charts through Epoch 488 (`mAP50=0.7547`,
+    `mAP50-95=0.6456`, `Quality_Score=70.0135`), updated
+    `PAPER_LEMGENDARY_YOLOV8N.md` / `papers/detection-yolov8n.html` with
+    Epoch 488 metrics and the upgraded YOLO governor (per-class forgetting
+    guard, final-stage overfitting LR dampening, Precision-gap `cls=0.85` /
+    `weight_decay=0.00075`), and updated `PAPER_TRAINING_SUITE.md` /
+    `papers/training-suite.html` with lazy `LPIPS(vgg)` loading
+    (`ensure_perceptual_engine()` + `res_ladder`).
+  * **Why:** Keeps whitepapers, charts, and HTML twins synchronized with
+    `lemgendary-training-suite` `v16.9.342`-`v16.9.343`.
+
 ### [v16.9.295] - 2026-12-27
 
 * **[DOCS] Env Manager Chart Engine & Fleet Whitepaper Charts + RL Analysis**

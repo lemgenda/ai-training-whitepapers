@@ -400,8 +400,13 @@ extension cycle) and dynamically enables `cos_lr=True` (cosine annealing),
 `lrf=0.01`, `warmup_epochs=1.0`, and a low-LR polish (`lr0=0.0015`) to
 eliminate cold-restart `mAP50` shocks. It also adapts to `Precision`, `Recall`,
 `F1`, and `Tightness` (`mAP50-95 / mAP50`) targets (`0.78 / 0.66 / 0.78 / 0.72
-/ 0.75 / 0.84`) by boosting `copy_paste` when recall lags, `cls` gain when
-precision lags, and `box` gain + `close_mosaic >= 12` when tightness lags.
+/ 0.75 / 0.84`) by boosting `copy_paste=0.15` when recall lags, raising `cls`
+gain (`0.75`, or `0.85` with `weight_decay=0.00075` when precision lags by
+`>= 0.04`), and raising `box` gain + `close_mosaic >= 12` when tightness lags.
+`RungAdvanceMonitor` in `yolo_callbacks.py` guards against catastrophic
+forgetting (`_check_forgetting()` dampens LR by `0.7x` with a 3-epoch cooldown
+when any strong class `>= 0.50` drops `>= 0.06` AP50) and applies `0.5x` LR
+overfitting dampening on the final 100% data stage (`_check_overfitting()`).
 `yolo_callbacks.py` and `training/telemetry/{engine,schemas}.py` stream all six
 metrics plus worst-3 class APs into `metrics.csv` and `history.csv`.
 
@@ -414,24 +419,27 @@ metrics plus worst-3 class APs into `metrics.csv` and `history.csv`.
 
 ![yolov8n metrics](../assets/charts/yolov8n/metrics_curves.png)
 
-Across 366 recorded rows (up to Epoch 485), the latest telemetry reports
-`Train_Loss=0.0000`, `Val_Loss=0.0000`, `LR=0.0000`, `mAP50=0.7545`,
-`mAP50-95=0.6453`, `Precision=0.7171` against SOTA targets (`map50: 0.78`,
-`map50_95: 0.66`, `precision: 0.78`, `recall: 0.72`, `f1: 0.75`). Dashed
-horizontal lines mark each target with [PASS] or [PENDING] status in the
-legend.
+Across 369 recorded rows (up to Epoch 488), the latest telemetry reports
+`Train_Loss=33.1918`, `Val_Loss=2.0062`, `LR=0.000115`, `mAP50=0.7547`,
+`mAP50-95=0.6456`, `Precision=0.7121`, `Recall=0.6811`, `F1=0.6963`,
+`Tightness=0.8555`, and `Quality_Score=70.0135` against SOTA targets
+(`map50: 0.78`, `map50_95: 0.66`, `precision: 0.78`, `recall: 0.72`,
+`f1: 0.75`, `tightness: 0.84`). Dashed horizontal lines mark each target with
+[PASS] or [PENDING] status in the legend.
 
 #### History Curve
 
 ![yolov8n history](../assets/charts/yolov8n/history_curves.png)
 
-The epoch-level history log (366 rows) tracks checkpoint progression,
+The epoch-level history log (369 rows) tracks checkpoint progression,
 learning-rate annealing, and loss stability across the full run, confirming
-whether improvements are sustained rather than single-epoch variance.
+that the Epoch 488 all-time highs in `mAP50`, `mAP50-95`, and `Quality_Score`
+are sustained rather than single-epoch variance.
 
 #### Model RL Performance
 
-In real-life deployment (up to Epoch 485), `yolov8n` provides stable,
-deterministic inference aligned with its recorded validation curves; remaining
-SOTA gaps reflect ongoing curriculum progression.
+In real-life deployment (up to Epoch 488), `yolov8n` delivers sharp
+bounding-box localization (`Tightness=0.8555`, above the `0.84` target) and
+strong 80-class detection (`mAP50=0.7547`, `mAP50-95=0.6456`); remaining SOTA
+gaps are concentrated in `Precision` (`-0.068`) on small/hard classes.
 <!-- AUTO-CHARTS-END -->
