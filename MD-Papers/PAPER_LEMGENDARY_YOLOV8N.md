@@ -409,6 +409,15 @@ when any strong class `>= 0.50` drops `>= 0.06` AP50) and applies `0.5x` LR
 overfitting dampening on the final 100% data stage (`_check_overfitting()`).
 `yolo_callbacks.py` and `training/telemetry/{engine,schemas}.py` stream all six
 metrics plus worst-3 class APs into `metrics.csv` and `history.csv`.
+`RungAdvanceMonitor._check_lr_floor_plateau()` triggers a bounded LR
+warm-restart (`min(3e-4, max(lr * 3.0, 1.5e-4))`, 6-epoch cooldown) and bumps
+`args.cls` by `+0.10` (cap `1.20`) whenever `LR <= 1e-4`, `Val_Loss` moves
+`< 0.002` over 4 epochs, and `Precision`/`Recall` remain below SOTA targets.
+
+Latest verified telemetry (`Epoch 616`): `mAP50=0.7581` (best `0.7582` at
+Epoch `614`), `mAP50-95=0.6492` (best `0.6493`), `Precision=0.7267`,
+`Recall=0.6757`, `F1=0.7003`, `Tightness=0.8564` (PASS `>= 0.84`),
+`Val_Loss=1.99618`, `LR=0.00006621`.
 
 <!-- AUTO-CHARTS-START -->
 ## Training Curves & Model RL Performance

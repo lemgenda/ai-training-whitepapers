@@ -270,6 +270,39 @@ The append-only file `LemGendaryModels/<model>/fid_provenance.csv` written by
 checkpoint with `feature=2048` and chunks of at most two, with the image count
 and the checkpoint SHA-256. `metrics.csv` itself is never rewritten.
 
+### 4.9 LemNet Admiral (`lemnet_admiral`)
+
+Dedicated dual-GRU reinforcement learning model (`0.5575M` params) controlling
+the enemy Admiral role (`role="lemnet"`) in `StarEaterRetro`. It splits economy
+decisions (`AdmiralBuyerGRU`, `h=128`, `0.1648M`) from tactical wave placement
+and boss attacks (`AdmiralCommanderGRU`, `h=192`, `0.3927M`).
+
+### 4.10 Wingmen Roles (`7..9`)
+
+The three survival wingman roles added to `shooter_agent_gru` (`berserker=7`,
+`sentinel=8`, `pirate=9`). They use different observations and controls than
+the player ship, so a future player-ship autopilot requires expanding the model
+from `10` to `13` roles (`player_berserker=10`, `player_sentinel=11`,
+`player_pirate=12`).
+
+### 4.11 BC Fire-Mask Cooldown Preservation
+
+`_compute_bc_fire_mask()` in `training/rl/wingmen_pipeline.py` keeps positive
+`fire=1` labels during weapon cooldown (`ego[8] <= 1e-6`), preventing Stage 1
+behavioral cloning from dropping `87-99%` of firing supervision.
+
+### 4.12 Sequence-Unrolled GRU BC
+
+Truncated-BPTT behavioral cloning (`seq_len=64`) that carries `h_out.detach()`
+across chunks inside an episode, eliminating the closed-loop drift caused by
+`T=1, h_in=0` training.
+
+### 4.13 Campaign Forgetting Floor
+
+The paired 300-run evaluation gate (`10001..10020` x `L1..L15`) requiring the
+lower bound of the 95% bootstrap CI relative to the Part 2 baseline to stay at
+or above `-0.05` before promoting wingmen checkpoints.
+
 ---
 
 ## 5. Training Pathology & Diagnostics

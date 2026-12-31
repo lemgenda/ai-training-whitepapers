@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "document_baseline": "v16.9.287-STABLE",
-  "last_audited": "2026-12-24",
-  "total_publications": 50,
+  "last_audited": "2026-12-31",
+  "total_publications": 51,
   "author": "Lem Treursic",
   "documents": [
     {
@@ -501,8 +501,18 @@
       "category": "Category 10 REINFORCEMENT LEARNING",
       "html_path": "papers/shooter-agent-gru.html",
       "md_path": "MD-Papers/PAPER_SHOOTER_AGENT_GRU.md",
-      "baseline_version": "v16.9.279-STABLE",
-      "last_audited": "2026-12-24",
+      "baseline_version": "v16.9.351-STABLE",
+      "last_audited": "2026-12-31",
+      "status": "Canonical"
+    },
+    {
+      "id": "lemnet-admiral",
+      "title": "LemNet Admiral: Dual-GRU Strategic Commander Architecture Specification",
+      "category": "Category 10 REINFORCEMENT LEARNING",
+      "html_path": "papers/lemnet-admiral.html",
+      "md_path": "MD-Papers/PAPER_LEMNET_ADMIRAL.md",
+      "baseline_version": "v16.9.351-STABLE",
+      "last_audited": "2026-12-31",
       "status": "Canonical"
     }
   ]

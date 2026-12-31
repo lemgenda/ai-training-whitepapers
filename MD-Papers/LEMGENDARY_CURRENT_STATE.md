@@ -461,3 +461,8 @@ orphaned child processes and CPU/VRAM resource leaks:
   `stage4_skynet` `5e-5` LR cap with pilot-head freezing on `admiral` epochs,
   and universal `LEM_RESUME_FROM_BEST=1` / `LEM_FRESH_START=1` flags across
   all models.
+- **RL Stack & Wingmen (`v16.9.351`)**: `shooter_agent_gru` (`0.4905M`, `10`
+  roles with frozen `admiral` row `6`, S2 `ShooterRLGovernor`, `stage5_wingmen`,
+  DoD gates) and `lemnet_admiral` (`0.5575M` dual-GRU, `DATASET_READY`,
+  `AdmiralRLGovernor`, `admiral_{buyer,commander}.onnx`) wired into
+  `models/factory.py`, `TrainingService`, and `gui_model_stats.py`.

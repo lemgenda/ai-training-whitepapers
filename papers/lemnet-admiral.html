@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LemNet Admiral Dual-GRU Strategic Commander Architecture Specification - Category 10 REINFORCEMENT LEARNING | LemGendary AI Documentation Hub">
+<link rel="canonical" href="https://docs.lemgenda.hr/papers/lemnet-admiral.html">
+<meta property="og:title" content="LemNet Admiral Dual-GRU Strategic Commander Architecture Specification">
+<meta property="og:description" content="LemNet Admiral Dual-GRU Strategic Commander Architecture Specification - Category 10 REINFORCEMENT LEARNING | LemGendary AI Documentation Hub">
+<meta property="og:url" content="https://docs.lemgenda.hr/papers/lemnet-admiral.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LemNet Admiral Dual-GRU Strategic Commander Architecture Specification">
+<meta name="twitter:description" content="LemNet Admiral Dual-GRU Strategic Commander Architecture Specification - Category 10 REINFORCEMENT LEARNING | LemGendary AI Documentation Hub">
+<title>LemNet Admiral Dual-GRU Architecture Specification</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="container">
+<div class="tabs-nav">
+<a href="../index.html" class="tab-link">Hub Index</a>
+<a href="training-suite-master.html" class="tab-link">Training Suite</a>
+<a href="shooter-agent-gru.html" class="tab-link">ShooterAgentGRU</a>
+<a href="lemnet-admiral.html" class="tab-link active">LemNet Admiral</a>
+</div>
+<header>
+<h1>LemNet Admiral: Dual-GRU Strategic Commander Architecture</h1>
+<p class="subtitle">Category 10 REINFORCEMENT LEARNING | Architecture of LemGendary AI</p>
+<div class="meta">
+<span><strong>Author</strong>: Lem Treursic</span>
+<span><strong>Version</strong>: <code>v16.9.351-STABLE</code></span>
+<span><strong>Target Hardware</strong>: NVIDIA GeForce GTX 1650 / T4 / Browser WebAssembly (ONNX)</span>
+</div>
+</header>
+<main id="main-content">
+
+<nav class="toc-sidebar" aria-label="Table of Contents">
+<a href="../index.html" class="toc-brand"><img src="../assets/lemgenda-icon.svg" alt="LemGendary AI Documentation Hub"></a>
+<h4>Table of Contents</h4>
+<ul>
+<li><a href="../index.html" class="toc-link-accent">Back to Index</a></li>
+<li><a href="#sec-1-abstract">1. Abstract</a></li>
+<li><a href="#sec-2-observation-action">2. Dual-Role Observation &amp; Action Manifold</a></li>
+<li><a href="#sec-3-architecture">3. Neural Architecture &amp; Strict Action Masking</a></li>
+<li><a href="#sec-4-training">4. Decoupled PPO &amp; AdmiralRLGovernor Curriculum</a></li>
+<li><a href="#sec-5-boundaries">5. Operational Boundaries &amp; Limitations</a></li>
+<li><a href="#sec-6-sota">6. SOTA Targets &amp; Deployment Matrix</a></li>
+</ul>
+</nav>
+
+<section id="sec-1-abstract">
+<h2>1. Abstract</h2>
+<p>The <strong>LemGendary LemNet Admiral</strong> (<code>lemnet_admiral</code>, <code>0.5575M</code> total parameters) is a dedicated dual-GRU reinforcement learning model engineered for the enemy Admiral role (<code>role="lemnet"</code>) in <code>StarEaterRetro</code>. It separates strategic economy purchasing (<strong>Buyer GRU</strong>, <code>0.1648M</code>, <code>h=128</code>) from tactical unit placement and boss attacks (<strong>Commander GRU</strong>, <code>0.3927M</code>, <code>h=192</code>).</p>
+</section>
+
+<section id="sec-2-observation-action">
+<h2>2. Dual-Role Observation &amp; Action Manifold</h2>
+<ul>
+<li><strong>Bridge Contract</strong>: <code>describe.admiral</code> exposes <code>7</code> strategies, <code>38</code> goods, <code>16</code> boss attacks, <code>unitRows=15</code>, and <code>unitCols=17</code>.</li>
+<li><strong>Buyer Inputs</strong>: <code>state[31]</code>, <code>basket[38]</code>, <code>mask[7|39]</code>, and <code>track[16x12]</code>.</li>
+<li><strong>Commander Inputs</strong>: <code>state[34]</code>, <code>units[15x17]</code>, <code>unit_mask[15]</code>, and <code>attack_mask[15x17]</code>.</li>
+<li><strong>Reserved Seeds</strong>: validation <code>70001..70050</code>; held-out <code>71001..71020</code>.</li>
+</ul>
+</section>
+
+<section id="sec-3-architecture">
+<h2>3. Neural Architecture &amp; Strict Action Masking</h2>
+<p><code>models/admiral_agent.py</code> implements <code>TrackEncoder</code>, <code>AdmiralBuyerGRU</code> (<code>h=128</code>), and <code>AdmiralCommanderGRU</code> (<code>h=192</code>). Strict masks ensure ship rows ignore <code>attack</code> logits and boss rows ignore <code>hold</code> logits.</p>
+</section>
+
+<section id="sec-4-training">
+<h2>4. Decoupled PPO &amp; AdmiralRLGovernor Curriculum</h2>
+<p><code>training/rl/admiral_ppo.py</code> runs decoupled <code>ppo_update_buyer()</code> and <code>ppo_update_commander()</code> updates. <code>AdmiralRLGovernor</code> uses typed <code>@dataclass AdmiralStageSpec</code> across four stages: <code>commander_vs_rules_buyer</code>, <code>buyer_vs_rules_commander</code>, <code>joint_mid</code>, and <code>joint_late</code>.</p>
+</section>
+
+<section id="sec-5-boundaries">
+<h2>5. Operational Boundaries &amp; Limitations</h2>
+<ul>
+<li>Registry status is <code>DATASET_READY</code>; full production PPO training has not yet been executed.</li>
+<li>Exported <code>admiral_buyer.onnx</code> and <code>admiral_commander.onnx</code> graphs do not yet have an in-game browser loader.</li>
+<li><code>eval_admiral()</code> reads <code>reset()</code> final rewards when <code>rules</code>-vs-<code>rules</code> finishes in one step (<code>turn == "over"</code>).</li>
+</ul>
+</section>
+
+<section id="sec-6-sota">
+<h2>6. SOTA Targets &amp; Deployment Matrix</h2>
+<p>Wired into <code>unified_models_v2.yaml</code>, <code>models/factory.py</code>, <code>TrainingService</code>, and <code>gui_model_stats.py</code> (<code>damage_per_round</code>, <code>budget_saved_pct</code>, <code>BuyerEntropy</code>, <code>CommanderEntropy</code>). Live bridge smoke tests pass.</p>
+</section>
+</main>
+</div>
+</body>
+</html>

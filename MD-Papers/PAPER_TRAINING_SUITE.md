@@ -3015,3 +3015,16 @@ dampens optimizer LR by `0.7x` (3-epoch cooldown) if any strong class
 `_check_overfitting()` dampens LR by `0.5x` instead of aborting, and
 `_apply_map50_boost()` (`yolo_run.py`) raises `cls=0.85` and
 `weight_decay=0.00075` when Precision lags SOTA by `>= 0.04`.
+
+**Q: How are `shooter_agent_gru` and `lemnet_admiral` wired into the GUI and
+governors?**
+A: `ShooterRLGovernor` (`training/rl/shooter_governor.py`) defaults to the S2
+profile (`lr=1e-4`, `min_lr=1e-5`, `target_kl=0.03`, `n_envs=12`,
+`rollout_steps=1536`, `use_per_role_adv_norm=True`), supports optional
+`stage5_wingmen` (`--include-wingmen`), and enforces `record_eval_dod()` /
+`all_dod_met()`. `AdmiralRLGovernor` (`training/rl/admiral_governor.py`) runs
+a 4-stage curriculum for `lemnet_admiral` (`0.5575M` total: Buyer `0.1648M` +
+Commander `0.3927M`). Both are registered in `models/factory.py` and
+`unified_models_v2.yaml`, dispatched via `TrainingService`, and surfaced in
+`gui_model_stats.py` (`damage_per_round`, `budget_saved_pct`, `BuyerEntropy`,
+`CommanderEntropy`, wingmen and Admiral role readiness).

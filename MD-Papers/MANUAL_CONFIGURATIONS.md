@@ -468,6 +468,11 @@ audit routines:
 
 ## 8. Version History & Changelog
 
+- **v16.9.351-STABLE** (2026-12-31):
+  - Added `lemnet_admiral` (`status: DATASET_READY`, `parameters_m: 0.5575`,
+    `sota_targets`, `kaggle_metadata`) and updated `shooter_agent_gru`
+    (`parameters_m: 0.4905`, `learning_rate: 0.0001`, `kaggle_metadata`) in
+    `unified_models_v2.yaml`.
 - **v16.9.254-STABLE** (2026-11-29):
   - Initial canonical publication of Master Configurations Reference Manual.
   - Full parameter coverage across `config.yaml`, `unified_models_v2.yaml`, and

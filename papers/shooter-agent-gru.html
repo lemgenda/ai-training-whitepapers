@@ -27,13 +27,14 @@
 <a href="training-suite-master.html" class="tab-link">Training Suite</a>
 <a href="dataset-compiler.html" class="tab-link">Dataset Compiler</a>
 <a href="shooter-agent-gru.html" class="tab-link active">ShooterAgentGRU</a>
+<a href="lemnet-admiral.html" class="tab-link">LemNet Admiral</a>
 </div>
 <header>
 <h1>ShooterAgentGRU Recurrent Actor-Critic Architecture</h1>
 <p class="subtitle">Category 10 REINFORCEMENT LEARNING | Architecture of LemGendary AI</p>
 <div class="meta">
 <span><strong>Author</strong>: Lem Treursic</span>
-<span><strong>Version</strong>: <code>v16.9.279-STABLE</code></span>
+<span><strong>Version</strong>: <code>v16.9.351-STABLE</code></span>
 <span><strong>Target Hardware</strong>: NVIDIA GeForce GTX 1650 / T4 / Browser WebAssembly (ONNX)</span>
 </div>
 </header>
@@ -49,126 +50,75 @@
 <li><a href="#sec-3-architecture">3. Neural Architecture &amp; Temporal Memory</a></li>
 <li><a href="#sec-4-training">4. Training Pipeline: BC &amp; Recurrent PPO</a></li>
 <li><a href="#sec-5-pathologies">5. Recurrent PPO Pathologies &amp; Best Practices</a></li>
-<li><a href="#sec-6-sota">6. SOTA Targets &amp; Deployment Matrix</a></li>
+<li><a href="#sec-6-sota">6. SOTA Targets, Part 2 &amp; Wingmen Results</a></li>
 </ul>
 </nav>
 
 <section id="sec-1-abstract">
 <h2>1. Abstract</h2>
-<p>The <strong>LemGendary ShooterAgentGRU</strong> (<code>shooter_agent_gru</code>) is a lightweight,
-recurrent actor-critic reinforcement learning architecture engineered for real-time top-down arcade
-shooter control in <code>StarEaterRetro</code>. Rather than consuming raw screen pixels, the agent
-ingests a permutation-invariant structured entity set alongside ego-centric ship telemetry,
-compresses temporal context through a single-layer Gated Recurrent Unit (GRU), and outputs
-multi-head discrete and continuous controls at sub-millisecond latency in
-<code>onnxruntime-web</code>.</p>
+<p>The <strong>LemGendary ShooterAgentGRU</strong> (<code>shooter_agent_gru</code>, <code>0.4905M</code> parameters) is a lightweight, recurrent actor-critic reinforcement learning architecture engineered for real-time top-down arcade shooter control in <code>StarEaterRetro</code>. This revision documents the v2 real-bridge architecture (<code>training-bridge.ts</code>), 10-role expansion (roles <code>0..6</code> with frozen <code>admiral</code> row <code>6</code>, plus wingmen <code>7..9</code>), S2 <code>ShooterRLGovernor</code> defaults, sequence-unrolled BC with cooldown-preserving fire masking, Part 2 (<code>v0.130.1</code>) campaign results, and Stage 2 multi-role PPO results.</p>
 </section>
 
 <section id="sec-2-observation-action">
 <h2>2. Observation &amp; Action Manifold</h2>
-<h3>2.1 Ego-Centric &amp; Entity-Set Inputs</h3>
+<h3>2.1 Ego-Centric, Status, Role &amp; Entity-Set Inputs</h3>
 <ul>
-<li><strong>Ego Vector</strong> $e_t \in \mathbb{R}^{16}$: normalized ship position, velocity,
-heading $(\cos\theta, \sin\theta)$, hull/shield integrity, cooldown timers, invulnerability, wave
-index, and entity counts.</li>
-<li><strong>Entity Matrix</strong> $X_t \in \mathbb{R}^{32 \times 8}$: the 32 nearest entities
-(enemies, enemy projectiles, and collectable stars) encoded in player-relative coordinates.</li>
-<li><strong>Entity Mask</strong> $m_t \in \{0, 1\}^{32}$: binary validity mask preventing padded
-slots from polluting the pooled scene representation.</li>
+<li><strong>Ego Vector</strong> $e_t$: normalized ship position, velocity, heading, hull/shield integrity, weapon cooldown <code>ego[8]</code>, Berserker recharge flag <code>ego[9]</code>, wave index, and entity counts.</li>
+<li><strong>Status Vector</strong> $s_t \in \mathbb{R}^{21}$: live status effects and tactical flags from the v2 bridge.</li>
+<li><strong>Role ID</strong> $r_t \in \{0, \dots, 9\}$: selects among <code>campaign</code>, <code>autopilot</code>, <code>shepherd</code>, <code>ant</code>, <code>hunter</code>, <code>assassin</code>, <code>admiral</code>, <code>berserker</code>, <code>sentinel</code>, and <code>pirate</code>.</li>
+<li><strong>Entity Matrix &amp; Mask</strong>: $X_t \in \mathbb{R}^{32 \times 8}$ and $m_t \in \{0,1\}^{32}$.</li>
 </ul>
 <h3>2.2 Multi-Head Action Space</h3>
 <ul>
-<li><strong>Movement (<code>move_logits</code>)</strong>: 9-way categorical distribution (idle + 8 compass directions).</li>
+<li><strong>Movement (<code>move_logits</code>)</strong>: 9-way categorical (idle + 8 directions).</li>
 <li><strong>Aim (<code>aim_xy</code>)</strong>: bounded continuous 2D unit aim vector via $\tanh$.</li>
-<li><strong>Fire (<code>fire_logit</code>)</strong>: Bernoulli trigger for the StarBlaster.</li>
-<li><strong>Dash / Shield (<code>dash_logit</code>)</strong>: Bernoulli trigger for evasive impulse.</li>
-<li><strong>Admiral Orders (<code>admiral_logits</code>)</strong>: 6-way categorical tactical head for SkyNet enemy-formation control.</li>
+<li><strong>Fire, Dash, Ion, Beam</strong>: Bernoulli triggers; while <code>ego[9] == 1</code>, <code>aim_xy</code> stays unmasked and <code>fire</code>, <code>ion</code>, <code>beam</code> are masked to <code>0</code>.</li>
 </ul>
 </section>
 
 <section id="sec-3-architecture">
 <h2>3. Neural Architecture &amp; Temporal Memory</h2>
 <ol>
-<li><strong>Role-Conditioned Ego Encoder</strong>: 7-role learned embedding (<code>campaign</code>, <code>autopilot</code>, <code>shepherd</code>, <code>ant</code>, <code>hunter</code>, <code>assassin</code>, <code>admiral</code>; dim 16) concatenated with <code>ego[16]</code> into a <code>LayerNorm + SiLU</code> encoder.</li>
-<li><strong>Entity-Set Encoder</strong>: shared per-entity MLP (<code>8 -&gt; 64 -&gt; 64</code>) aggregated via masked mean pooling:
-$$z_{\text{ent}} = \frac{\sum_{i=1}^{32} m_{t,i} f_\theta(X_{t,i})}{\max\left(1, \sum_{i=1}^{32} m_{t,i}\right)}$$</li>
-<li><strong>Temporal Backbone</strong>: 1-layer GRU (<code>128 -&gt; 128</code>) tracking off-screen threats, projectile trajectories, and weapon cooldowns with episode-boundary <code>done</code> masking.</li>
-<li><strong>Stateless ONNX Wrapper</strong>: <code>ShooterAgentOnnxWrapper</code> exposes explicit <code>(ego, entities, entity_mask, h_in) -&gt; (move_logits, aim_xy, fire_logit, dash_logit, value, h_out)</code> I/O verified to <code>&lt; 1e-4</code> parity against PyTorch in <code>onnxruntime</code>.</li>
+<li><strong>Role-Conditioned Ego Encoder</strong>: 10-role learned embedding (row <code>6</code> frozen) concatenated with <code>ego</code> and <code>status[21]</code> into a <code>LayerNorm + SiLU</code> MLP.</li>
+<li><strong>Gated Soft-Attention Entity-Set Encoder</strong>: masked soft-attention pooling over 32 entities.</li>
+<li><strong>Temporal Backbone</strong>: 1-layer GRU with episode-boundary <code>done</code> hidden-state reset.</li>
+<li><strong>Stateless ONNX Wrapper</strong>: exports 10 role rows so the merged game can dispatch wingmen (<code>7..9</code>).</li>
 </ol>
 </section>
 
 <section id="sec-4-training">
-<h2>4. Training Pipeline: BC &amp; Recurrent PPO</h2>
-<p>Human gameplay captured in-browser via <code>StarEaterBcRecorder</code> (<code>F8</code> toggle) is validated and split into <code>train.jsonl</code> and <code>val.jsonl</code> by <code>lemgendary-datasets/tools/compile_shooter_trajectories.py</code>.</p>
-<p><code>training/rl/shooter_ppo.py</code> optimizes the clipped surrogate objective with GAE($\gamma = 0.99$, $\lambda = 0.95$), gradient clipping (<code>0.5</code>), and an entropy-collapse guard (<code>min_entropy = 0.15</code>):</p>
-$$\mathcal{L}^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\left(r_t(\theta)\hat{A}_t, \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}_t\right) \right]$$
-<p>Training executes directly against <code>StarEaterRetro</code>'s deterministic Node.js physics bridge (<code>scripts/headless_bridge.mjs</code>), importing <code>shared/ship-flight-physics.js</code> for zero sim-to-real drift. A 4-stage progressive curriculum (<code>--curriculum</code>) advances automatically through <code>stage1_campaign</code> (<code>campaign</code>), <code>stage2_defensive</code> (<code>autopilot</code>, <code>shepherd</code>), <code>stage3_endless</code> (<code>ant</code>, <code>hunter</code>, <code>assassin</code>), and <code>stage4_skynet</code> (<code>admiral</code>).</p>
+<h2>4. Training Pipeline: BC Warm-Start &amp; Recurrent PPO</h2>
+<p><code>wingmen_pipeline.py</code> warm-starts wingmen roles <code>7..9</code> with truncated-BPTT unrolling (<code>seq_len=64</code>), <code>_compute_bc_fire_mask()</code> (keeping positive <code>fire=1</code> labels during cooldown), bounded per-role BCE <code>pos_weight</code> (<code>max_weight=4.0</code>), and ~25% campaign self-distillation steps.</p>
+<p><code>ShooterRLGovernor</code> defaults to S2 settings (<code>lr=1e-4</code>, <code>min_lr=1e-5</code>, <code>target_kl=0.03</code>, <code>n_envs=12</code>, <code>rollout_steps=1536</code>, <code>use_per_role_adv_norm=True</code>), optional <code>stage5_wingmen</code> (<code>include_wingmen=True</code>), and <code>record_eval_dod()</code> / <code>all_dod_met()</code> gates.</p>
 </section>
 
 <section id="sec-5-pathologies">
 <h2>5. Recurrent PPO Pathologies &amp; Best Practices</h2>
-<p>Recurrent PPO (GRU + Actor-Critic) is sensitive to code-level implementation details documented in <em>The 37 Implementation Details of PPO</em> and POMDP TBPTT literature. The LemGendary RL pipeline enforces six mandatory safeguards:</p>
 <ol>
-<li><strong>Orthogonal Initialization (<code>gain=0.01</code> on policy heads)</strong>: Prevents early logit saturation and deterministic corner-lock at epoch 1.</li>
-<li><strong>Stored Rollout Hidden States + Contiguous TBPTT ($L = 32$)</strong>: Eliminates hidden-state drift by feeding rollout-captured $h_{\text{start}}$ into contiguous 32-step chunks.</li>
-<li><strong>Value-Function Clipping</strong>: Bounds critic updates around $V_{\text{old}}$ to protect the shared GRU backbone from reward-spike shocks.</li>
-<li><strong>KL-Divergence Early Stopping (<code>target_kl = 0.03</code>)</strong>: Aborts remaining PPO epochs when approximate KL exceeds the trust region.</li>
-<li><strong>Reward-Gated Curriculum &amp; Dense Shaping</strong>: Locks training on <code>stage1_campaign</code> until mastery and pairs wall-hugging penalties (<code>-0.05/tick</code>) with dense star-approach shaping.</li>
-<li><strong>Field Lessons (<code>StarEaterRetro</code>)</strong>: Enforcing strict action-key parity, self-contained ONNX export (<code>external_data=False</code>), and optional human BC warm-start (<code>F8</code>) resolved training stagnation and browser WASM loading.</li>
+<li>Orthogonal initialization (<code>gain=0.01</code> on policy heads).</li>
+<li>Stored rollout hidden states with contiguous TBPTT.</li>
+<li>Value-function clipping and KL early stopping (<code>target_kl = 0.03</code>).</li>
+<li>Campaign forgetting floor: 300 paired runs require 95% CI lower bound <code>&gt;= -0.05</code>.</li>
+<li>Future player-ship autopilot requires expanding roles from <code>10</code> to <code>13</code> (<code>player_berserker=10</code>, <code>player_sentinel=11</code>, <code>player_pirate=12</code>).</li>
 </ol>
 </section>
 
 <section id="sec-6-sota">
-<h2>6. SOTA Targets &amp; Deployment Matrix</h2>
-<table>
-<thead>
-<tr>
-<th>Metric</th>
-<th>Target</th>
-<th>Enforcement</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Win Rate</strong></td>
-<td><code>&gt;= 0.75</code></td>
-<td><code>unified_models_v2.yaml</code></td>
-</tr>
-<tr>
-<td><strong>Mean Episode Reward</strong></td>
-<td><code>&gt;= 18.0</code></td>
-<td><code>metrics.csv</code> Monotonic Ratchet (512-step rollout)</td>
-</tr>
-<tr>
-<td><strong>Policy Entropy</strong></td>
-<td><code>&gt;= 0.15</code></td>
-<td><code>ShooterRLGovernor</code> + PPO Entropy Shield</td>
-</tr>
-<tr>
-<td><strong>ONNX Parity Error</strong></td>
-<td><code>&lt; 1e-4</code></td>
-<td><code>test_shooter_agent.py</code></td>
-</tr>
-</tbody>
-</table>
-<p><code>ShooterRLGovernor</code> (<code>training/rl/shooter_governor.py</code>) manages progress-based LR/entropy/aim-noise annealing (<code>3e-4 -&gt; 5e-5</code>, <code>0.01 -&gt; 0.001</code>, <code>aim_std: 0.25 -&gt; 0.08</code>), stagnation exploration nudges, a progressive rollout horizon ladder (<code>512 -&gt; 1024 -&gt; 2048</code> steps read dynamically from <code>unified_models_v2.yaml</code> with per-512-step reward normalization), and SOTA-gated unlimited auto-extend, persisting <code>metrics.csv</code>, <code>history.csv</code>, and SOTA/per-role <code>vault_*.pth</code> checkpoints. Live browser deployment runs <code>shooter_agent_gru.onnx</code> via <code>StarEaterOnnxBot</code> (<code>F9</code> autopilot toggle in <code>StarEaterRetro</code>), maintaining the 256-dim GRU hidden state across frames.</p>
-<p>In <code>training/rl/shooter_ppo.py</code>, <code>ppo_update()</code> shuffles TBPTT chunk order per PPO epoch and uses Smooth-L1 (<code>F.smooth_l1_loss</code>) for the clipped critic objective. <code>ShooterRLGovernor</code> also applies 20% anti-forgetting curriculum replay (revisiting an earlier mastered stage every 5th epoch on stages 2-4), <code>collect_batched_rollout()</code> steps parallel environments in a single batched GRU pass, <code>OpponentLeaguePool</code> provides rolling self-play snapshots (50% latest, 30% historical, 20% scripted), and <code>ShooterGymEnv</code> applies episode domain randomization with potential-based reward shaping (PBRS), <code>RunningMeanStd</code> provides online Welford observation normalization, and <code>train_shooter.py</code> wires parallel rollouts, periodic league snapshots, and <code>stage_bests.json</code> resume persistence, full 5-component action PPO training (<code>move_dir</code>, <code>aim_x</code>, <code>aim_y</code>, <code>fire</code>, <code>dash</code>), auto-discovered 4x parallel <code>StarEaterRetro/scripts/headless_bridge.mjs</code> bridges, 1:1 observation feature-index parity, and <code>0.50 * sota_target</code> mastery scaling for adversarial <code>stage4_skynet</code>, live <code>RunningMeanStd</code> normalization and active self-play opponent steering in <code>collect_batched_rollout()</code>, and <code>rusher</code>/<code>sniper</code>/<code>boss</code> wave archetypes and typed priority collectables (<code>powerup</code> 2.0, <code>bonus_star</code> 1.5, <code>star</code> 1.0 in <code>entities[:, 6]</code>) and speed-weighted <code>shipTier</code> 1-5 upgrade bonuses in <code>headless_bridge.mjs</code>, plus baked <code>RunningMeanStd</code> ONNX normalization (<code>_NormalizedShooterOnnxWrapper</code>), <code>obs_rms.pt</code> resume persistence, <code>stage4_skynet</code> <code>5e-5</code> LR cap with pilot-head freezing on <code>admiral</code> epochs, universal <code>LEM_RESUME_FROM_BEST=1</code> / <code>LEM_FRESH_START=1</code> flags, and per-head epoch diagnostics (<code>MoveEntropy</code>, <code>MoveTop1</code>, <code>AimNorm</code>, <code>FireRate</code>, <code>DashRate</code>, <code>ValueLoss</code>) in <code>head_metrics.csv</code> with automatic per-head governor nudging (<code>move_ent_scale</code>, <code>move_lr_mult</code>, <code>fire_ent_scale</code>, <code>dash_ent_scale</code>, <code>aim_norm_reg</code>).</p>
-
-<h3>6.1 Per-Role Definition of Done &amp; DoD-Driven Governor</h3>
-<p>To prevent single-epoch or single-role flukes from declaring SOTA complete, <code>ShooterRLGovernor</code> enforces a strict 5-role Definition of Done across <code>campaign</code>, <code>shepherd</code>, <code>autopilot</code>, <code>assassin</code>, and <code>admiral</code>: all 5 roles must pass all 6 Head Readiness gates (<code>0.25 &lt;= MoveEntropy &lt;= 1.20</code>, <code>MoveTop1 &gt;= 0.55</code>, <code>AimNorm 0.75-1.38</code>, <code>FireRate 0.15-0.80</code>, <code>DashRate 0.08-0.70</code>, <code>ValueLoss &lt;= 0.35</code>), plus rolling 3-epoch reward and win-rate gates (<code>&gt;= 18.0</code> / <code>&gt;= 0.75</code> for pilot roles; <code>&gt;= 10.0</code> / <code>&gt;= 0.55</code> for <code>admiral</code>).</p>
-<p>Once all 4 curriculum stages are unlocked, <code>select_stage()</code> applies <code>_weakest_role()</code> priority scheduling (60% of epochs target the role furthest from DoD, prioritizing roles failing <code>heads_ready()</code>; 40% rotate all 5 roles for anti-forgetting). All per-head nudges (<code>move_ent_scale</code> down to <code>0.0</code> with anti-collapse boost <code>1.5</code> below <code>MoveEntropy &lt; 0.35</code>, and <code>move_lr_mult</code> up to <code>2.5x</code>) are computed from <code>self.role_heads[next_role]</code> to eliminate cross-role bleed, while <code>stage4_skynet</code> uses a <code>1.5e-4</code> LR ceiling while <code>admiral</code> reward is negative (tightening to <code>5e-5</code> once positive), receives a 1-in-20 epoch anti-forgetting check-in during pilot stages, and applies <code>aim_norm_reg = 0.03</code> whenever <code>AimNorm &gt; 1.35</code>. By Epoch <code>6026</code>, <code>assassin</code> (<code>MoveTop1 0.84</code>, <code>MoveEntropy 0.63</code>), <code>admiral</code> (<code>0.71</code>, <code>0.97</code>), and <code>shepherd</code> (<code>0.67</code>, <code>1.07</code>) all achieved <code>6 / 6</code> Head Readiness; by Epoch <code>8297</code>, all four pilot roles crossed into positive reward and active wins (<code>autopilot</code> <code>+6.66</code> / <code>37.8%</code> WR, <code>shepherd</code> <code>+5.31</code> / <code>31.3%</code> WR, <code>assassin</code> <code>+1.46</code> avg5, <code>campaign</code> <code>+1.14</code> / <code>6.3%</code> WR, <code>ValueLoss 0.025-0.128</code>), with live readiness surfaced on Desktop GUI model cards via the pinnable <code>Head Readiness</code> popover.</p>
-
+<h2>6. SOTA Targets, Part 2 &amp; Wingmen Results</h2>
+<ul>
+<li><strong>Part 2 (<code>v0.130.1</code>, <code>8b352b30</code>)</strong>: Recipe A (<code>gamma=0.99</code>, <code>extra_life_penalty=0.0</code>) beat <code>START</code> on star levels (<code>0.1833 -&gt; 0.4250/0.4750</code>), mini bosses (<code>30% -&gt; 80-85%</code>), and L15 big boss (<code>0% -&gt; 5-10%</code>).</li>
+<li><strong>Stage 2 Multi-Role PPO (<code>1,201,152</code> steps)</strong>: Campaign L1-L15 reached star <code>0.5875</code> (paired CI <code>+0.1458 [+0.0500, +0.2417]</code>), mini boss <code>97.5%</code>, big boss <code>35.0%</code>. Wingmen <code>pirate</code> beat <code>rules</code> on median reward (<code>55.054</code> vs <code>54.026</code>) and items (<code>21.66</code> vs <code>21.50</code>) but had <code>destroyed% 30.0%</code> vs <code>4.0%</code>.</li>
+</ul>
 </section>
-
 
 <!-- AUTO-CHARTS-START -->
 <section id="sec-telemetry-charts">
 <h2>Training Curves &amp; Model RL Performance</h2>
 <h3>Telemetry Charts &amp; Analysis (<code>shooter_agent_gru</code>)</h3>
-<h4>Metrics Curve</h4><figure><img src="../assets/charts/shooter_agent_gru/metrics_curves.png" alt="shooter_agent_gru metrics curves" loading="lazy"></figure><p>Across 8694 recorded rows (up to Epoch 8694), the latest telemetry reports Train_Loss=-0.0972, Val_Loss=-0.0972, LR=0.0001, WinRate=0.0000, MeanEpisodeReward=-5.6986, PolicyEntropy=-0.6870 against SOTA targets (win_rate: 0.75, mean_episode_reward: 18.0, policy_entropy: 0.15). Dashed horizontal lines mark each target with [PASS] or [PENDING] status in the legend.</p>
-<h4>History Curve</h4><figure><img src="../assets/charts/shooter_agent_gru/history_curves.png" alt="shooter_agent_gru history curves" loading="lazy"></figure><p>The epoch-level history log (8694 rows) tracks checkpoint progression, learning-rate annealing, and loss stability across the full run, confirming whether improvements are sustained rather than single-epoch variance.</p>
-<h4>Multi-Head Diagnostics</h4><figure><img src="../assets/charts/shooter_agent_gru/head_metrics_curves.png" alt="shooter_agent_gru head metrics" loading="lazy"></figure><p>Per-head telemetry tracks individual policy/routing heads separately against canonical Head Readiness gates so lagging or collapsed heads are detected and nudged by the governor.</p>
-<h4>Model RL Performance</h4><p>In live StarEaterRetro RL gameplay, autopilot and shepherd roles deliver positive rolling rewards and active wave wins, while campaign, assassin, and admiral continue sharpening movement decisiveness and combat survival toward the 5-role Definition of Done.</p>
+<h4>Metrics Curve</h4><figure><img src="../assets/charts/shooter_agent_gru/metrics_curves.png" alt="shooter_agent_gru metrics curves" loading="lazy"></figure><p>Across 8694 recorded legacy v1 rows (up to Epoch 8694), telemetry reports Train_Loss=-0.0972, Val_Loss=-0.0972, LR=0.0001, WinRate=0.0000, MeanEpisodeReward=-5.6986, PolicyEntropy=-0.6870. Current v2 Part 2 and Stage 2 PPO checkpoints live in scratch artifacts until promoted into <code>LemGendaryModels/shooter_agent_gru/</code>.</p>
+<h4>History Curve</h4><figure><img src="../assets/charts/shooter_agent_gru/history_curves.png" alt="shooter_agent_gru history curves" loading="lazy"></figure><p>The epoch-level history log (8694 rows) tracks checkpoint progression, learning-rate annealing, and loss stability across the full v1 run.</p>
+<h4>Multi-Head Diagnostics</h4><figure><img src="../assets/charts/shooter_agent_gru/head_metrics_curves.png" alt="shooter_agent_gru head metrics" loading="lazy"></figure><p>Per-head telemetry tracks individual policy heads separately against canonical Head Readiness gates.</p>
+<h4>Model RL Performance</h4><p>In <code>StarEaterRetro</code>, <code>stage2_latest.pth</code> reaches <code>0.5875</code> star-level clearing, <code>97.5%</code> mini-boss clears, and <code>35.0%</code> L15 big-boss clears. Wingmen <code>pirate</code> beats <code>rules</code> on median reward (<code>55.054</code> vs <code>54.026</code>) while remaining above the <code>destroyed%</code> margin.</p>
 </section>
 <!-- AUTO-CHARTS-END -->
 </main>

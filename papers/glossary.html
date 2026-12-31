@@ -277,6 +277,16 @@ Metric-Specific SWA (MS-SWA), which are not implemented.</p>
 <code>tools/recalibrate_fid.py</code>; <code>reevaluated</code> rows hold a FID re-measured from a
 checkpoint with <code>feature=2048</code> and chunks of at most two, with the image count
 and the checkpoint SHA-256. <code>metrics.csv</code> itself is never rewritten.</p>
+<h3 id="sec-49-lemnet-admiral">4.9 LemNet Admiral (<code>lemnet_admiral</code>)</h3>
+<p>Dedicated dual-GRU reinforcement learning model (<code>0.5575M</code> params) controlling the enemy Admiral role (<code>role="lemnet"</code>) in <code>StarEaterRetro</code>. It splits economy decisions (<code>AdmiralBuyerGRU</code>, <code>h=128</code>, <code>0.1648M</code>) from tactical wave placement and boss attacks (<code>AdmiralCommanderGRU</code>, <code>h=192</code>, <code>0.3927M</code>).</p>
+<h3 id="sec-410-wingmen-roles">4.10 Wingmen Roles (<code>7..9</code>)</h3>
+<p>The three survival wingman roles added to <code>shooter_agent_gru</code> (<code>berserker=7</code>, <code>sentinel=8</code>, <code>pirate=9</code>). They use different observations and controls than the player ship, so a future player-ship autopilot requires expanding the model from <code>10</code> to <code>13</code> roles (<code>player_berserker=10</code>, <code>player_sentinel=11</code>, <code>player_pirate=12</code>).</p>
+<h3 id="sec-411-bc-fire-mask-cooldown-preservation">4.11 BC Fire-Mask Cooldown Preservation</h3>
+<p><code>_compute_bc_fire_mask()</code> in <code>training/rl/wingmen_pipeline.py</code> keeps positive <code>fire=1</code> labels during weapon cooldown (<code>ego[8] &lt;= 1e-6</code>), preventing Stage 1 behavioral cloning from dropping <code>87-99%</code> of firing supervision.</p>
+<h3 id="sec-412-sequence-unrolled-gru-bc">4.12 Sequence-Unrolled GRU BC</h3>
+<p>Truncated-BPTT behavioral cloning (<code>seq_len=64</code>) that carries <code>h_out.detach()</code> across chunks inside an episode, eliminating the closed-loop drift caused by <code>T=1, h_in=0</code> training.</p>
+<h3 id="sec-413-campaign-forgetting-floor">4.13 Campaign Forgetting Floor</h3>
+<p>The paired 300-run evaluation gate (<code>10001..10020</code> x <code>L1..L15</code>) requiring the lower bound of the 95% bootstrap CI relative to the Part 2 baseline to stay at or above <code>-0.05</code> before promoting wingmen checkpoints.</p>
 </section>
 
 <section id="sec-5-training-pathology--diagnostics">

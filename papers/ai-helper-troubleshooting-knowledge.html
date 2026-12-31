@@ -974,6 +974,27 @@ legacy <code>mds/</code> files.</li>
 <li><strong><code>context</code></strong>: <code>training/utils/model_payload.py</code>, <code>training/telemetry/csv_merge.py</code>.</li>
 <li><strong><code>remediation</code></strong>: Check both <code>"model"</code> and <code>"ema"</code> (preserving <code>raw=obj</code>) in <code>model_payload_of()</code>, and adopt superset donor headers in <code>csv_merge._resolve_headers()</code>.</li>
 </ul>
+
+<h3 id="scenario-30-stage-1-wingmen-bc-closed-loop-collapse-confirmed">Scenario 30: Stage 1 Wingmen BC Closed-Loop Collapse <code>[CONFIRMED]</code></h3>
+<ul>
+<li><strong><code>symptom</code></strong>: Wingmen behavioral cloning reaches low offline loss but collapses to passive or non-firing behavior in closed-loop evaluation.</li>
+<li><strong><code>context</code></strong>: <code>training/rl/wingmen_pipeline.py</code>.</li>
+<li><strong><code>remediation</code></strong>: Unroll episodes with truncated-BPTT (<code>seq_len=64</code>) carrying <code>h_out.detach()</code> instead of <code>T=1, h_in=0</code>, and use <code>_compute_bc_fire_mask()</code> so <code>ego[8] &lt;= 1e-6</code> cooldown frames do not drop <code>87-99%</code> of positive <code>fire=1</code> labels. Cap per-role BCE <code>pos_weight</code> at <code>max_weight=4.0</code>.</li>
+</ul>
+
+<h3 id="scenario-31-lemnet-admiral-registry-schema-rejection-confirmed">Scenario 31: <code>lemnet_admiral</code> Registry Schema Rejection <code>[CONFIRMED]</code></h3>
+<ul>
+<li><strong><code>symptom</code></strong>: <code>test_model_registry.py</code> fails JSON schema validation on <code>unified_models_v2.yaml</code> when <code>lemnet_admiral.status</code> is <code>INITIALIZING</code>.</li>
+<li><strong><code>context</code></strong>: <code>lemgendary-training-suite/unified_models_v2.yaml</code>.</li>
+<li><strong><code>remediation</code></strong>: Use canonical enum status <code>DATASET_READY</code> for wired, smoke-tested models awaiting their first full production training run.</li>
+</ul>
+
+<h3 id="scenario-32-admiral-eval-admiral-zero-rewards-on-rules-vs-rules-confirmed">Scenario 32: Admiral <code>eval_admiral()</code> Zero Rewards on Rules-vs-Rules <code>[CONFIRMED]</code></h3>
+<ul>
+<li><strong><code>symptom</code></strong>: <code>eval_admiral()</code> logs <code>0.0</code> rewards when both Buyer and Commander use <code>pilot="rules"</code>.</li>
+<li><strong><code>context</code></strong>: <code>training/rl/admiral_ppo.py</code>.</li>
+<li><strong><code>remediation</code></strong>: When <code>env.reset()</code> returns <code>turn == "over"</code>, read the terminal <code>rewards</code> and <code>info</code> directly from <code>reset()</code> before exiting.</li>
+</ul>
 </section>
 
 

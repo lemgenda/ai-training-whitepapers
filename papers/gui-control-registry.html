@@ -375,6 +375,12 @@ $$</p>
 <li><strong><code>comp-yield-mode</code></strong> (LLM / JSONL): Yield Strategy display ("Autonomous Source Analysis").</li>
 <li><strong><code>comp-select-shard-ext</code></strong> (WebDataset only): Shard extension (<code>.data</code> or <code>.tar</code>), disabled for non-WebDataset manifolds.</li>
 </ul>
+<h3 id="sec-rl-model-card-readiness-telemetry">RL Model-Card Readiness Telemetry (<code>v16.9.351+</code>)</h3>
+<p>Model cards for <code>shooter_agent_gru</code> and <code>lemnet_admiral</code> consume <code>head_readiness</code> and <code>role_readiness</code> from <code>gui_model_stats.py</code>:</p>
+<ul>
+<li><strong><code>shooter_agent_gru</code></strong>: <code>MoveEntropy</code>, <code>MoveTop1</code>, <code>AimNorm</code>, <code>FireRate</code>, <code>DashRate</code>, <code>ValueLoss</code>, plus wingmen roles (<code>berserker</code>, <code>sentinel</code>, <code>pirate</code>).</li>
+<li><strong><code>lemnet_admiral</code></strong>: <code>BuyerEntropy</code>, <code>CommanderEntropy</code>, <code>damage_per_round</code>, <code>budget_saved_pct</code>, and Admiral role readiness.</li>
+</ul>
 </section>
 </main>
 <footer>

@@ -789,3 +789,30 @@ single authoritative resolution for this state."` and prescribe running
 - **`remediation`**: Check both `"model"` and `"ema"` (preserving `raw=obj`)
   in `model_payload_of()`, and adopt superset donor headers in
   `csv_merge._resolve_headers()`.
+
+### Scenario 30: Stage 1 Wingmen BC Closed-Loop Collapse `[CONFIRMED]`
+
+- **`symptom`**: Wingmen behavioral cloning reaches low offline loss but
+  collapses to passive or non-firing behavior in closed-loop evaluation.
+- **`context`**: `training/rl/wingmen_pipeline.py`.
+- **`remediation`**: Unroll episodes with truncated-BPTT (`seq_len=64`)
+  carrying `h_out.detach()` instead of `T=1, h_in=0`, and use
+  `_compute_bc_fire_mask()` so `ego[8] <= 1e-6` cooldown frames do not drop
+  `87-99%` of positive `fire=1` labels. Cap per-role BCE `pos_weight` at
+  `max_weight=4.0`.
+
+### Scenario 31: `lemnet_admiral` Registry Schema Rejection `[CONFIRMED]`
+
+- **`symptom`**: `test_model_registry.py` fails JSON schema validation on
+  `unified_models_v2.yaml` when `lemnet_admiral.status` is `INITIALIZING`.
+- **`context`**: `lemgendary-training-suite/unified_models_v2.yaml`.
+- **`remediation`**: Use canonical enum status `DATASET_READY` for wired,
+  smoke-tested models awaiting their first full production training run.
+
+### Scenario 32: Admiral `eval_admiral()` Zero Rewards on Rules-vs-Rules `[CONFIRMED]`
+
+- **`symptom`**: `eval_admiral()` logs `0.0` rewards when both Buyer and
+  Commander use `pilot="rules"`.
+- **`context`**: `training/rl/admiral_ppo.py`.
+- **`remediation`**: When `env.reset()` returns `turn == "over"`, read the
+  terminal `rewards` and `info` directly from `reset()` before exiting.

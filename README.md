@@ -59,6 +59,20 @@
 <!-- markdownlint-disable MD024 -->
 ## Current Changelog
 
+### [v16.9.297] - 2026-12-31
+
+* **[DOCS] ShooterAgentGRU v2, LemNet Admiral, Glossary & Troubleshooting Sync**
+  * **What:** Rewrote `MD-Papers/PAPER_SHOOTER_AGENT_GRU.md` and
+    `papers/shooter-agent-gru.html` for the v2 bridge (`training-bridge.ts`),
+    10-role wingmen architecture, S2 governor defaults, Part 2 (`v0.130.1`)
+    results, and Stage 2 multi-role PPO results. Added
+    `MD-Papers/PAPER_LEMNET_ADMIRAL.md` and `papers/lemnet-admiral.html` for
+    `lemnet_admiral` (`0.5575M` dual-GRU). Updated `PAPER_TRAINING_SUITE.md`,
+    `GLOSSARY.md` (Sections 4.9-4.13), `AI_HELPER_TROUBLESHOOTING_KNOWLEDGE.md`
+    (Scenarios 30-32), and `manifest/documents.json` (`total_publications: 51`).
+  * **Why:** Keeps ecosystem documentation synchronized with
+    `lemgendary-training-suite` `v16.9.351`.
+
 ### [v16.9.296] - 2026-12-28
 
 * **[DOCS] YOLOv8n Epoch 488 Telemetry & Governor + Lazy LPIPS Whitepaper Sync**

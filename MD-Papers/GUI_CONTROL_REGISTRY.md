@@ -784,3 +784,14 @@ depends on the sidecars and the hardware:
   ("Autonomous Source Analysis").
 - **`comp-select-shard-ext`** (WebDataset only): Shard extension (`.data` or
   `.tar`), disabled for non-WebDataset manifolds.
+
+### RL Model-Card Readiness Telemetry (`v16.9.351+`)
+
+Model cards for `shooter_agent_gru` and `lemnet_admiral` consume
+`head_readiness` and `role_readiness` from `gui_model_stats.py`:
+
+- **`shooter_agent_gru`**: `MoveEntropy`, `MoveTop1`, `AimNorm`, `FireRate`,
+  `DashRate`, `ValueLoss`, plus wingmen roles (`berserker`, `sentinel`,
+  `pirate`).
+- **`lemnet_admiral`**: `BuyerEntropy`, `CommanderEntropy`, `damage_per_round`,
+  `budget_saved_pct`, and Admiral role readiness.

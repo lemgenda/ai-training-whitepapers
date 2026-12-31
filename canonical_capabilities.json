@@ -5,7 +5,7 @@
   "desktop_client_baseline": "v2.10.95",
   "dataset_compiler_baseline": "v16.9.133-STABLE",
   "environment_manager_baseline": "v16.9.99-STABLE",
-  "last_audited": "2026-12-24",
+  "last_audited": "2026-12-31",
   "control_planes": {
     "gui": {
       "framework": "Tauri v2 + React 19 + Vite 8",
@@ -1173,7 +1173,7 @@
       ],
       "academic_reference": {
         "title": "Real-Time Single Image and Video Super-Resolution Using an Efficient Sub-Pixel Convolutional Neural Network",
-        "authors": "Wenzhe Shi, Jose Caballero, Ferenc Huszár, Johannes Totz, Andrew P. Aitken, Rob Bishop, Daniel Rueckert, Zehan Wang",
+        "authors": "Wenzhe Shi, Jose Caballero, Ferenc Husz\u00e1r, Johannes Totz, Andrew P. Aitken, Rob Bishop, Daniel Rueckert, Zehan Wang",
         "year": 2016,
         "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
         "link": "https://arxiv.org/abs/1609.05158",
@@ -1348,6 +1348,101 @@
         "link": "https://arxiv.org/abs/2412.15115",
         "bibtex": "@article{qwen2024,\n  title={Qwen2.5 Technical Report},\n  author={Qwen Team},\n  journal={arXiv preprint arXiv:2412.15115},\n  year={2024}\n}"
       }
+    },
+    {
+      "id": "shooter_agent_gru",
+      "name": "ShooterAgentGRU (10-Role Recurrent Actor-Critic)",
+      "category": "rl",
+      "registry_status": "TRAINING",
+      "domain": "reinforcement_learning_arcade_shooter",
+      "general_ai_support": false,
+      "studio_implementation_status": "implemented",
+      "runtime_baseline": "v16.9.351-STABLE",
+      "codebase_path": "lemgendary-training-suite/models/shooter_agent.py",
+      "weights_path": "LemGendaryModels/shooter_agent_gru/checkpoints/best.pth",
+      "architecture_type": "10-Role Ego Encoder + Soft-Attention Entity Set + GRU Actor-Critic",
+      "supported_formats": {
+        "input": [
+          "bridge_json"
+        ],
+        "manifold": "live_bridge"
+      },
+      "control_planes": {
+        "gui": {
+          "available": true,
+          "element_id": "train-btn-start-shooter_agent_gru"
+        },
+        "cli": {
+          "available": true,
+          "command": "lemtrain train shooter_agent_gru"
+        },
+        "api": {
+          "available": true,
+          "route": "POST /api/training/train",
+          "port": 8200
+        }
+      },
+      "hardware_constraints": {
+        "min_vram_gb": 4.0,
+        "recommended_batch_size": 1536,
+        "supports_amp": false
+      },
+      "evidence": {
+        "manifest_entry": "lemgendary-training-suite/unified_models_v2.yaml#shooter_agent_gru",
+        "whitepaper": "lemgendary-docs/MD-Papers/PAPER_SHOOTER_AGENT_GRU.md"
+      },
+      "limitations": [
+        "Admiral row 6 is frozen/untrained; use lemnet_admiral for the enemy Admiral role.",
+        "Wingmen roles 7..9 use different observations and controls than the player ship; autopilot requires expanding to 13 roles.",
+        "Wingmen pirate beats rules on median reward (55.054 vs 54.026) but exceeds the destroyed% margin (30.0% vs 4.0%)."
+      ]
+    },
+    {
+      "id": "lemnet_admiral",
+      "name": "LemNet Admiral (Dual-GRU Buyer + Commander)",
+      "category": "rl",
+      "registry_status": "DATASET_READY",
+      "domain": "reinforcement_learning_strategic_commander",
+      "general_ai_support": false,
+      "studio_implementation_status": "implemented",
+      "runtime_baseline": "v16.9.351-STABLE",
+      "codebase_path": "lemgendary-training-suite/models/admiral_agent.py",
+      "weights_path": "LemGendaryModels/lemnet_admiral/checkpoints/best.pth",
+      "architecture_type": "TrackEncoder + AdmiralBuyerGRU (h=128) + AdmiralCommanderGRU (h=192)",
+      "supported_formats": {
+        "input": [
+          "bridge_json"
+        ],
+        "manifold": "live_bridge"
+      },
+      "control_planes": {
+        "gui": {
+          "available": true,
+          "element_id": "train-btn-start-lemnet_admiral"
+        },
+        "cli": {
+          "available": true,
+          "command": "lemtrain train lemnet_admiral"
+        },
+        "api": {
+          "available": true,
+          "route": "POST /api/training/train",
+          "port": 8200
+        }
+      },
+      "hardware_constraints": {
+        "min_vram_gb": 4.0,
+        "recommended_batch_size": 512,
+        "supports_amp": false
+      },
+      "evidence": {
+        "manifest_entry": "lemgendary-training-suite/unified_models_v2.yaml#lemnet_admiral",
+        "whitepaper": "lemgendary-docs/MD-Papers/PAPER_LEMNET_ADMIRAL.md"
+      },
+      "limitations": [
+        "Registry status is DATASET_READY; full production PPO training has not yet been executed.",
+        "Exported admiral_buyer.onnx and admiral_commander.onnx graphs do not yet have an in-game browser loader."
+      ]
     }
   ],
   "platform_capabilities": [
